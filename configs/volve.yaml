@@ -1,0 +1,41 @@
+# Volve configuration (Stage 3: primary field validation, final blind-well results)
+# The Volve data path is NOT assumed to exist. Place files under data/volve/raw/
+# and set the paths below. See docs/dataset_notes.md.
+# Physics conventions are inherited from base.yaml: Q attenuation uses
+# tau = two-way time (TWT, s) from the trace origin, canonical blend = input,
+# window_ms = 40. Override here only for a documented reason.
+defaults:
+  - base.yaml
+
+experiment:
+  name: volve
+
+data:
+  dataset: volve
+  root: data/volve
+  raw_dir: data/volve/raw
+  processed_dir: data/volve/processed
+
+field:
+  segy_path: null
+  headers:
+    inline_byte: 189         # must be verified with scripts/inspect_segy.py
+    crossline_byte: 193
+    cdp_x_byte: 181
+    cdp_y_byte: 185
+  ignore_geometry: false
+  section:
+    kind: inline
+    index: null
+  time_window_ms: null
+  polarity: unknown
+
+wells:
+  dir: data/volve/raw/wells
+  checkshot_dir: null
+  locations_file: null
+
+blind_well:
+  train_wells: []
+  blind_wells: []
+  split_file: data/volve/processed/blind_split.yaml

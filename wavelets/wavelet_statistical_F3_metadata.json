@@ -1,0 +1,31 @@
+{
+  "method": "statistical, average power spectrum, zero phase assumed",
+  "caveat": "Approximate zero-phase wavelet. True seismic phase is NOT recovered.",
+  "segy_file": "/media/ashraf/𝓐𝓢𝓗𝓡𝓐𝓕1/Seismic-data/F3_Demo_2023/Seismic_data.sgy",
+  "dt_ms": 4.0,
+  "n_samples_wavelet": 31,
+  "length_ms": 124.0,
+  "centre_sample_index": 15,
+  "main_window_ms": [
+    600.0,
+    1400.0
+  ],
+  "n_traces_used": 1200,
+  "groups": {
+    "box_00": 300,
+    "box_01": 300,
+    "box_10": 300,
+    "box_11": 300
+  },
+  "taper_alpha": 0.2,
+  "spectrum_smooth_hz": 6.0,
+  "spectral_metrics": {
+    "peak_freq_hz": 58.41064453125,
+    "mean_freq_hz": 45.33922203831875,
+    "band_lo_hz": 5.55419921875,
+    "band_hi_hz": 78.79638671875
+  },
+  "random_seed": 42,
+  "stability_peak_freq_std_hz": 8.649423191007884,
+  "created": "2026-11-20T23:05:18"
+}

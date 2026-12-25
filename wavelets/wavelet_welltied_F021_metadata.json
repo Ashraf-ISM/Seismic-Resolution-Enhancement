@@ -1,0 +1,55 @@
+{
+  "method": "well-tied, regularized least squares  S = R * W + noise",
+  "well": "F02-1",
+  "las_file": "/media/ashraf/𝓐𝓢𝓗𝓡𝓐𝓕1/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Lasfiles/F02-1_logs.las",
+  "checkshot_file": "/media/ashraf/𝓐𝓢𝓗𝓡𝓐𝓕1/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/F02-1_TD.txt",
+  "segy_file": "/media/ashraf/𝓐𝓢𝓗𝓡𝓐𝓕1/Seismic-data/F3_Demo_2023/Seismic_data.sgy",
+  "curves": {
+    "depth": "DEPTH",
+    "sonic": "DT",
+    "density": "RHOB"
+  },
+  "units_read": {
+    "depth": "m",
+    "sonic": "us/m",
+    "density": "kg/m3"
+  },
+  "well_depth_shift_m": 0.0,
+  "seismic_trace": {
+    "trace_index": 249198,
+    "inline": 362,
+    "crossline": 336,
+    "x": 606552.3,
+    "y": 6080128.9,
+    "n_traces_averaged": 1,
+    "selection_method": "exact inline/crossline match"
+  },
+  "dt_ms": 4.0,
+  "tie_window_ms": [
+    300.0,
+    1408.0
+  ],
+  "n_samples_wavelet": 31,
+  "length_ms": 124.0,
+  "centre_sample_index": 15,
+  "ridge_lambda_rel": 0.01,
+  "smooth_lambda_rel": 0.0,
+  "edge_taper_frac": 0.2,
+  "correlation_in_sample": 0.3332670611174844,
+  "rmse": 2290.1641062426434,
+  "nrmse": 0.9431572703135422,
+  "correlation_cross_validated": 0.029348942638007233,
+  "best_xcorr_lag_ms_reported_only": 0.0,
+  "tie_quality_label": "POOR - the wavelet estimate is PROVISIONAL / unreliable",
+  "polarity_flipped": false,
+  "time_shift_applied": false,
+  "amplitude_note": "wavelet_raw has seismic amplitude units per unit reflectivity; wavelet_norm = raw / max|raw|",
+  "caveat": "Estimate valid only if the well-to-seismic tie is credible; not the true survey wavelet.",
+  "spectral_metrics": {
+    "peak_freq_hz": 59.87548828125,
+    "mean_freq_hz": 39.849259427206604,
+    "band_lo_hz": 1.5869140625,
+    "band_hi_hz": 67.07763671875
+  },
+  "created": "2026-11-20T22:46:55"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "TEMPLATE ONLY - example fields for a per-patch wavelet record; values are placeholders",
+  "example_record": {
+    "wavelet_type": "ricker",
+    "peak_freq_hz": 30.0,
+    "phase_deg": 0.0,
+    "length_ms": 120.0,
+    "dt_ms": 4.0,
+    "random_seed": 1234,
+    "convention": "odd length, centre sample = zero lag, polarity: positive peak = +reflection"
+  },
+  "f3_wavelets_available": [
+    "wavelet_statistical_F3.npz",
+    "wavelet_welltied_F021.npz"
+  ]
+}

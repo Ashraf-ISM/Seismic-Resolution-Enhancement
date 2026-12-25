@@ -1,0 +1,15 @@
+group,check,value,rule,status,rationale
+inputs,Well-to-trace distance (m),3.361547263092153,<= 17.7,PASS,The extracted trace must be the bin containing the well (distance <= half the bin diagonal).
+inputs,"Datum consistency (TWT=0 knot at MD=EKB, SRD=MSL)",CONSISTENT,CONSISTENT,PASS,Well and seismic times must share a datum.
+inputs,Borehole (caliper) QC available,True,caliper present,PASS,"Without a caliper, washout-corrupted density cannot be detected; the result stays provisional."
+inputs,Fraction of tie window with QC-good reflectivity,0.49838187702265374,>= 0.6,FAIL,"Most of the tie window must be explained by measured, in-gauge logs."
+time-depth,Max |marker - horizon| misfit (ms),9.060951892823596,<= 8.0,FAIL,Independent interpretation check of the time-depth relation (2 samples).
+time-depth,Max |differential drift| between adjacent knots (ms),18.104775478749225,reported,INFO,"Large, sign-changing drift suggests sonic or checkshot problems."
+tie,"Pre-specified tie |r| (zero phase, zero shift)",0.308757252408687,>= 0.5,FAIL,A calibrated tie should explain a substantial part of the trace without tuning.
+tie,Pre-specified tie circular-shift p,0.037037037037037035,<= 0.05,PASS,Alignment of well and seismic must matter (exact circular-shift test).
+tie,Scan best |r| (selected over phase x shift),0.308757252408687,>= 0.5,FAIL,Even the best of the scanned settings must explain a substantial part of the trace.
+tie,Scan family-wise p (max over scan),0.5370370370370371,<= 0.05,FAIL,The best of many trials must beat the best of chance alignments.
+tie,Scan bulk shift (ms),0.0,|shift| <= 8.0,PASS,"After checkshot calibration, residual bulk shift should be within 2 samples."
+tie,Polarity determinable,REVERSED (AI increase -> trough),"significant zero-phase tie, 90 % CI excludes 0",PASS,Normal vs reversed polarity must be distinguishable.
+wavelet,Data-driven (LS) wavelet,NOT RUN: 62 scoreable samples < 150,scoreable >= 150,UNKNOWN,Nested CV of a multi-coefficient wavelet needs enough independent samples.
+lateral,Centre trace >= median of 5x5 neighbours,0.5,>= 0.5,PASS,"If a neighbour ties clearly better, suspect position / time-depth issues."

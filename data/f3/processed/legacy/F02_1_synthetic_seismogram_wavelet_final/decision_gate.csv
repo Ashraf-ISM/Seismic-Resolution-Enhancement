@@ -1,0 +1,17 @@
+check,value,rule,status
+OOF pooled correlation,0.16862524995093067,>= 0.5,FAIL
+Bootstrap 95% CI lower bound,0.05094407471286711,>= 0.2,FAIL
+Circular-shift null p-value,0.10844577711144428,<= 0.05,FAIL
+OOF R^2 (vs predicting zero),0.013522030945010255,> 0,PASS
+OOF amplitude ratio (LS),0.5855208232272094,0.8 - 1.25,FAIL
+Fold-wavelet stability (mean pairwise corr),0.8633791287392382,>= 0.8,PASS
+Hyper-parameter robustness (grid median vs selected),0.04652653126499447,grid median >= selected - 0.10,PASS
+Dominant frequency plausible (Hz),25.390625,"(10.0, 70.0)",PASS
+Independent scan prefers normal polarity,90.0,|best phase| <= 90 deg,PASS
+Independent scan bulk shift (ms),24.0,|shift| <= 8.0,FAIL
+Fitted wavelet effective phase (deg),-65.15347379099865,"|phase| <= 45.0, not reversed",FAIL
+Fitted wavelet peak lag (ms),0.0,|lag| <= 8.0,PASS
+Coherence >= 0.5 band covers f_peak,"(nan, nan)",f_lo <= f_peak <= f_hi,FAIL
+Interval velocities plausible,1.0,">= 0.95 within (1400.0, 6500.0)",PASS
+Reflectivity spikes |R|>0.2 (fraction),0.0,<= 0.01,PASS
+Centre trace at least median of 5x5 neighbours,1.0,percentile >= 0.5,PASS

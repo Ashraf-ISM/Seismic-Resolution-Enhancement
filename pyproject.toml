@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seisres"
+version = "0.0.1"
+description = "Physics-guided self-supervised seismic resolution enhancement with Q-dependent wavelets and blind-well validation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "segyio>=1.9",
+    "lasio>=0.31",
+    "scikit-learn>=1.3",
+    # Install the build that matches your hardware (CPU or CUDA); see README.
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+geo = ["bruges>=0.5"]
+tracking = ["tensorboard>=2.15"]
+notebooks = ["ipykernel>=6.29", "nbclient>=0.10", "nbformat>=5.10"]
+
+[tool.setuptools.packages.find]
+include = ["seisres*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "gpu: test requires a CUDA device (skipped automatically when unavailable)",
+    "slow: long-running test",
+]
+filterwarnings = [
+    "error::DeprecationWarning:seisres.*",
+]

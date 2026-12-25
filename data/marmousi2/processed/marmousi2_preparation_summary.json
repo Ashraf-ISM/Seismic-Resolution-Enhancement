@@ -1,0 +1,36 @@
+{
+  "source": "AGL Elastic Marmousi2 (Martin et al., 2006), CC BY 4.0",
+  "grid_twt_shape": [
+    1061,
+    681
+  ],
+  "dx_m": 25.0,
+  "dt_ms": 2.0,
+  "x_range_m": [
+    0.0,
+    17000.0
+  ],
+  "t_range_ms": [
+    560.0,
+    2680.0
+  ],
+  "seafloor_twt_ms": 604.98,
+  "vp_range_mps": [
+    1028.0,
+    4700.0
+  ],
+  "rho_range_gcc": [
+    1.01,
+    2.627
+  ],
+  "R_true_subseafloor_rms": 0.01366,
+  "R_true_subseafloor_min_max": [
+    -0.3243,
+    0.3201
+  ],
+  "R_true_subseafloor_p99_abs": 0.051,
+  "R_true_frac_gt_0p02": 0.0362,
+  "prestm_4ms_finite": true,
+  "syn_uh_4ms_finite": true,
+  "npz_size_mb": 13.94
+}

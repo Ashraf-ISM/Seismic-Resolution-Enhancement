@@ -1,0 +1,1006 @@
+{
+  "created_utc": "2026-11-20T16:25:24+00:00",
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7"
+  },
+  "config": {
+    "paths": {
+      "raw_wells_dir": "data/f3/raw/wells",
+      "opendtect_dir": "data/f3/raw/opendtect",
+      "seismic_dir": "data/f3/processed/well_seismic",
+      "horizons_csv": "data/f3/raw/horizons/horizon_twt_at_wells.csv",
+      "legacy_dir": "data/f3/processed/legacy",
+      "output_dir": "outputs/well_tie"
+    },
+    "wells": [
+      "F02-1",
+      "F03-2",
+      "F03-4",
+      "F06-1"
+    ],
+    "aux_las": {
+      "F02-1": "legacy_2006/F02-01_logs.las"
+    },
+    "srd_m": 0.0,
+    "log_qc": {
+      "fill_min_len_m": 3.0,
+      "linear_tol_us_m": 0.05,
+      "rhob_range": [
+        1600.0,
+        3000.0
+      ],
+      "vp_range": [
+        1400.0,
+        7000.0
+      ],
+      "bit_size_in": 12.25,
+      "max_washout_in": 2.0,
+      "caliper_peg_in": 16.0,
+      "exclude_caliper_missing": false
+    },
+    "tdr": {
+      "method": "sonic_drift"
+    },
+    "reflectivity": {
+      "method": "sinc",
+      "coverage_min": 0.9
+    },
+    "wavelet": {
+      "stat_length": 41,
+      "stat_nperseg": 64
+    },
+    "scan": {
+      "support_eps": 0.05,
+      "phase_step_deg": 15,
+      "max_shift_samples": 10,
+      "n_perm": 2000,
+      "n_boot": 1000
+    },
+    "lsq": {
+      "min_scoreable": 150,
+      "wavelet_lengths": [
+        21,
+        31,
+        41
+      ],
+      "ridge_values": [
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "smooth_values": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "n_outer": 6,
+      "n_inner": 5,
+      "purge_factor": 1.0,
+      "n_boot": 2000,
+      "n_perm": 2000
+    },
+    "gate": {
+      "max_well_trace_distance_m": 17.7,
+      "min_frac_window_valid": 0.6,
+      "max_marker_misfit_ms": 8.0,
+      "min_corr": 0.5,
+      "max_p": 0.05,
+      "min_ci_low": 0.2,
+      "max_abs_shift_ms": 8.0,
+      "amp_ratio": [
+        0.8,
+        1.25
+      ],
+      "min_fold_wavelet_corr": 0.8
+    },
+    "horizon_marker_aliases": {
+      "FS8": "FS8",
+      "FS7": "FS7",
+      "Truncation": "Truncation 1",
+      "MFS4": "MFS4",
+      "FS6": "FS6",
+      "Top-Foresets": "Top Foresets"
+    },
+    "seed": 42
+  },
+  "well": "F02-1",
+  "input_sha256": {
+    "las": "279bcfcd007248119a664cc1402985c6181dde52aa4067aaf1efb9b1673ceddb",
+    "aux_las": "e0ea573660b4a961a95738254008980e01ba8b570934e0c20165f99aea3ea86e",
+    "checkshot": "564dadc09369a92c709ec0096db2656b92a752d8c3343c77f759be1bcae3bf5e",
+    "track": "6f731b44a74903087b622e051c62250ce087087d56f1ee5560ae0b633cb9fffc",
+    "markers": "49aa37a1c72dca40eb5ed923b07fe552a673cc3649e8b461eb6366eb502ca564",
+    "dt_model_tvdss": "7d2f570a0f162123eec92ddb316597071078dd79bc7eb94a51928c195d94bb68",
+    "opendtect_wlt": "4f6f616cc4720c5a301b0fe4c614c4793f14edfc1d113f4f8b0a9f21e6ce95f6",
+    "opendtect_wlm": "5a77efd2ddbb51bbf2e46513ea3d750e68092f96b861871c30b336002f0e5f58",
+    "seismic": "286fce6ee24233bb8f7d38eb50b75db6dbde5e8cecc3434e0b793998ba8cd1cf",
+    "horizons": "6d9c60c8ac1c7a2a253aefcd597a380d20d682399cf5adece97ccc1e7494e0b2"
+  },
+  "verdict": "NOT CALIBRATED - 5 check(s) failed, 1 unknown",
+  "wavelet_status": "PROVISIONAL - uncalibrated statistical zero-phase wavelet; polarity from the pre-specified test; NOT a calibrated wavelet (gate: NOT CALIBRATED - 5 check(s) failed, 1 unknown)",
+  "summary": {
+    "well": "F02-1",
+    "seismic": {
+      "inline": 362,
+      "crossline": 336,
+      "distance_m": 3.361547263092153,
+      "dt_ms": 4.0
+    },
+    "logqc": {
+      "n_samples": 9680,
+      "depth_range_m": [
+        48.0,
+        1499.8501
+      ],
+      "step_m": 0.14999999999997726,
+      "caliper_available": true,
+      "n_good": 4702,
+      "frac_good": 0.48574380165289255,
+      "flag_counts": {
+        "flag_rhob_missing": 1427,
+        "flag_dt_missing": 0,
+        "flag_dt_constant_fill": 416,
+        "flag_dt_linear_fill": 1738,
+        "flag_rhob_constant_fill": 0,
+        "flag_rhob_implausible": 1483,
+        "flag_vp_implausible": 0,
+        "flag_washout": 3118,
+        "flag_caliper_missing": 1426
+      },
+      "las_ai_vs_rho_vp_max_rel_err": 0.002585937624540735,
+      "las_ai_vs_rho_vp_median_rel_err": 2.7127348685151986e-06,
+      "good_intervals_m": [
+        [
+          691.5,
+          698.1
+        ],
+        [
+          760.65,
+          782.1
+        ],
+        [
+          804.6,
+          806.85
+        ],
+        [
+          808.05,
+          1044.6
+        ],
+        [
+          1051.05,
+          1207.65
+        ],
+        [
+          1207.95,
+          1231.95
+        ],
+        [
+          1232.25,
+          1245.75
+        ],
+        [
+          1246.05,
+          1385.85
+        ],
+        [
+          1386.45,
+          1427.85
+        ],
+        [
+          1428.15,
+          1431.15
+        ],
+        [
+          1438.2,
+          1446.0
+        ],
+        [
+          1447.35,
+          1453.95
+        ],
+        [
+          1455.15,
+          1459.5
+        ],
+        [
+          1460.55,
+          1466.55
+        ],
+        [
+          1473.15,
+          1489.05
+        ],
+        [
+          1489.95,
+          1494.45
+        ]
+      ],
+      "policy": "strict"
+    },
+    "tdr": {
+      "method": "sonic_drift",
+      "datum": {
+        "ekb_m": 30.0,
+        "srd_m": 0.0,
+        "md_at_twt0_m": 30.0,
+        "status": "CONSISTENT"
+      },
+      "knots": {
+        "n_raw": 25,
+        "n_nonfinite": 0,
+        "raw_order_reversals": 0,
+        "exact_duplicates_removed": 0,
+        "n_used": 25,
+        "depth_range_m": [
+          30.0,
+          3150.0
+        ]
+      },
+      "max_abs_marker_misfit_ms": 9.060951892823596,
+      "max_abs_d_drift_ms": 18.104775478749225,
+      "sonic_minus_linear_ms": {
+        "p50": 1.4127801295849007,
+        "p95": 14.254534397946124,
+        "max": 14.526537458605382
+      }
+    },
+    "reflectivity": {
+      "method": "sinc",
+      "coverage_min": 0.9,
+      "n_grid": 462,
+      "n_valid": 154,
+      "window_ms": [
+        227.2446822249983,
+        1460.4956060660343
+      ],
+      "n_window": 309,
+      "frac_window_valid": 0.49838187702265374,
+      "valid_range_ms": [
+        688.0,
+        1452.0
+      ],
+      "median_interfaces_per_bin": 26.0
+    },
+    "aliasing": {
+      "rel_l2_error": 0.0007787088001718263,
+      "corr": 0.9999997879886987,
+      "n": 62
+    },
+    "w_stat_band": {
+      "f_peak_hz": 58.10546875,
+      "f_lo_hz": 23.4375,
+      "f_hi_hz": 67.138671875,
+      "bandwidth_hz": 43.701171875,
+      "f_centroid_hz": 47.281835850952,
+      "drop_db": 6.0
+    },
+    "scan": {
+      "n": 134,
+      "best_phase_deg": -180.0,
+      "best_shift_samples": 0,
+      "best_shift_ms": 0.0,
+      "best_abs_corr": 0.308757252408687,
+      "p_familywise": 0.5370370370370371,
+      "corr_zero_phase_zero_shift": -0.308757252408687,
+      "p_zero_phase_zero_shift": 0.037037037037037035,
+      "ci90_corr_zero_phase_zero_shift": [
+        -0.4376673963094908,
+        -0.10188041865433091
+      ],
+      "p_min_attainable": 0.018518518518518517,
+      "n_null_shifts": 53,
+      "frac_boot_reversed": 0.675,
+      "boot_phase_ci90": [
+        15.0,
+        157.95809629426586,
+        300.0
+      ],
+      "insufficient": false
+    },
+    "polarity": "REVERSED (AI increase -> trough)",
+    "lsq": {
+      "n_scoreable": 62,
+      "run": false,
+      "reason": "NOT RUN: 62 scoreable samples < 150"
+    },
+    "coherence_band_hz": [
+      15.625,
+      23.4375
+    ],
+    "lateral": {
+      "centre_best_abs_corr": 0.308757252408687,
+      "median_other": 0.3078249315638564,
+      "centre_percentile": 0.5
+    },
+    "resolution": {
+      "velocity_m_s": 2161.974714183438,
+      "f_hz": 58.10546875,
+      "wavelength_m": 37.20776650964438,
+      "lambda_over_4_m": 9.301941627411095,
+      "lambda_over_8_m": 4.650970813705547
+    }
+  },
+  "gate": [
+    {
+      "group": "inputs",
+      "check": "Well-to-trace distance (m)",
+      "value": 3.361547263092153,
+      "rule": "<= 17.7",
+      "status": "PASS",
+      "rationale": "The extracted trace must be the bin containing the well (distance <= half the bin diagonal)."
+    },
+    {
+      "group": "inputs",
+      "check": "Datum consistency (TWT=0 knot at MD=EKB, SRD=MSL)",
+      "value": "CONSISTENT",
+      "rule": "CONSISTENT",
+      "status": "PASS",
+      "rationale": "Well and seismic times must share a datum."
+    },
+    {
+      "group": "inputs",
+      "check": "Borehole (caliper) QC available",
+      "value": true,
+      "rule": "caliper present",
+      "status": "PASS",
+      "rationale": "Without a caliper, washout-corrupted density cannot be detected; the result stays provisional."
+    },
+    {
+      "group": "inputs",
+      "check": "Fraction of tie window with QC-good reflectivity",
+      "value": 0.49838187702265374,
+      "rule": ">= 0.6",
+      "status": "FAIL",
+      "rationale": "Most of the tie window must be explained by measured, in-gauge logs."
+    },
+    {
+      "group": "time-depth",
+      "check": "Max |marker - horizon| misfit (ms)",
+      "value": 9.060951892823596,
+      "rule": "<= 8.0",
+      "status": "FAIL",
+      "rationale": "Independent interpretation check of the time-depth relation (2 samples)."
+    },
+    {
+      "group": "time-depth",
+      "check": "Max |differential drift| between adjacent knots (ms)",
+      "value": 18.104775478749225,
+      "rule": "reported",
+      "status": "INFO",
+      "rationale": "Large, sign-changing drift suggests sonic or checkshot problems."
+    },
+    {
+      "group": "tie",
+      "check": "Pre-specified tie |r| (zero phase, zero shift)",
+      "value": 0.308757252408687,
+      "rule": ">= 0.5",
+      "status": "FAIL",
+      "rationale": "A calibrated tie should explain a substantial part of the trace without tuning."
+    },
+    {
+      "group": "tie",
+      "check": "Pre-specified tie circular-shift p",
+      "value": 0.037037037037037035,
+      "rule": "<= 0.05",
+      "status": "PASS",
+      "rationale": "Alignment of well and seismic must matter (exact circular-shift test)."
+    },
+    {
+      "group": "tie",
+      "check": "Scan best |r| (selected over phase x shift)",
+      "value": 0.308757252408687,
+      "rule": ">= 0.5",
+      "status": "FAIL",
+      "rationale": "Even the best of the scanned settings must explain a substantial part of the trace."
+    },
+    {
+      "group": "tie",
+      "check": "Scan family-wise p (max over scan)",
+      "value": 0.5370370370370371,
+      "rule": "<= 0.05",
+      "status": "FAIL",
+      "rationale": "The best of many trials must beat the best of chance alignments."
+    },
+    {
+      "group": "tie",
+      "check": "Scan bulk shift (ms)",
+      "value": 0.0,
+      "rule": "|shift| <= 8.0",
+      "status": "PASS",
+      "rationale": "After checkshot calibration, residual bulk shift should be within 2 samples."
+    },
+    {
+      "group": "tie",
+      "check": "Polarity determinable",
+      "value": "REVERSED (AI increase -> trough)",
+      "rule": "significant zero-phase tie, 90 % CI excludes 0",
+      "status": "PASS",
+      "rationale": "Normal vs reversed polarity must be distinguishable."
+    },
+    {
+      "group": "wavelet",
+      "check": "Data-driven (LS) wavelet",
+      "value": "NOT RUN: 62 scoreable samples < 150",
+      "rule": "scoreable >= 150",
+      "status": "UNKNOWN",
+      "rationale": "Nested CV of a multi-coefficient wavelet needs enough independent samples."
+    },
+    {
+      "group": "lateral",
+      "check": "Centre trace >= median of 5x5 neighbours",
+      "value": 0.5,
+      "rule": ">= 0.5",
+      "status": "PASS",
+      "rationale": "If a neighbour ties clearly better, suspect position / time-depth issues."
+    }
+  ],
+  "manual_checks": [
+    "Checkshot provenance: the F3 'checkshot' knots coincide exactly with the formation-marker depths; confirm whether they are measured checkshots/VSP or a marker-to-horizon time-depth table before treating them as independent calibration.",
+    "Seismic polarity/phase convention from the processing report (not in the SEG-Y headers).",
+    "Marker-to-horizon equivalence (names alone are used to pair well markers with interpreted horizons).",
+    "Bit size used for the washout rule (12.25 in assumed for F02-1 from the caliper baseline)."
+  ],
+  "legacy_reproduced": {
+    "Pooled OOF correlation": 0.16862524995093067,
+    "OOF R^2": 0.013522030945010255,
+    "Bootstrap 95% CI": [
+      0.05094407471286711,
+      0.32147181372480793
+    ],
+    "Circular-shift p": 0.10844577711144428,
+    "In-sample correlation (final wavelet)": 0.377,
+    "Best scan phase (deg)": 90.0,
+    "Best scan shift (ms)": 24.0,
+    "Fold-wavelet similarity": 0.8633791287392382,
+    "Wavelet peak frequency (Hz)": 25.390625,
+    "Verdict": "PRELIMINARY ESTIMATE - 7 check(s) failed, 0 unknown"
+  },
+  "ablation": [
+    {
+      "variant": "A  legacy inputs (no QC, checkshot-linear TDR, bin-sum)",
+      "valid samples": 307,
+      "scored": 286,
+      "r00": -0.11246682609074274,
+      "p00": 0.20388349514563106,
+      "best phase": 15.0,
+      "best shift ms": 20.0,
+      "best |r|": 0.1747762542182809,
+      "p family-wise": 0.7621359223300971,
+      "bin-vs-exact error": 0.6667205728127628,
+      "polarity": "INCONCLUSIVE (zero-phase tie not significant)",
+      "LS nested OOF r": 0.07368454586472771
+    },
+    {
+      "variant": "B  + log QC (washout, fills, implausible density)",
+      "valid samples": 156,
+      "scored": 131,
+      "r00": -0.19392165851357338,
+      "p00": 0.0784313725490196,
+      "best phase": 60.0,
+      "best shift ms": -20.0,
+      "best |r|": 0.235920069683246,
+      "p family-wise": 0.7058823529411765,
+      "bin-vs-exact error": 0.6453808012640052,
+      "polarity": "INCONCLUSIVE (zero-phase tie not significant)",
+      "LS nested OOF r": "NOT RUN: 52 scoreable samples < 150"
+    },
+    {
+      "variant": "C  + sonic-drift TDR",
+      "valid samples": 154,
+      "scored": 129,
+      "r00": -0.26809224325286374,
+      "p00": 0.02040816326530612,
+      "best phase": 135.0,
+      "best shift ms": 36.0,
+      "best |r|": 0.3344455828719168,
+      "p family-wise": 0.02040816326530612,
+      "bin-vs-exact error": 0.6943895043305522,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "LS nested OOF r": "NOT RUN: 51 scoreable samples < 150"
+    },
+    {
+      "variant": "D  + band-limited resampling (= final)",
+      "valid samples": 154,
+      "scored": 134,
+      "r00": -0.308757252408687,
+      "p00": 0.037037037037037035,
+      "best phase": -180.0,
+      "best shift ms": 0.0,
+      "best |r|": 0.308757252408687,
+      "p family-wise": 0.5370370370370371,
+      "bin-vs-exact error": 0.0007787088001718263,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "LS nested OOF r": "NOT RUN: 62 scoreable samples < 150"
+    }
+  ],
+  "sensitivity": [
+    {
+      "washout_in": 2.0,
+      "coverage": 0.9,
+      "valid": 154,
+      "scored": 134,
+      "r00": -0.308757252408687,
+      "p00": 0.037037037037037035,
+      "p_fw": 0.5370370370370371,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "lsq_scoreable": 62
+    },
+    {
+      "washout_in": 2.0,
+      "coverage": 0.75,
+      "valid": 161,
+      "scored": 136,
+      "r00": -0.33351156561227746,
+      "p00": 0.017857142857142856,
+      "p_fw": 0.017857142857142856,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "lsq_scoreable": 64
+    },
+    {
+      "washout_in": 3.0,
+      "coverage": 0.9,
+      "valid": 163,
+      "scored": 145,
+      "r00": -0.331375006737346,
+      "p00": 0.046153846153846156,
+      "p_fw": 0.38461538461538464,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "lsq_scoreable": 106
+    },
+    {
+      "washout_in": 3.0,
+      "coverage": 0.75,
+      "valid": 167,
+      "scored": 146,
+      "r00": -0.36618774142849364,
+      "p00": 0.015151515151515152,
+      "p_fw": 0.3333333333333333,
+      "polarity": "REVERSED (AI increase -> trough)",
+      "lsq_scoreable": 107
+    }
+  ],
+  "tdr_drift": [
+    {
+      "md_m": 553.6,
+      "twt_checkshot_ms": 544.0,
+      "twt_sonic_ms": 544.0,
+      "drift_ms": 0.0,
+      "d_drift_ms": null,
+      "v_int_checkshot_m_s": null,
+      "v_int_sonic_m_s": null
+    },
+    {
+      "md_m": 612.9,
+      "twt_checkshot_ms": 607.0,
+      "twt_sonic_ms": 605.9330675950001,
+      "drift_ms": 1.0669324049998874,
+      "d_drift_ms": 1.0669324049998874,
+      "v_int_checkshot_m_s": 1882.5396825396826,
+      "v_int_sonic_m_s": 1914.9705416751333
+    },
+    {
+      "md_m": 683.31,
+      "twt_checkshot_ms": 675.0,
+      "twt_sonic_ms": 681.8089831180002,
+      "drift_ms": -6.808983118000156,
+      "d_drift_ms": -7.875915523000043,
+      "v_int_checkshot_m_s": 2070.882352941174,
+      "v_int_sonic_m_s": 1855.9248877506259
+    },
+    {
+      "md_m": 716.65,
+      "twt_checkshot_ms": 712.0,
+      "twt_sonic_ms": 714.8397768200037,
+      "drift_ms": -2.839776820003803,
+      "d_drift_ms": 3.9692062979963527,
+      "v_int_checkshot_m_s": 1802.1621621621678,
+      "v_int_sonic_m_s": 2018.7223050578834
+    },
+    {
+      "md_m": 748.49,
+      "twt_checkshot_ms": 748.0,
+      "twt_sonic_ms": 745.6051959240095,
+      "drift_ms": 2.3948040759904643,
+      "d_drift_ms": 5.2345808959942675,
+      "v_int_checkshot_m_s": 1768.8888888888891,
+      "v_int_sonic_m_s": 2069.856411990458
+    },
+    {
+      "md_m": 795.18,
+      "twt_checkshot_ms": 794.0,
+      "twt_sonic_ms": 788.6904519850115,
+      "drift_ms": 5.309548014988619,
+      "d_drift_ms": 2.9147439389981544,
+      "v_int_checkshot_m_s": 2029.9999999999957,
+      "v_int_sonic_m_s": 2167.330742279647
+    },
+    {
+      "md_m": 927.28,
+      "twt_checkshot_ms": 932.0,
+      "twt_sonic_ms": 908.5856765062622,
+      "drift_ms": 23.414323493737843,
+      "d_drift_ms": 18.104775478749225,
+      "v_int_checkshot_m_s": 1914.4927536231885,
+      "v_int_sonic_m_s": 2203.590685575404
+    },
+    {
+      "md_m": 1025.42,
+      "twt_checkshot_ms": 1031.0,
+      "twt_sonic_ms": 993.3135570843433,
+      "drift_ms": 37.68644291565659,
+      "d_drift_ms": 14.272119421918749,
+      "v_int_checkshot_m_s": 1982.6262626262674,
+      "v_int_sonic_m_s": 2316.5928223486962
+    },
+    {
+      "md_m": 1048.84,
+      "twt_checkshot_ms": 1051.0,
+      "twt_sonic_ms": 1012.7790186528136,
+      "drift_ms": 38.220981347186324,
+      "d_drift_ms": 0.5345384315297323,
+      "v_int_checkshot_m_s": 2341.9999999999823,
+      "v_int_sonic_m_s": 2406.3133481442874
+    },
+    {
+      "md_m": 1057.89,
+      "twt_checkshot_ms": 1059.0,
+      "twt_sonic_ms": 1020.3118137872239,
+      "drift_ms": 38.688186212776145,
+      "d_drift_ms": 0.4672048655898209,
+      "v_int_checkshot_m_s": 2262.5000000000437,
+      "v_int_sonic_m_s": 2402.82653079448
+    },
+    {
+      "md_m": 1068.74,
+      "twt_checkshot_ms": 1068.0,
+      "twt_sonic_ms": 1029.0044623641143,
+      "drift_ms": 38.995537635885704,
+      "d_drift_ms": 0.30735142310955865,
+      "v_int_checkshot_m_s": 2411.111111111059,
+      "v_int_sonic_m_s": 2496.362277624952
+    },
+    {
+      "md_m": 1094.12,
+      "twt_checkshot_ms": 1086.0,
+      "twt_sonic_ms": 1049.7967024722943,
+      "drift_ms": 36.20329752770579,
+      "d_drift_ms": -2.792240108179911,
+      "v_int_checkshot_m_s": 2819.9999999999845,
+      "v_int_sonic_m_s": 2441.295393661318
+    },
+    {
+      "md_m": 1134.73,
+      "twt_checkshot_ms": 1117.0,
+      "twt_sonic_ms": 1084.2853321877642,
+      "drift_ms": 32.71466781223587,
+      "d_drift_ms": -3.4886297154699264,
+      "v_int_checkshot_m_s": 2620.0000000000155,
+      "v_int_sonic_m_s": 2354.979037151166
+    },
+    {
+      "md_m": 1174.62,
+      "twt_checkshot_ms": 1146.0,
+      "twt_sonic_ms": 1117.2854041399837,
+      "drift_ms": 28.714595860016125,
+      "d_drift_ms": -4.000071952219741,
+      "v_int_checkshot_m_s": 2751.03448275862,
+      "v_int_sonic_m_s": 2417.570486376881
+    },
+    {
+      "md_m": 1197.08,
+      "twt_checkshot_ms": 1165.0,
+      "twt_sonic_ms": 1138.438578293304,
+      "drift_ms": 26.561421706695842,
+      "d_drift_ms": -2.1531741533202826,
+      "v_int_checkshot_m_s": 2364.2105263157773,
+      "v_int_sonic_m_s": 2123.558368801544
+    },
+    {
+      "md_m": 1252.26,
+      "twt_checkshot_ms": 1213.0,
+      "twt_sonic_ms": 1191.9207317671544,
+      "drift_ms": 21.079268232845784,
+      "d_drift_ms": -5.482153473850058,
+      "v_int_checkshot_m_s": 2299.1666666666674,
+      "v_int_sonic_m_s": 2063.4920778565925
+    },
+    {
+      "md_m": 1285.09,
+      "twt_checkshot_ms": 1242.0,
+      "twt_sonic_ms": 1223.8999311011357,
+      "drift_ms": 18.100068898864173,
+      "d_drift_ms": -2.9791993339816116,
+      "v_int_checkshot_m_s": 2264.1379310344846,
+      "v_int_sonic_m_s": 2053.2096289924516
+    }
+  ],
+  "marker_misfit": {
+    "checkshot_linear": [
+      {
+        "horizon": "FS8",
+        "marker": "FS8",
+        "marker_md_m": 795.18,
+        "horizon_twt_ms": 793.6519432001904,
+        "tdr_twt_ms": 794.0,
+        "misfit_ms": 0.3480567998095694
+      },
+      {
+        "horizon": "FS7",
+        "marker": "FS7",
+        "marker_md_m": 927.28,
+        "horizon_twt_ms": 941.0610970171712,
+        "tdr_twt_ms": 932.0,
+        "misfit_ms": -9.061097017171164
+      },
+      {
+        "horizon": "Truncation",
+        "marker": "Truncation 1",
+        "marker_md_m": 1025.42,
+        "horizon_twt_ms": 1032.7978308385757,
+        "tdr_twt_ms": 1031.0,
+        "misfit_ms": -1.7978308385756918
+      },
+      {
+        "horizon": "MFS4",
+        "marker": "MFS4",
+        "marker_md_m": 1068.74,
+        "horizon_twt_ms": 1075.9603176827884,
+        "tdr_twt_ms": 1068.0,
+        "misfit_ms": -7.9603176827884
+      }
+    ],
+    "sonic_drift": [
+      {
+        "horizon": "FS8",
+        "marker": "FS8",
+        "marker_md_m": 795.18,
+        "horizon_twt_ms": 793.6519432001904,
+        "tdr_twt_ms": 794.0017910234392,
+        "misfit_ms": 0.3498478232487514
+      },
+      {
+        "horizon": "FS7",
+        "marker": "FS7",
+        "marker_md_m": 927.28,
+        "horizon_twt_ms": 941.0610970171712,
+        "tdr_twt_ms": 932.0001451243476,
+        "misfit_ms": -9.060951892823596
+      },
+      {
+        "horizon": "Truncation",
+        "marker": "Truncation 1",
+        "marker_md_m": 1025.42,
+        "horizon_twt_ms": 1032.7978308385757,
+        "tdr_twt_ms": 1030.9978748968458,
+        "misfit_ms": -1.799955941729877
+      },
+      {
+        "horizon": "MFS4",
+        "marker": "MFS4",
+        "marker_md_m": 1068.74,
+        "horizon_twt_ms": 1075.9603176827884,
+        "tdr_twt_ms": 1067.998708844693,
+        "misfit_ms": -7.961608838095344
+      }
+    ]
+  },
+  "flag_intervals": [
+    {
+      "flag": "flag_rhob_missing",
+      "top_m": 48.0,
+      "base_m": 261.9,
+      "thickness_m": 213.89999999999998
+    },
+    {
+      "flag": "flag_dt_constant_fill",
+      "top_m": 698.25,
+      "base_m": 760.5,
+      "thickness_m": 62.25
+    },
+    {
+      "flag": "flag_dt_linear_fill",
+      "top_m": 48.15,
+      "base_m": 304.65,
+      "thickness_m": 256.5
+    },
+    {
+      "flag": "flag_dt_linear_fill",
+      "top_m": 1469.1001,
+      "base_m": 1473.0,
+      "thickness_m": 3.8998999999998887
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 266.1,
+      "base_m": 270.6,
+      "thickness_m": 4.5
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 271.35,
+      "base_m": 285.6,
+      "thickness_m": 14.25
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 286.05,
+      "base_m": 289.5,
+      "thickness_m": 3.4499999999999886
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 291.0,
+      "base_m": 294.15,
+      "thickness_m": 3.1499999999999773
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 295.35,
+      "base_m": 299.85,
+      "thickness_m": 4.5
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 301.35,
+      "base_m": 304.5,
+      "thickness_m": 3.1499999999999773
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 313.8,
+      "base_m": 315.0,
+      "thickness_m": 1.1999999999999886
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 315.75,
+      "base_m": 320.1,
+      "thickness_m": 4.350000000000023
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 320.85,
+      "base_m": 326.7,
+      "thickness_m": 5.849999999999966
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 327.15,
+      "base_m": 342.0,
+      "thickness_m": 14.850000000000023
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 342.6,
+      "base_m": 344.55,
+      "thickness_m": 1.9499999999999886
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 346.05,
+      "base_m": 348.9,
+      "thickness_m": 2.849999999999966
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 349.5,
+      "base_m": 352.35,
+      "thickness_m": 2.8500000000000227
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 355.8,
+      "base_m": 357.9,
+      "thickness_m": 2.099999999999966
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 361.65,
+      "base_m": 366.6,
+      "thickness_m": 4.9500000000000455
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 367.2,
+      "base_m": 368.4,
+      "thickness_m": 1.1999999999999886
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 370.35,
+      "base_m": 404.85,
+      "thickness_m": 34.5
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 405.9,
+      "base_m": 418.65,
+      "thickness_m": 12.75
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 419.1,
+      "base_m": 425.4,
+      "thickness_m": 6.2999999999999545
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 430.05,
+      "base_m": 432.0,
+      "thickness_m": 1.9499999999999886
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 435.15,
+      "base_m": 443.4,
+      "thickness_m": 8.25
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 444.3,
+      "base_m": 448.65,
+      "thickness_m": 4.349999999999966
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 466.5,
+      "base_m": 503.4,
+      "thickness_m": 36.89999999999998
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 504.6,
+      "base_m": 533.4,
+      "thickness_m": 28.799999999999955
+    },
+    {
+      "flag": "flag_rhob_implausible",
+      "top_m": 535.5,
+      "base_m": 537.9,
+      "thickness_m": 2.3999999999999773
+    },
+    {
+      "flag": "flag_washout",
+      "top_m": 261.9,
+      "base_m": 691.35,
+      "thickness_m": 429.45000000000005
+    },
+    {
+      "flag": "flag_washout",
+      "top_m": 783.45,
+      "base_m": 800.25,
+      "thickness_m": 16.799999999999955
+    },
+    {
+      "flag": "flag_washout",
+      "top_m": 801.9,
+      "base_m": 803.85,
+      "thickness_m": 1.9500000000000455
+    },
+    {
+      "flag": "flag_washout",
+      "top_m": 1044.75,
+      "base_m": 1045.8,
+      "thickness_m": 1.0499999999999545
+    },
+    {
+      "flag": "flag_washout",
+      "top_m": 1494.6001,
+      "base_m": 1499.8501,
+      "thickness_m": 5.25
+    },
+    {
+      "flag": "flag_caliper_missing",
+      "top_m": 48.0,
+      "base_m": 261.75,
+      "thickness_m": 213.75
+    }
+  ]
+}

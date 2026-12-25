@@ -1,0 +1,5 @@
+variant,valid samples,scored,r00,p00,best phase,best shift ms,best |r|,p family-wise,bin-vs-exact error,polarity,LS nested OOF r
+"A  legacy inputs (no QC, checkshot-linear TDR, bin-sum)",307,286,-0.11246682609074274,0.20388349514563106,15.0,20.0,0.1747762542182809,0.7621359223300971,0.6667205728127628,INCONCLUSIVE (zero-phase tie not significant),0.07368454586472771
+"B  + log QC (washout, fills, implausible density)",156,131,-0.19392165851357338,0.0784313725490196,60.0,-20.0,0.235920069683246,0.7058823529411765,0.6453808012640052,INCONCLUSIVE (zero-phase tie not significant),NOT RUN: 52 scoreable samples < 150
+C  + sonic-drift TDR,154,129,-0.26809224325286374,0.02040816326530612,135.0,36.0,0.3344455828719168,0.02040816326530612,0.6943895043305522,REVERSED (AI increase -> trough),NOT RUN: 51 scoreable samples < 150
+D  + band-limited resampling (= final),154,134,-0.308757252408687,0.037037037037037035,-180.0,0.0,0.308757252408687,0.5370370370370371,0.0007787088001718263,REVERSED (AI increase -> trough),NOT RUN: 62 scoreable samples < 150

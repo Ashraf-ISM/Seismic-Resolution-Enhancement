@@ -1,0 +1,8 @@
+,statistical,well-tied
+length (ms),124.0,124.0
+sampling interval (ms),4.0,4.0
+peak frequency (Hz),58.41064453125,59.87548828125
+dominant = power-mean frequency (Hz),45.33922203831875,39.849259427206604
+-10 dB band low (Hz),5.55419921875,1.5869140625
+-10 dB band high (Hz),78.79638671875,67.07763671875
+time of max |amplitude| (ms),0.0,0.0

@@ -1,0 +1,61 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large seismic datasets
+*.sgy
+*.segy
+*.su
+*.npz
+*.npy
+*.zarr/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Temporary & build/cache files
+*.tmp
+*.log
+.DS_Store
+.~lock.*
+*.egg-info/
+.pytest_cache/
+F3_INTERACTIVE_VIEWER/cache/
+
+# Raw archives & downloaded external datasets
+*.tar
+*.tar.gz
+*.gz
+*.zip
+data/marmousi2/raw/
+
+# Include the locked 1.9 MB frozen Stage 4C checkpoint for reproducibility
+!notebooks/outputs/stage4c/unet_4c_best.pt
+
+# Skip individual files > 24 MB (kept intact locally; host large decks/notebooks via GitHub Releases)
+PRESENTATION/Final_SEIS-RES.pptx
+PRESENTATION/seismic_res_enhance.pptx
+MAP_ABLATION_STUDY_2026/figures/reconstruction_comparison.png
+notebooks/stage5/notebooks/F3_Stage5_Physics_Guided_Resolution_Enhancement.ipynb
+notebooks/stage6_final/notebooks/F3_Stage6_Final_Validation_and_3D_Demo.ipynb
+notebooks/stage6_marmousi_benchmark/notebooks/Marmousi2_ZeroShot_External_Benchmark.ipynb
+notebooks/stage6_marmousi_resolution_study/Marmousi2_Resolution_Proof_and_Final_Sections.ipynb
+notebooks/stage5_nonstationary/notebooks/F3_Stage3_NonStationary_Wavelet_Evaluation.ipynb
+notebooks/stage6_synthetic_validation/notebooks/Synthetic_vs_Real_F3_Validation.ipynb
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example

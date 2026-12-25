@@ -1,0 +1,5 @@
+baseline,correlation,n
+legacy autocorrelation-as-wavelet,-0.15073472483237024,256
+statistical zero-phase (sqrt PSD),-0.12936827148065771,256
+Ricker @ 58 Hz,-0.07790018296507421,256
+"statistical zero-phase, point-sampled R (legacy grid)",-0.18943500132874624,256

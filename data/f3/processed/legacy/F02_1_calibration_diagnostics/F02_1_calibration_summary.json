@@ -1,0 +1,96 @@
+{
+  "well": "F02-1",
+  "target_trace": {
+    "inline": 362,
+    "crossline": 336,
+    "neighbourhood_radius": 2,
+    "available_neighbourhood_traces": 25
+  },
+  "segy": {
+    "trace_count": 600515,
+    "samples_per_trace": 462,
+    "sample_interval_us": 4000.0,
+    "sample_interval_ms": 4.0,
+    "time_start_ms": 4.0,
+    "time_end_ms": 1848.0,
+    "inline_min": 100,
+    "inline_max": 750,
+    "inline_count": 651,
+    "crossline_min": 300,
+    "crossline_max": 1250,
+    "crossline_count": 951,
+    "unique_il_xl_pairs": 600515,
+    "expected_rectangular_pairs": 619101,
+    "missing_rectangular_pairs": 18586
+  },
+  "ai_qc": {
+    "log_samples": 9680,
+    "valid_rhob": 8253,
+    "valid_dt": 9680,
+    "valid_las_ai": 9680,
+    "valid_ai_comparisons": 8253,
+    "median_vp_m_s": 1978.6566272588138,
+    "median_ai_las": 3953107.375,
+    "median_las_to_calculated_ai_ratio": 1.000001191656609
+  },
+  "checkshot_qc": {
+    "observations": 25,
+    "depth_min_m": 30.0,
+    "depth_max_m": 3150.0,
+    "twt_min_s": 0.0,
+    "twt_max_s": 3.234,
+    "raw_depth_reversals": 0,
+    "duplicate_depths_after_sort": 0,
+    "nonincreasing_twt_after_depth_sort": 0
+  },
+  "well_reflectivity_qc": {
+    "total_log_samples": 9680,
+    "valid_rhob_samples": 8253,
+    "valid_dt_samples": 9680,
+    "valid_las_ai_samples": 9680,
+    "valid_impedance_samples": 8253,
+    "valid_adjacent_impedance_pairs": 8252,
+    "valid_reflectivity_mapped_to_twt": 8252,
+    "mapped_depth_min_m": 262.125,
+    "mapped_depth_max_m": 1499.7751,
+    "mapped_twt_min_ms": 241.16883116883116,
+    "mapped_twt_max_ms": 1466.1595052572518,
+    "reflectivity_mean": -7.276916998270151e-06,
+    "reflectivity_std": 0.00769643292443987,
+    "reflectivity_min": -0.05884795107726012,
+    "reflectivity_max": 0.08440366178925204
+  },
+  "time_overlap": {
+    "seismic_start_ms": 4.0,
+    "seismic_end_ms": 1848.0,
+    "well_reflectivity_start_ms": 241.16883116883116,
+    "well_reflectivity_end_ms": 1466.1595052572518,
+    "overlap_start_ms": 241.16883116883116,
+    "overlap_end_ms": 1466.1595052572518,
+    "has_positive_duration_overlap": true,
+    "overlap_duration_ms": 1224.9906740884207
+  },
+  "full_trace_spectrum": {
+    "dominant_frequency_hz": 58.59375,
+    "approx_minus3db_bin_range_hz": [
+      43.9453125,
+      62.5
+    ],
+    "nyquist_hz": 125.0
+  },
+  "overlap_spectrum": {
+    "samples_in_overlap": 306,
+    "dominant_frequency_hz": 58.59375,
+    "approx_minus3db_bin_range_hz": [
+      37.109375,
+      62.5
+    ]
+  },
+  "interpretation_cautions": [
+    "Full-trace dominant frequency is not a wavelet estimate.",
+    "Well reflectivity is log-derived and is not exact ground truth.",
+    "No extrapolation beyond checkshot coverage was performed.",
+    "Missing log samples were preserved; no interpolation across gaps was performed.",
+    "No seismic prediction or enhancement was performed in this notebook."
+  ]
+}

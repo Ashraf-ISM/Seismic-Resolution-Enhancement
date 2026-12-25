@@ -1,0 +1,25 @@
+# Stage C: well-constrained field fine-tuning (training wells ONLY)
+# Blind wells listed in blind_well.blind_wells must never enter training.
+# Physics conventions are inherited from base.yaml: Q attenuation uses
+# tau = two-way time (TWT, s) from the trace origin, canonical blend = input,
+# window_ms = 40. Override here only for a documented reason.
+defaults:
+  - f3.yaml
+
+experiment:
+  name: stage_c
+  stage: C
+
+loss:
+  data: 1.0
+  sparsity: 0.05
+  structural: 0.01
+  well: 1.0                  # PLACEHOLDER
+  supervised: 0.0
+  supervised_mix: 0.0
+
+train:
+  lr: 1.0e-5
+  epochs: 20                 # PLACEHOLDER
+  batch_size: 16
+  init_checkpoint: null      # Stage B checkpoint (required at run time)

@@ -1,0 +1,26 @@
+# Stage B: self-supervised field adaptation
+# Dataset defaults to F3; switch to Volve with `defaults: [volve.yaml]`.
+# Physics conventions are inherited from base.yaml: Q attenuation uses
+# tau = two-way time (TWT, s) from the trace origin, canonical blend = input,
+# window_ms = 40. Override here only for a documented reason.
+defaults:
+  - f3.yaml
+
+experiment:
+  name: stage_b
+  stage: B
+
+loss:
+  data: 1.0
+  sparsity: 0.05
+  structural: 0.01
+  well: 0.0
+  supervised: 1.0            # weight applied to the mixed-in synthetic patches only
+  supervised_mix: 0.2        # see FLAGGED note in base.yaml
+  structural_type: tv
+
+train:
+  lr: 1.0e-5
+  epochs: 30
+  batch_size: 16
+  init_checkpoint: null      # Stage A checkpoint (required at run time)

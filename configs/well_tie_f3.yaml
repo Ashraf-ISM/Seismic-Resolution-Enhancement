@@ -1,0 +1,86 @@
+# =====================================================================
+# F3 seismic-well tie and wavelet calibration (seisres.welltie)
+#
+# Paths are relative to the project root ($SEISRES_ROOT or the notebook's
+# project root). Thresholds are deliberate choices; change them only with a
+# documented reason (docs/well_tie/audit_report.md). Never relax a gate
+# threshold to obtain a PASS.
+# Floats are written with a decimal point and signed exponent where needed.
+# =====================================================================
+
+paths:
+  raw_wells_dir: data/f3/raw/wells
+  opendtect_dir: data/f3/raw/opendtect
+  seismic_dir: data/f3/processed/well_seismic
+  horizons_csv: data/f3/raw/horizons/horizon_twt_at_wells.csv
+  legacy_dir: data/f3/processed/legacy
+  output_dir: outputs/well_tie
+
+wells: [F02-1, F03-2, F03-4, F06-1]
+
+# Auxiliary LAS with caliper / raw sonic (only exists for F02-1 in the F3 package).
+aux_las:
+  F02-1: legacy_2006/F02-01_logs.las
+
+srd_m: 0.0                      # seismic reference datum (survey file: MSL)
+
+log_qc:
+  fill_min_len_m: 3.0           # constant / straight-line runs >= this length are treated as gap fills
+  linear_tol_us_m: 0.05         # |2nd difference| below this = straight-line interpolation (real sonic: ~1-10 us/m)
+  rhob_range: [1600.0, 3000.0]  # kg/m3; < 1.6 g/cc implies > ~65 % porosity, implausible for these burial depths
+  vp_range: [1400.0, 7000.0]    # m/s
+  bit_size_in: 12.25            # assumption (caliper baseline ~12.8 in in good hole); see MANUAL_CHECKS
+  max_washout_in: 2.0           # caliper - bit > 2 in => density unreliable
+  caliper_peg_in: 16.0          # caliper at/above its maximum reading => hole larger than measurable
+  exclude_caliper_missing: false
+
+tdr:
+  method: sonic_drift           # sonic_drift (checkshot-calibrated sonic) | checkshot_linear (legacy)
+
+reflectivity:
+  method: sinc                  # sinc (band-limited, exact sub-sample timing) | bin_sum (legacy boxcar)
+  coverage_min: 0.9             # a grid sample is valid if >= 90 % of its (sinc-weighted) log interfaces are QC-good
+
+wavelet:
+  stat_length: 41               # samples (160 ms at 4 ms)
+  stat_nperseg: 64
+
+scan:
+  support_eps: 0.05             # at most 5 % of the fixed wavelet's energy may fall on log gaps
+  phase_step_deg: 15
+  max_shift_samples: 10
+  n_perm: 2000
+  n_boot: 1000
+
+lsq:
+  min_scoreable: 150            # >= 6 folds x 25 samples and >= 3.5 x the longest wavelet
+  wavelet_lengths: [21, 31, 41]
+  ridge_values: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  smooth_values: [1.0e-2, 1.0e-1, 1.0, 10.0]
+  n_outer: 6
+  n_inner: 5
+  purge_factor: 1.0
+  n_boot: 2000
+  n_perm: 2000
+
+gate:
+  max_well_trace_distance_m: 17.7      # half the 25 m x 25 m bin diagonal: the trace is the nearest bin centre
+  min_frac_window_valid: 0.6
+  max_marker_misfit_ms: 8.0
+  min_corr: 0.5
+  max_p: 0.05
+  min_ci_low: 0.2
+  max_abs_shift_ms: 8.0
+  amp_ratio: [0.8, 1.25]
+  min_fold_wavelet_corr: 0.8
+
+# Horizon (interpreted, Rawdata/Surface_data) -> well marker name. Equivalence by name is an interpretation.
+horizon_marker_aliases:
+  FS8: FS8
+  FS7: FS7
+  Truncation: Truncation 1
+  MFS4: MFS4
+  FS6: FS6
+  Top-Foresets: Top Foresets
+
+seed: 42

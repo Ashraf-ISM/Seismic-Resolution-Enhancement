@@ -1,0 +1,445 @@
+{
+  "created_utc": "2026-11-20T06:39:44+00:00",
+  "f3_root": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023",
+  "files": [
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/F02-1_TD.txt",
+      "copy": "data/f3/raw/wells/Checkshot/F02-1_TD.txt",
+      "bytes": 311,
+      "sha256": "564dadc09369a92c709ec0096db2656b92a752d8c3343c77f759be1bcae3bf5e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/F03-2_TD.txt",
+      "copy": "data/f3/raw/wells/Checkshot/F03-2_TD.txt",
+      "bytes": 242,
+      "sha256": "027c4b4d0df01f0e2980b3f9afef593a6abdb6997e6a9a0abc599513d244f111"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/F03-4_TD.txt",
+      "copy": "data/f3/raw/wells/Checkshot/F03-4_TD.txt",
+      "bytes": 422,
+      "sha256": "ee6296a5988a8077f200c0ee18981390894e8d9713f97baa9a7f959bfe76e1f9"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/F06-1_TD.txt",
+      "copy": "data/f3/raw/wells/Checkshot/F06-1_TD.txt",
+      "bytes": 224,
+      "sha256": "e165b5636ad01cd7b118b7f71b8eefa615523ec1b26da78d24cd42a87cdf68df"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/old/F02-01_DT_TVDSS.txt",
+      "copy": "data/f3/raw/wells/Checkshot/old/F02-01_DT_TVDSS.txt",
+      "bytes": 16875,
+      "sha256": "4e6d8e2b66cf86a4c886a3a37b349c93c358145cc43cd618b0989eac75197c15"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/old/F03-02_DT_TVDSS.txt",
+      "copy": "data/f3/raw/wells/Checkshot/old/F03-02_DT_TVDSS.txt",
+      "bytes": 11367,
+      "sha256": "b80c667614f21242498f9b275d41862f1ff98bdd679c0203ce0dd9782ac4836e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/old/F03-04_DT_TVDSS.txt",
+      "copy": "data/f3/raw/wells/Checkshot/old/F03-04_DT_TVDSS.txt",
+      "bytes": 9855,
+      "sha256": "a867407b706f2df00446ee9cd44cfec6dbd0b7c81b7560f7de0b9cdf45b08d7e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Checkshot/old/F06-01_DT_TVDSS.txt",
+      "copy": "data/f3/raw/wells/Checkshot/old/F06-01_DT_TVDSS.txt",
+      "bytes": 9018,
+      "sha256": "813833fb249a5650479bbbf080956117ca9dec6811a59b971399e2023ff35187"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/DT_model/F02-1_TD.txt",
+      "copy": "data/f3/raw/wells/DT_model/F02-1_TD.txt",
+      "bytes": 200880,
+      "sha256": "7d2f570a0f162123eec92ddb316597071078dd79bc7eb94a51928c195d94bb68"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/DT_model/F03-2_TD.txt",
+      "copy": "data/f3/raw/wells/DT_model/F03-2_TD.txt",
+      "bytes": 312201,
+      "sha256": "bf38c0c01021c736cb2c7d9790a750d75b3970c28f7ca0afa4c04002f2308170"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/DT_model/F03-4_TD.txt",
+      "copy": "data/f3/raw/wells/DT_model/F03-4_TD.txt",
+      "bytes": 236223,
+      "sha256": "fbdcca9b1b0e6875fee0c853561e4f4ddf5200634fbdceebbd31fd28d8319479"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/DT_model/F06-1_TD.txt",
+      "copy": "data/f3/raw/wells/DT_model/F06-1_TD.txt",
+      "bytes": 194859,
+      "sha256": "b18cbccfec4daa4b248b3c4258d84097db7d1c2fa6a2ea303d660922a1a5f2b9"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Lasfiles/F02-1_logs.las",
+      "copy": "data/f3/raw/wells/Lasfiles/F02-1_logs.las",
+      "bytes": 1240650,
+      "sha256": "279bcfcd007248119a664cc1402985c6181dde52aa4067aaf1efb9b1673ceddb"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Lasfiles/F03-2_logs.las",
+      "copy": "data/f3/raw/wells/Lasfiles/F03-2_logs.las",
+      "bytes": 1900655,
+      "sha256": "81a2b1ba01e5ccd036cd6f050ff0fdfd7656e761de8b5d3f1f9961535aa34367"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Lasfiles/F03-4_logs.las",
+      "copy": "data/f3/raw/wells/Lasfiles/F03-4_logs.las",
+      "bytes": 1684655,
+      "sha256": "2fb2d1a43d50e6e9db403915708830f925eaa0dad9fb23cd542eda8d6e0ddae2"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Lasfiles/F06-1_logs.las",
+      "copy": "data/f3/raw/wells/Lasfiles/F06-1_logs.las",
+      "bytes": 1223079,
+      "sha256": "37a900cb1c027233702b33f881493d226feec527e1bfcc71b9bc60902a26fea6"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Tops/F02-1_markers.txt",
+      "copy": "data/f3/raw/wells/Tops/F02-1_markers.txt",
+      "bytes": 356,
+      "sha256": "49aa37a1c72dca40eb5ed923b07fe552a673cc3649e8b461eb6366eb502ca564"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Tops/F03-2_markers.txt",
+      "copy": "data/f3/raw/wells/Tops/F03-2_markers.txt",
+      "bytes": 276,
+      "sha256": "8642183cc3fff27405934d3f3e3e15f119f53b730abbcf2b1a96edb87dd70880"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Tops/F03-4_markers.txt",
+      "copy": "data/f3/raw/wells/Tops/F03-4_markers.txt",
+      "bytes": 488,
+      "sha256": "ba45e9fe8ea74f96045092379162fb6abc7f185c4daf56e86cea88ea64339c26"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Tops/F06-1_markers.txt",
+      "copy": "data/f3/raw/wells/Tops/F06-1_markers.txt",
+      "bytes": 245,
+      "sha256": "ed71cdcb89c3815b7d6a2370e6c7a1632ee27bf22d2d3aaac528fc8c06e350df"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Tops/F3-well-markers.xls",
+      "copy": "data/f3/raw/wells/Tops/F3-well-markers.xls",
+      "bytes": 25600,
+      "sha256": "a68c7a591a7616501dc8677d3b291bc287e4b14104b94addafa0263bc45ac5b5"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Track/F02-1.track",
+      "copy": "data/f3/raw/wells/Track/F02-1.track",
+      "bytes": 53,
+      "sha256": "6f731b44a74903087b622e051c62250ce087087d56f1ee5560ae0b633cb9fffc"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Track/F03-2.track",
+      "copy": "data/f3/raw/wells/Track/F03-2.track",
+      "bytes": 53,
+      "sha256": "05be249c9fd03c0cc6ba899fc828c87754820e6131293ec3543281e32fedc141"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Track/F03-4.track",
+      "copy": "data/f3/raw/wells/Track/F03-4.track",
+      "bytes": 53,
+      "sha256": "1e5389a8cc8a9e49047c6b0dcb5bfa4c8e5bd3c96325e4a81016af0d44075cba"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/All_wells_RawData_extracted/All_wells_RawData/Track/F06-1.track",
+      "copy": "data/f3/raw/wells/Track/F06-1.track",
+      "bytes": 63,
+      "sha256": "7f4c17a4f6ffbf9126de4b8115a9d19aa96a8f2fa68c0faf7dd607849c8cf597"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F02-1.well",
+      "copy": "data/f3/raw/opendtect/WellInfo/F02-1.well",
+      "bytes": 218,
+      "sha256": "593dfdbab298c63b2521eac2e2c9a131700c0ea0e95ff6b73b07fb0555d47d4a"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F02-1.csmdl",
+      "copy": "data/f3/raw/opendtect/WellInfo/F02-1.csmdl",
+      "bytes": 455,
+      "sha256": "56fe68d6302c33d2a1f6d90e4dc70c10a55e1042da9e4c4680bef498d95b0e70"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F02-1.wlt",
+      "copy": "data/f3/raw/opendtect/WellInfo/F02-1.wlt",
+      "bytes": 119889,
+      "sha256": "4f6f616cc4720c5a301b0fe4c614c4793f14edfc1d113f4f8b0a9f21e6ce95f6"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F02-1.wlm",
+      "copy": "data/f3/raw/opendtect/WellInfo/F02-1.wlm",
+      "bytes": 1579,
+      "sha256": "5a77efd2ddbb51bbf2e46513ea3d750e68092f96b861871c30b336002f0e5f58"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F02-1.tie",
+      "copy": "data/f3/raw/opendtect/WellInfo/F02-1.tie",
+      "bytes": 1810,
+      "sha256": "fc932d25a8e73a58b775e8371f00c5012206685912fc83ae0af60333e4a8a77c"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-2.well",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-2.well",
+      "bytes": 218,
+      "sha256": "b54f6291b1bfa13d53e0d4eab305674a70ed40010e03797259edf7ed4f7163bf"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-2.csmdl",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-2.csmdl",
+      "bytes": 362,
+      "sha256": "d8d5c86ad892be6fcdb1de36c58a5964f30dc627a1ca975286033350cc9eec9e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-2.wlt",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-2.wlt",
+      "bytes": 190350,
+      "sha256": "8e1887932a6547eea1340da9dd61b6ea01dc30eaf26dbf54f79a185a0605444e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-2.wlm",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-2.wlm",
+      "bytes": 1558,
+      "sha256": "97aefcc9f4b96d271d7c939848a6d6c01f92f3e738a42b18212103f1a6a79cf7"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-2.tie",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-2.tie",
+      "bytes": 1809,
+      "sha256": "ab5b690d9f1d8afb63a812ab27821185b581c5b5c1e8c07a52203a4150447794"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-4.well",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-4.well",
+      "bytes": 831,
+      "sha256": "179663f06d0570dc4ce3309c0ff761eee30d20a56cf28501ba1fcc2976d2f44c"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-4.csmdl",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-4.csmdl",
+      "bytes": 530,
+      "sha256": "0c0e10e80849c974d8e49d678478ab4c119bdd2f6c2ab0630f24a8e88b1ee232"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-4.wlt",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-4.wlt",
+      "bytes": 127798,
+      "sha256": "c022bd26fd36855d16ecb845b485b5714d0c0fae09cabbbfc1bb0cebfeb39a8b"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-4.wlm",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-4.wlm",
+      "bytes": 1535,
+      "sha256": "d5371ad58a296c61278c2f163020aebfeec25ad84afab44c44bcabe694f5da97"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F03-4.tie",
+      "copy": "data/f3/raw/opendtect/WellInfo/F03-4.tie",
+      "bytes": 1833,
+      "sha256": "fd56944b54fbd607e79791b02499cfd5bbd000fde89d8be9b5319d17d0ef44e4"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F06-1.well",
+      "copy": "data/f3/raw/opendtect/WellInfo/F06-1.well",
+      "bytes": 236,
+      "sha256": "57bc8e0150abe2ce64d2829146829ff513bb5e3ce4b388229ab5314ca3dfccb2"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F06-1.csmdl",
+      "copy": "data/f3/raw/opendtect/WellInfo/F06-1.csmdl",
+      "bytes": 368,
+      "sha256": "eb8db9f56819ef3ce5d27b1e1a24271416374a70cbb3c454568545a6af0c4bac"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F06-1.wlt",
+      "copy": "data/f3/raw/opendtect/WellInfo/F06-1.wlt",
+      "bytes": 115612,
+      "sha256": "2726f46a75ea8141275e130fc7a29b37d1badd9ae7e3bce89c42ae06670bb274"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F06-1.wlm",
+      "copy": "data/f3/raw/opendtect/WellInfo/F06-1.wlm",
+      "bytes": 1579,
+      "sha256": "eccc1a61e5c6c1ecc84802b86c1cf67dcca81592eb0d5e9ab77757d6aae90b66"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/WellInfo/F06-1.tie",
+      "copy": "data/f3/raw/opendtect/WellInfo/F06-1.tie",
+      "bytes": 1800,
+      "sha256": "89049478af74887679c52748ac2fa430354e06402205b2066358d226bf8e7411"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Seismics/stat_120.wvlt",
+      "copy": "data/f3/raw/opendtect/Seismics/stat_120.wvlt",
+      "bytes": 357,
+      "sha256": "e7eabd522aa0c211a1f0576e8abaf507cb44d4e75f98c2db41727d9d7e6ea047"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/.survey",
+      "copy": "data/f3/raw/opendtect/survey.txt",
+      "bytes": 779,
+      "sha256": "1fb1a176a33e078b1d00e1e5075327db9e4c5c5df86e1c0d19a859a21b5d9fca"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_calibration_diagnostics/F02_1_calibration_summary.json",
+      "copy": "data/f3/processed/legacy/F02_1_calibration_diagnostics/F02_1_calibration_summary.json",
+      "bytes": 2896,
+      "sha256": "93f1c62875ca60ef518162e48fc5972d0fcf769286a5509c63aecd1825e6cd39"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_calibration_diagnostics/F02_1_well_reflectivity_TWT.npz",
+      "copy": "data/f3/processed/legacy/F02_1_calibration_diagnostics/F02_1_well_reflectivity_TWT.npz",
+      "bytes": 187785,
+      "sha256": "9247b25579294522b934b0e22b4bfc83f32c0c0612d9f845dcc0b9331f11db6f"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_calibration_diagnostics/seismic_neighbourhood.npz",
+      "copy": "data/f3/processed/legacy/F02_1_calibration_diagnostics/seismic_neighbourhood.npz",
+      "bytes": 41408,
+      "sha256": "6b4a630adff9362c50b94e3069ca9b8057ef54929483e92e381fc93cd669f118"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_calibration_diagnostics/seismic_neighbourhood_qc.csv",
+      "copy": "data/f3/processed/legacy/F02_1_calibration_diagnostics/seismic_neighbourhood_qc.csv",
+      "bytes": 2162,
+      "sha256": "b0d714fa89f14cefdfbbc70162b420fbbda0666d5b64d969e8df2324c4d7af03"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/F02_1_wavelet_tie_products.npz",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/F02_1_wavelet_tie_products.npz",
+      "bytes": 13629,
+      "sha256": "37fba7181eee0d6ae3ea6e7f8616df692897bdfb0424c974f6cdcbc4b6c907b4"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/F02_1_wavelet_tie_report.json",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/F02_1_wavelet_tie_report.json",
+      "bytes": 8435,
+      "sha256": "0345e172298c61686b2aeaf661fe4a205139e11fdac7c878b8293f68b453ec4a"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/F02_1_welltied_wavelet.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/F02_1_welltied_wavelet.csv",
+      "bytes": 1425,
+      "sha256": "3b06fa07ba79681f605855d932f9ba7dfd7a68bead33bfa976715ba273e68beb"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/baseline_wavelet_scores.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/baseline_wavelet_scores.csv",
+      "bytes": 262,
+      "sha256": "44c06985408daab998068b86039bcdd7b1c80a8c99623fe435064e88169733f3"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/decision_gate.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/decision_gate.csv",
+      "bytes": 1124,
+      "sha256": "84b862cc9471bfb650693a7c80671bfae8e455cd457732a54e336ed16969944c"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/lateral_5x5_oof_correlation.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/lateral_5x5_oof_correlation.csv",
+      "bytes": 1675,
+      "sha256": "5881c5955e97415fc60f848bce3044984520055fddcd7337705ea28314ece785"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/phase_shift_scan.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/phase_shift_scan.csv",
+      "bytes": 10574,
+      "sha256": "6bd1c81d86110249f0ef8c1936ab32e9b98e8ba1076ab018ae2289c382a8abce"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/F02_1_synthetic_seismogram_wavelet_final/wavelet_parameter_grid_cv.csv",
+      "copy": "data/f3/processed/legacy/F02_1_synthetic_seismogram_wavelet_final/wavelet_parameter_grid_cv.csv",
+      "bytes": 5894,
+      "sha256": "f48b37d2f8f43341195f2b25377115940c2632341dbf249b4e38bdd4c17f46f9"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/F02-01_logs.las",
+      "copy": "data/f3/raw/wells/legacy_2006/F02-01_logs.las",
+      "bytes": 1028134,
+      "sha256": "e0ea573660b4a961a95738254008980e01ba8b570934e0c20165f99aea3ea86e"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/F02-01_TD.txt",
+      "copy": "data/f3/raw/wells/legacy_2006/F02-01_TD.txt",
+      "bytes": 336,
+      "sha256": "eaf6e351111edc1906d1be4b89e0f4d7e8b5f257be5f0984f5b6d0eb704a258f"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/F02-01_welltrack.txt",
+      "copy": "data/f3/raw/wells/legacy_2006/F02-01_welltrack.txt",
+      "bytes": 717,
+      "sha256": "0a0b98df2d12726530add12fb3c52ab5b6cbe012c819f8d5e496895aa3bd6969"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/F02-01_markers.txt",
+      "copy": "data/f3/raw/wells/legacy_2006/F02-01_markers.txt",
+      "bytes": 356,
+      "sha256": "49aa37a1c72dca40eb5ed923b07fe552a673cc3649e8b461eb6366eb502ca564"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Well_data/F02-01_DT_TVDSS.txt",
+      "copy": "data/f3/raw/wells/legacy_2006/F02-01_DT_TVDSS.txt",
+      "bytes": 16875,
+      "sha256": "4e6d8e2b66cf86a4c886a3a37b349c93c358145cc43cd618b0989eac75197c15"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS6.txt",
+      "copy": null,
+      "bytes": 11132398,
+      "sha256": "76457ca3ef9056d7596d20cd931e6c86f79d01168f612316d007fddf7ad606b7",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS7.txt",
+      "copy": null,
+      "bytes": 22278909,
+      "sha256": "0067587e1ece35d71c38dfa14e77f3051d6618a452d2a83e678d26cc9df9d02d",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS8.txt",
+      "copy": null,
+      "bytes": 21678870,
+      "sha256": "9337617b838cf59db50266412bb9346749261a91ba5074891e395808f774b50b",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-MFS4.txt",
+      "copy": null,
+      "bytes": 21710468,
+      "sha256": "3377d2c5f918938db06507197240a71192d6ba61fdbcfe01de06cc0a18f6b145",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Shallow.txt",
+      "copy": null,
+      "bytes": 22244600,
+      "sha256": "75ff555077a2c9f2ba4ca4ae7ac6b15d444fb5fe5637d6699425cb12b112febd",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Top-Foresets.txt",
+      "copy": null,
+      "bytes": 16753170,
+      "sha256": "d825d673212ce2b89dc9795babb309e956c838686d3526c874efefbd913249a8",
+      "note": "not copied; values at wells extracted"
+    },
+    {
+      "source": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Truncation.txt",
+      "copy": null,
+      "bytes": 21711035,
+      "sha256": "a3a11b5406214902d9f03cb22570ce2302f97d3be7d7eb8672c5fc6913e87c15",
+      "note": "not copied; values at wells extracted"
+    }
+  ],
+  "segy": {
+    "path": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Seismic_data.sgy",
+    "bytes": 699003060,
+    "sha256": "a2e9167c3b7ecf618bb852e96262090a632066cad6df3ce464bd1164552158e8",
+    "copied": false
+  }
+}

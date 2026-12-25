@@ -1,0 +1,186 @@
+# =====================================================================
+# seisres base configuration
+#
+# Every experiment config inherits from this file via `defaults:`.
+# Composition order: files listed in `defaults` are merged first (in order),
+# then the file's own keys, then command-line overrides (key.path=value).
+#
+# NOTE ON NUMBERS: PyYAML follows YAML 1.1, where `1e-5` is parsed as a
+# STRING, and so is `3.0e6`. Always write floats with a decimal point AND
+# a signed exponent: `1.0e-5`, `3.0e+6`.
+# tests/test_config.py enforces this.
+#
+# Values marked "PLACEHOLDER" are initial guesses that must be justified or
+# tuned by experiment before being reported.
+# =====================================================================
+
+experiment:
+  name: base
+  stage: null              # A | B | C | null (non-training runs)
+  seed: 42
+  deterministic: true      # torch deterministic algorithms where available
+  notes: ""
+
+paths:
+  # Relative paths resolve against $SEISRES_ROOT, else the current directory.
+  data_root: data
+  output_root: outputs
+  checkpoint_root: checkpoints
+
+data:
+  dataset: null            # synthetic | f3 | volve
+  root: null               # dataset root (set in dataset config)
+  raw_dir: null            # raw inputs: read-only, never modified
+  processed_dir: null      # all derived/processed data goes here
+  dt_ms: 2.0               # target sample interval (ms)
+  patch:
+    nt: 128                # time samples per patch
+    nx: 128                # traces per patch
+    stride_t: 64
+    stride_x: 64
+  normalization:
+    method: rms            # rms | none
+    scope: section         # section | patch | trace
+  time_channel: true       # second input channel = normalized TWT
+  split:
+    train: 0.8
+    val: 0.1
+    test: 0.1
+
+wavelet:
+  # Source wavelet W0(f) of the observed data (stationary reference at tau=0)
+  type: ricker              # ricker | ormsby | estimated
+  ricker:
+    frequency_hz: 30.0
+  ormsby:
+    f1: 5.0
+    f2: 10.0
+    f3: 40.0
+    f4: 50.0
+  phase_deg: 0.0
+  length_ms: 200.0
+  normalization: peak       # peak | energy
+
+physics:
+  # Q CONVENTION (fixed): W(f, tau) = W0(f) exp(-pi f tau / Q)
+  #   f in Hz, tau in seconds, Q dimensionless.
+  #   tau = TWO-WAY TIME (TWT) measured from the seismic trace origin (absolute
+  #   sample 0). No factor of 2 is applied: the reflection path is down and up.
+  #   For patches, absolute_time = t0 + local_sample_time (see forward.py).
+  attenuation:
+    enabled: true
+    model: constant_q_amplitude   # amplitude only; no dispersion yet
+    q: 100.0                      # dimensionless; effective (path-averaged) Q
+    learn_q: false
+    tau_convention: twt           # only 'twt' is defined; other values are rejected
+    normalize: null               # null (keep physical amplitude loss) | peak | energy
+  # Non-stationary operator window grid on absolute TWT.
+  # 40 ms chosen from the Phase 3 validation (docs/validation/phase3_forward_operator.md):
+  # vs. the exact per-reflector Q model, ~0.2-0.4 % error at 40 ms vs ~4-9 % at 200 ms
+  # (empirical, for a 30 Hz Ricker with Q = 50-100; not a universal constant).
+  # Ablation values: 40, 60, 80, 100, 200 (configs/ablations/forward_operator.yaml).
+  window_ms: 40.0
+  overlap: 0.5                    # fractional overlap of adjacent windows, in (0, 1)
+  taper: hann                     # blending taper for overlapping windows
+  # Canonical: 'input' (wavelet tied to reflector time tau, matching
+  # d(t,x) = int w(t - tau; tau) r(tau, x) dtau). 'output' is an ABLATION /
+  # sensitivity formulation only.
+  blend: input
+  # Modelling assumption: Q and the wavelet evolve with time but are shared
+  # spatially across the processed section / batch (wavelets: (N_windows, L)).
+
+target_wavelet:
+  # Broadband wavelet used ONLY to render enhanced seismic from r_hat.
+  # Its bandwidth is a representation choice, not evidence of recovered content.
+  type: ricker              # ricker | ormsby
+  ricker:
+    frequency_hz: 60.0
+  ormsby:
+    f1: 5.0
+    f2: 10.0
+    f3: 80.0
+    f4: 100.0
+  phase_deg: 0.0
+  length_ms: 200.0
+
+model:
+  name: unet
+  in_channels: 2             # seismic + normalized TWT
+  out_channels: 1            # reflectivity
+  base_channels: 32
+  channel_mult: [1, 2, 4, 8] # -> 32, 64, 128, 256
+  residual_blocks: true
+  dropout: 0.1               # PLACEHOLDER; also used for MC dropout
+
+loss:
+  # Weights (lambda_*) of the total loss
+  #   L = data*L_data + sparsity*L_sparse + structural*L_struct
+  #       + well*L_well + supervised*L_supervised
+  data: 1.0
+  sparsity: 0.05
+  structural: 0.01
+  well: 0.0
+  supervised: 0.0
+  # FLAGGED: the master spec lists `supervised_mix: 0.2` under `loss`. It is
+  # ambiguous whether this is lambda_sup or the fraction of synthetic patches
+  # mixed into each field batch. Kept separate until resolved:
+  supervised_mix: 0.0        # fraction of each batch drawn from labelled synthetic data
+  structural_type: tv        # tv | edge_aware_tv  (ablation)
+  data_norm: l1
+  supervised_norm: l1
+  well_norm: l2
+
+train:
+  epochs: 30
+  batch_size: 16
+  lr: 1.0e-4                 # PLACEHOLDER
+  weight_decay: 0.0
+  optimizer: adam
+  grad_clip: 1.0
+  num_workers: 0
+  device: auto               # auto | cpu | cuda
+  checkpoint_every: 1
+  val_every: 1
+  init_checkpoint: null      # path to checkpoint to initialize from
+
+inference:
+  batch_size: 16
+  patch_overlap: 0.5
+  blend: hann
+  mc_dropout:
+    enabled: false
+    n_samples: 30
+
+wells:
+  dir: null                  # LAS directory (set in dataset config)
+  checkshot_dir: null
+  curves:
+    dt: [DT, DTC, AC, SONIC]
+    rhob: [RHOB, DEN, RHOZ]
+  units:
+    # Never assumed silently: if LAS units are missing/ambiguous the
+    # processing code must warn, and use these only if explicitly set.
+    dt: null                 # us/ft | us/m
+    rhob: null               # g/cm3 | kg/m3
+  null_values: [-999.25, -999.0, -9999.0]
+
+blind_well:
+  train_wells: []
+  blind_wells: []
+  exclusion_buffer_traces: 10  # PLACEHOLDER; traces excluded around each blind well
+  split_file: null             # saved split definition (JSON/YAML)
+
+evaluation:
+  max_lag_ms: 20.0
+  wedge:
+    thicknesses_ms: [5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
+  hallucination:
+    bands_hz:
+      observed: [20.0, 40.0]
+      partially_unsupported: [40.0, 60.0]
+      unsupported: [60.0, 100.0]
+  bandwidth_db: -10.0
+
+logging:
+  level: INFO
+  tensorboard: false

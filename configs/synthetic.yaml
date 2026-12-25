@@ -1,0 +1,38 @@
+# Synthetic dataset configuration (Stage 1: development, ground truth, ablations)
+# Physics conventions are inherited from base.yaml: Q attenuation uses
+# tau = two-way time (TWT, s) from the trace origin, canonical blend = input,
+# window_ms = 40. Override here only for a documented reason.
+defaults:
+  - base.yaml
+
+experiment:
+  name: synthetic
+
+data:
+  dataset: synthetic
+  root: data/synthetic
+  raw_dir: data/synthetic
+  processed_dir: data/synthetic
+
+synthetic:
+  version: 1                 # 1: layered+Ricker+noise | 2: +Ormsby/phase/Q | 3: +folds/faults/coherent noise
+  output_dir: data/synthetic
+  overwrite: false           # refuse to overwrite existing generated data
+  n_sections: 100            # PLACEHOLDER
+  nt: 512
+  nx: 256
+  dt_ms: 2.0
+  layers:
+    min_thickness_ms: 2.0    # PLACEHOLDER
+    max_thickness_ms: 40.0   # PLACEHOLDER
+  impedance:
+    min: 3.0e+6              # kg/(m^2 s), PLACEHOLDER
+    max: 1.2e+7
+    max_relative_contrast: 0.2
+  noise:
+    type: gaussian
+    snr_db: [10.0, 30.0]     # sampled uniformly per section; PLACEHOLDER
+  wavelet_randomization:
+    ricker_frequency_hz: [20.0, 40.0]
+    phase_deg: [0.0, 0.0]    # version >= 2
+    q: [50.0, 200.0]         # version >= 2

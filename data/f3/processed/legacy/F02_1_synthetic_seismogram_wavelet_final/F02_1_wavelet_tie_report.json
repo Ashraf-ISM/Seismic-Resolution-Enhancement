@@ -1,0 +1,296 @@
+{
+  "created_utc": "2026-11-17T05:03:07+00:00",
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3"
+  },
+  "config": {
+    "expected_dt_ms": 4.0,
+    "resample_method": "bin_sum",
+    "min_bin_coverage": 0.5,
+    "max_interp_gap_ms": 12.0,
+    "wavelet_lengths": [
+      21,
+      31,
+      41,
+      51
+    ],
+    "ridge_values": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "smooth_values": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "n_folds": 6,
+    "purge_factor": 1.0,
+    "max_lag_samples": 10,
+    "phase_step_deg": 15,
+    "n_perm": 2000,
+    "n_boot": 2000,
+    "seed": 42,
+    "vel_range": [
+      1400.0,
+      6500.0
+    ],
+    "min_oof_corr": 0.5,
+    "max_perm_p": 0.05,
+    "min_ci_low": 0.2,
+    "min_fold_wavelet_corr": 0.8,
+    "fdom_range_hz": [
+      10.0,
+      70.0
+    ],
+    "max_abs_shift_ms": 8.0,
+    "max_abs_phase_deg": 45.0,
+    "min_frac_velocity_ok": 0.95
+  },
+  "summary": {
+    "well": "F02-1",
+    "dt_ms": 4.0,
+    "overlap_ms": [
+      241.16883116883116,
+      1466.1595052572518
+    ],
+    "n_grid": 306,
+    "n_scoreable": 256,
+    "resample": {
+      "method": "bin_sum",
+      "expected_per_bin": 25.66666666666995,
+      "median_count": 26.0
+    },
+    "input_sha256": {
+      "seismic": "6b4a630adff9362c50b94e3069ca9b8057ef54929483e92e381fc93cd669f118",
+      "well": "9247b25579294522b934b0e22b4bfc83f32c0c0612d9f845dcc0b9331f11db6f"
+    },
+    "reflectivity_qc": {
+      "n": 8252,
+      "median_dt_ms": 0.1558441558441359,
+      "abs_p50": 0.0033565014368487694,
+      "abs_p99": 0.029416130326250487,
+      "abs_max": 0.08440366178925204,
+      "frac_abs_gt_0p2": 0.0
+    },
+    "time_depth_qc": {
+      "available": true,
+      "v_median": 1925.0,
+      "v_p05": 1802.1621621621762,
+      "v_p95": 2620.000000000059,
+      "frac_v_in_range": 1.0,
+      "frac_depth_decreasing": 0.0
+    },
+    "selected": {
+      "length": 31,
+      "ridge": 0.1,
+      "smooth": 10.0
+    },
+    "best_row_diagnostic": {
+      "length": 31,
+      "ridge": 0.001,
+      "smooth": 10.0,
+      "mean_fold_corr": 0.16714655969940276
+    },
+    "grid_median_mean_fold_corr": 0.04652653126499447,
+    "grid_min_mean_fold_corr": -0.018243986151842296,
+    "grid_max_mean_fold_corr": 0.16714655969940276,
+    "oof": {
+      "pooled_corr": 0.16862524995093067,
+      "mean_fold_corr": 0.1400814172784749,
+      "std_fold_corr": 0.19406231886050795,
+      "fold_corr": [
+        0.24550725217143027,
+        0.23519997728203126,
+        0.08240030242621856,
+        -0.14949284310973104,
+        0.026091835830133435,
+        0.40078197907076696
+      ],
+      "n_scored": 256,
+      "ci95": [
+        0.05094407471286711,
+        0.32147181372480793
+      ],
+      "perm_p_two_sided": 0.10844577711144428,
+      "n_eff": 168.35763084746958,
+      "bootstrap_block": 4,
+      "amp_ratio_ls": 0.5855208232272094,
+      "rmse": 2451.079683852425,
+      "mae": 1848.0055132954394,
+      "nrms": 0.993215973016438,
+      "r2": 0.013522030945010255,
+      "resid_lag1_acf": 0.3591967013170698
+    },
+    "baselines": {
+      "stat_zero_phase": -0.12936827148065771,
+      "ricker": -0.07790018296507421,
+      "legacy_autocorr": -0.15073472483237024,
+      "stat_zero_phase_point_sampled_R": -0.18943500132874624
+    },
+    "wavelet": {
+      "f_peak_hz": 25.390625,
+      "f_lo_hz": 19.53125,
+      "f_hi_hz": 31.005859375,
+      "bandwidth_hz": 11.474609375,
+      "f_centroid_hz": 29.20456679982952,
+      "phi0_deg": 114.84652620900135,
+      "phi0_effective_deg": -65.15347379099865,
+      "polarity_reversed": true,
+      "tau_ms": -6.261216012512726,
+      "peak_lag_ms": 0.0,
+      "phase_at_peak_deg": 171.4743701817499
+    },
+    "fold_wavelet_mean_pairwise_corr": 0.8633791287392382,
+    "independent_scan": {
+      "best_phase_deg": 90.0,
+      "best_shift_ms": 24.0,
+      "best_corr": 0.1792918253124686,
+      "normal_phase_deg": 90.0,
+      "normal_shift_ms": 24.0,
+      "normal_corr": 0.1792918253124686,
+      "reversed_phase_deg": 165.0,
+      "reversed_shift_ms": 28.0,
+      "reversed_corr": 0.17447091654990818,
+      "zero_phase_zero_shift_corr": -0.12936827148065771,
+      "grid_median": -4.397795062144327e-18
+    },
+    "coherence_band_hz": [
+      null,
+      null
+    ],
+    "lateral": {
+      "centre_corr": 0.16862524995093067,
+      "median_other_corr": 0.08829369849587704,
+      "centre_percentile": 1.0,
+      "mean_wavelet_similarity": 0.9101498140221924,
+      "n_traces": 25
+    },
+    "resolution": {
+      "wavelength_m": 75.81538461538462,
+      "lambda_over_4_m": 18.953846153846154,
+      "lambda_over_8_m": 9.476923076923077,
+      "tuning_time_ms": 19.692307692307693
+    }
+  },
+  "verdict": "PRELIMINARY ESTIMATE - 7 check(s) failed, 0 unknown",
+  "gate": [
+    {
+      "check": "OOF pooled correlation",
+      "value": 0.16862524995093067,
+      "rule": ">= 0.5",
+      "status": "FAIL"
+    },
+    {
+      "check": "Bootstrap 95% CI lower bound",
+      "value": 0.05094407471286711,
+      "rule": ">= 0.2",
+      "status": "FAIL"
+    },
+    {
+      "check": "Circular-shift null p-value",
+      "value": 0.10844577711144428,
+      "rule": "<= 0.05",
+      "status": "FAIL"
+    },
+    {
+      "check": "OOF R^2 (vs predicting zero)",
+      "value": 0.013522030945010255,
+      "rule": "> 0",
+      "status": "PASS"
+    },
+    {
+      "check": "OOF amplitude ratio (LS)",
+      "value": 0.5855208232272094,
+      "rule": "0.8 - 1.25",
+      "status": "FAIL"
+    },
+    {
+      "check": "Fold-wavelet stability (mean pairwise corr)",
+      "value": 0.8633791287392382,
+      "rule": ">= 0.8",
+      "status": "PASS"
+    },
+    {
+      "check": "Hyper-parameter robustness (grid median vs selected)",
+      "value": 0.04652653126499447,
+      "rule": "grid median >= selected - 0.10",
+      "status": "PASS"
+    },
+    {
+      "check": "Dominant frequency plausible (Hz)",
+      "value": 25.390625,
+      "rule": "(10.0, 70.0)",
+      "status": "PASS"
+    },
+    {
+      "check": "Independent scan prefers normal polarity",
+      "value": 90.0,
+      "rule": "|best phase| <= 90 deg",
+      "status": "PASS"
+    },
+    {
+      "check": "Independent scan bulk shift (ms)",
+      "value": 24.0,
+      "rule": "|shift| <= 8.0",
+      "status": "FAIL"
+    },
+    {
+      "check": "Fitted wavelet effective phase (deg)",
+      "value": -65.15347379099865,
+      "rule": "|phase| <= 45.0, not reversed",
+      "status": "FAIL"
+    },
+    {
+      "check": "Fitted wavelet peak lag (ms)",
+      "value": 0.0,
+      "rule": "|lag| <= 8.0",
+      "status": "PASS"
+    },
+    {
+      "check": "Coherence >= 0.5 band covers f_peak",
+      "value": "(nan, nan)",
+      "rule": "f_lo <= f_peak <= f_hi",
+      "status": "FAIL"
+    },
+    {
+      "check": "Interval velocities plausible",
+      "value": 1.0,
+      "rule": ">= 0.95 within (1400.0, 6500.0)",
+      "status": "PASS"
+    },
+    {
+      "check": "Reflectivity spikes |R|>0.2 (fraction)",
+      "value": 0.0,
+      "rule": "<= 0.01",
+      "status": "PASS"
+    },
+    {
+      "check": "Centre trace at least median of 5x5 neighbours",
+      "value": 1.0,
+      "rule": "percentile >= 0.5",
+      "status": "PASS"
+    }
+  ],
+  "manual_checks": [
+    "SEG-Y polarity: confirm with the file header / acquisition report and a strong isolated impedance-increase event.",
+    "Seismic datum vs checkshot/well datum (KB, MSL, SRD) and TVD vs MD - cannot be verified from the NPZ inputs.",
+    "Checkshot / time-depth curve: compare with the *original* checkshot points, not only the derived curve.",
+    "Sonic/density log editing (washouts, spikes, casing, Gardner-filled intervals) and despiking choices.",
+    "Geological consistency: formation tops vs seismic horizons and known high-amplitude events.",
+    "Repeat on F03-2, F03-4, F06-1 before any field-wide wavelet claim."
+  ],
+  "cautions": [
+    "Statistical wavelet is a zero-phase proxy, not a unique physical wavelet.",
+    "Headline metrics are pooled out-of-fold; the exported final wavelet is fitted on all rows and is in-sample.",
+    "Hyper-parameters were chosen on the same record (1-SE rule); selected-setting CV is mildly optimistic - see grid spread.",
+    "Phase x shift scan is a diagnostic; polarity must be verified independently.",
+    "One well cannot establish field-wide stationarity. This notebook does not enhance resolution or train a model."
+  ]
+}

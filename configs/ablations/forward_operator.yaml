@@ -1,0 +1,26 @@
+# Ablation plan: forward-operator discretization (Phase 3 follow-up)
+#
+# Expands to a full grid (5 window lengths x 2 blend modes = 10 runs) on top
+# of `base_config`. Each run is a complete, validated config with
+# experiment.name = <ablation name>__<param>-<value>__...
+# Expand with:  seisres.utils.ablation.expand_ablation("configs/ablations/forward_operator.yaml")
+#
+# NOT RUN YET. Planned measurements per run:
+#   1. operator error vs. the exact per-reflector Q model (synthetic, several Q);
+#   2. later (Phase 9+): effect on Stage A/B training, data residual,
+#      blind-well agreement and hallucination metrics.
+#
+# Conventions held fixed across the grid: tau = two-way time (TWT) from the
+# trace origin (no factor of 2); overlap = 0.5; Hann taper; shared wavelets.
+
+ablation:
+  name: forward_operator
+  description: Sensitivity of results to forward-operator window length and blending formulation.
+  base_config: ../base.yaml          # resolved relative to this file
+  mode: grid                         # grid = Cartesian product of all parameter lists
+  parameters:
+    physics.window_ms: [40.0, 60.0, 80.0, 100.0, 200.0]
+    physics.blend: [input, output]   # input = canonical; output = ablation/sensitivity only
+  canonical:                         # the reference configuration (must lie on the grid)
+    physics.window_ms: 40.0
+    physics.blend: input

@@ -1,0 +1,40 @@
+C01   SEG-Y exported from OpendTect 7.0.0 at Tue 02 May 2023, 10:32:37
+C02   Survey:       F3 Demo 2023 Training
+C03   Data name:    Seismic data
+C04   Component:    Component 1
+C05  ----------------------------------------------------------------------
+C06   Corner 1:  X: 605835.52  Y: 6073556.50  IL: 100  XL: 300
+C07   Corner 2:  X: 629576.26  Y: 6074220.01  IL: 100  XL: 1250
+C08   Corner 3:  X: 629122.55  Y: 6090463.28  IL: 750  XL: 1250
+C09   Corner 4:  X: 605381.81  Y: 6089799.77  IL: 750  XL: 300
+C10   Bin size:  25.00 x 25.00 (m)
+C11   Projection: [EPSG:23031] ED50 / UTM zone 31N
+C12  ----------------------------------------------------------------------
+C13   In-line:      100-750     inc: 1
+C14   Cross-line:   300-1250    inc: 1
+C15   Z (ms):       4-1848      inc: 4
+C16  ----------------------------------------------------------------------
+C17   In-line byte:          189-192
+C18   Cross-line byte:       193-196
+C19   X-Coord byte:          181-184
+C20   Y-Coord byte:          185-188
+C21  ----------------------------------------------------------------------
+C22
+C23
+C24
+C25
+C26
+C27
+C28
+C29
+C30
+C31
+C32
+C33
+C34
+C35
+C36
+C37
+C38
+C39   SEG-Y REV1
+C40   END TEXTUAL HEADER

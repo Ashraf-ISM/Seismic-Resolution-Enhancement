@@ -1,0 +1,9 @@
+{
+  "input_scale_train_abs_percentile_99_5": 0.09299694001674652,
+  "target_scale_train_abs_percentile_99_5": 0.06050892919301987,
+  "input_clip_range": [
+    -3.0,
+    3.0
+  ],
+  "normalization_fit_split": "train only"
+}

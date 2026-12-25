@@ -1,0 +1,633 @@
+{
+ "version": "v4",
+ "profile": "quick",
+ "cfg": {
+  "dt_ms": 2.0,
+  "n_t": 512,
+  "n_x": 256,
+  "patch": 128,
+  "half_len": 40,
+  "frame_pad": 96,
+  "thickness_range": [
+   30.0,
+   140.0
+  ],
+  "thickness_lat_amp": [
+   0.1,
+   0.6
+  ],
+  "thickness_lat_sigma": [
+   20.0,
+   80.0
+  ],
+  "layer_stretch": [
+   0.6,
+   1.5
+  ],
+  "style_probs": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "coarse_az": [
+   6.0,
+   25.0
+  ],
+  "fine_az": [
+   1.2,
+   4.0
+  ],
+  "coarse_ax": [
+   60.0,
+   400.0
+  ],
+  "fine_ax_ratio": [
+   0.2,
+   0.6
+  ],
+  "coarse_weight": [
+   0.4,
+   0.8
+  ],
+  "variogram_kinds": [
+   "gaussian",
+   "exponential",
+   "matern"
+  ],
+  "trend": [
+   0.0,
+   0.2
+  ],
+  "log_span": [
+   0.15,
+   0.45
+  ],
+  "log_spread": [
+   0.01,
+   0.04
+  ],
+  "dip_range": [
+   -0.25,
+   0.25
+  ],
+  "stretch_range": [
+   -0.12,
+   0.12
+  ],
+  "fold_amp": [
+   0.0,
+   10.0
+  ],
+  "fold_wavelength": [
+   60.0,
+   250.0
+  ],
+  "fold_depth_gain": [
+   -0.7,
+   0.7
+  ],
+  "p_fault": 0.0,
+  "n_faults": [
+   1,
+   3
+  ],
+  "fault_throw": [
+   3.0,
+   18.0
+  ],
+  "fault_slope": [
+   0.2,
+   1.0
+  ],
+  "fault_len": [
+   120.0,
+   420.0
+  ],
+  "f_low_cut": [
+   3.0,
+   8.0
+  ],
+  "f_low_ramp": [
+   4.0,
+   10.0
+  ],
+  "in_f3": [
+   20.0,
+   36.0
+  ],
+  "in_f_roll": [
+   18.0,
+   32.0
+  ],
+  "decay_power": [
+   1.0,
+   3.0
+  ],
+  "target_f3_ratio": [
+   1.5,
+   2.2
+  ],
+  "tg_f_roll": [
+   30.0,
+   55.0
+  ],
+  "p_phase": 0.5,
+  "phase_deg": 20.0,
+  "ripple": 0.15,
+  "p_q": 0.7,
+  "q_range": [
+   30.0,
+   200.0
+  ],
+  "gate_len": 64,
+  "snr_range_db": [
+   2.0,
+   20.0
+  ],
+  "noise_kinds": [
+   "white",
+   "coloured",
+   "mixed"
+  ],
+  "noise_probs": [
+   0.25,
+   0.4,
+   0.35
+  ],
+  "noise_white_cutoff": [
+   90.0,
+   125.0
+  ],
+  "noise_lateral_sigma": [
+   0.5,
+   3.0
+  ],
+  "noise_depth_gain": 1.0,
+  "noise_trace_var": 0.25,
+  "min_patch_energy": 0.25,
+  "dx_m": 12.5,
+  "vp_ref": 3000.0,
+  "p_faults": 0.75,
+  "n_major": [
+   1,
+   4
+  ],
+  "min_sep": 18.0,
+  "dip_family": [
+   50.0,
+   70.0
+  ],
+  "dip_sigma": 5.0,
+  "p_antithetic": 0.35,
+  "p_listric": 0.35,
+  "listric_kappa": [
+   0.5,
+   2.0
+  ],
+  "p_reverse": 0.12,
+  "gamma": [
+   0.015,
+   0.1
+  ],
+  "gamma_n": 1.0,
+  "gamma_scatter": 0.3,
+  "tip_p": [
+   0.5,
+   1.0
+  ],
+  "asym": [
+   0.3,
+   0.7
+  ],
+  "drag_frac": [
+   0.0,
+   0.5
+  ],
+  "drag_width": [
+   2.0,
+   10.0
+  ],
+  "decay_ratio": [
+   0.15,
+   0.6
+  ],
+  "dz_width_per_throw": [
+   0.3,
+   0.8
+  ],
+  "dz_width_min": 1.5,
+  "dz_width_max": 14.0,
+  "dz_dim": [
+   0.2,
+   0.7
+  ],
+  "dz_noise": [
+   0.01,
+   0.04
+  ],
+  "n_sub": [
+   0,
+   60
+  ],
+  "sub_len": [
+   12.0,
+   150.0
+  ],
+  "sub_exp": [
+   1.6,
+   3.0
+  ],
+  "p_cluster": 0.5,
+  "p_antithetic_sub": 0.4,
+  "sub_dip_sigma": 10.0,
+  "label_throw_min": 2.0,
+  "prox_sigma": 2.5,
+  "p_frac": 0.7,
+  "n_sets": [
+   1,
+   2
+  ],
+  "frac_dip": [
+   30.0,
+   85.0
+  ],
+  "n_corr": [
+   2,
+   10
+  ],
+  "corr_len": [
+   80.0,
+   400.0
+  ],
+  "corr_width": [
+   1.5,
+   6.0
+  ],
+  "corr_amp": [
+   0.4,
+   1.0
+  ],
+  "frac_bg": [
+   0.0,
+   0.25
+  ],
+  "zeta_n": [
+   0.05,
+   0.3
+  ],
+  "zeta_t_ratio": [
+   0.3,
+   1.0
+  ],
+  "conf_q0": [
+   0.2,
+   0.6
+  ],
+  "frac_texture": [
+   0.01,
+   0.025
+  ],
+  "fault_frac_gain": 1.0
+ },
+ "cfg_ood": {
+  "dt_ms": 2.0,
+  "n_t": 512,
+  "n_x": 256,
+  "patch": 128,
+  "half_len": 40,
+  "frame_pad": 96,
+  "thickness_range": [
+   30.0,
+   140.0
+  ],
+  "thickness_lat_amp": [
+   0.1,
+   0.6
+  ],
+  "thickness_lat_sigma": [
+   20.0,
+   80.0
+  ],
+  "layer_stretch": [
+   0.6,
+   1.5
+  ],
+  "style_probs": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "coarse_az": [
+   6.0,
+   25.0
+  ],
+  "fine_az": [
+   1.2,
+   4.0
+  ],
+  "coarse_ax": [
+   60.0,
+   400.0
+  ],
+  "fine_ax_ratio": [
+   0.2,
+   0.6
+  ],
+  "coarse_weight": [
+   0.4,
+   0.8
+  ],
+  "variogram_kinds": [
+   "exponential"
+  ],
+  "trend": [
+   0.0,
+   0.2
+  ],
+  "log_span": [
+   0.4,
+   0.6
+  ],
+  "log_spread": [
+   0.01,
+   0.04
+  ],
+  "dip_range": [
+   -0.25,
+   0.25
+  ],
+  "stretch_range": [
+   -0.12,
+   0.12
+  ],
+  "fold_amp": [
+   8.0,
+   20.0
+  ],
+  "fold_wavelength": [
+   60.0,
+   250.0
+  ],
+  "fold_depth_gain": [
+   -0.7,
+   0.7
+  ],
+  "p_fault": 0.0,
+  "n_faults": [
+   1,
+   3
+  ],
+  "fault_throw": [
+   3.0,
+   18.0
+  ],
+  "fault_slope": [
+   0.2,
+   1.0
+  ],
+  "fault_len": [
+   120.0,
+   420.0
+  ],
+  "f_low_cut": [
+   3.0,
+   8.0
+  ],
+  "f_low_ramp": [
+   4.0,
+   10.0
+  ],
+  "in_f3": [
+   14.0,
+   20.0
+  ],
+  "in_f_roll": [
+   14.0,
+   22.0
+  ],
+  "decay_power": [
+   1.0,
+   3.0
+  ],
+  "target_f3_ratio": [
+   1.5,
+   2.2
+  ],
+  "tg_f_roll": [
+   30.0,
+   55.0
+  ],
+  "p_phase": 1.0,
+  "phase_deg": 45.0,
+  "ripple": 0.15,
+  "p_q": 1.0,
+  "q_range": [
+   15.0,
+   60.0
+  ],
+  "gate_len": 64,
+  "snr_range_db": [
+   0.0,
+   10.0
+  ],
+  "noise_kinds": [
+   "white",
+   "coloured",
+   "mixed"
+  ],
+  "noise_probs": [
+   0.25,
+   0.4,
+   0.35
+  ],
+  "noise_white_cutoff": [
+   90.0,
+   125.0
+  ],
+  "noise_lateral_sigma": [
+   0.5,
+   3.0
+  ],
+  "noise_depth_gain": 1.0,
+  "noise_trace_var": 0.25,
+  "min_patch_energy": 0.25,
+  "dx_m": 12.5,
+  "vp_ref": 3000.0,
+  "p_faults": 0.95,
+  "n_major": [
+   2,
+   5
+  ],
+  "min_sep": 18.0,
+  "dip_family": [
+   35.0,
+   80.0
+  ],
+  "dip_sigma": 5.0,
+  "p_antithetic": 0.35,
+  "p_listric": 0.6,
+  "listric_kappa": [
+   0.5,
+   2.0
+  ],
+  "p_reverse": 0.3,
+  "gamma": [
+   0.02,
+   0.09
+  ],
+  "gamma_n": 1.0,
+  "gamma_scatter": 0.3,
+  "tip_p": [
+   0.5,
+   1.0
+  ],
+  "asym": [
+   0.3,
+   0.7
+  ],
+  "drag_frac": [
+   0.0,
+   0.5
+  ],
+  "drag_width": [
+   2.0,
+   10.0
+  ],
+  "decay_ratio": [
+   0.15,
+   0.6
+  ],
+  "dz_width_per_throw": [
+   0.3,
+   0.8
+  ],
+  "dz_width_min": 1.5,
+  "dz_width_max": 14.0,
+  "dz_dim": [
+   0.2,
+   0.7
+  ],
+  "dz_noise": [
+   0.01,
+   0.04
+  ],
+  "n_sub": [
+   30,
+   90
+  ],
+  "sub_len": [
+   12.0,
+   150.0
+  ],
+  "sub_exp": [
+   1.6,
+   3.0
+  ],
+  "p_cluster": 0.5,
+  "p_antithetic_sub": 0.4,
+  "sub_dip_sigma": 10.0,
+  "label_throw_min": 2.0,
+  "prox_sigma": 2.5,
+  "p_frac": 1.0,
+  "n_sets": [
+   1,
+   2
+  ],
+  "frac_dip": [
+   20.0,
+   88.0
+  ],
+  "n_corr": [
+   2,
+   10
+  ],
+  "corr_len": [
+   80.0,
+   400.0
+  ],
+  "corr_width": [
+   1.5,
+   6.0
+  ],
+  "corr_amp": [
+   0.4,
+   1.0
+  ],
+  "frac_bg": [
+   0.0,
+   0.25
+  ],
+  "zeta_n": [
+   0.2,
+   0.5
+  ],
+  "zeta_t_ratio": [
+   0.3,
+   1.0
+  ],
+  "conf_q0": [
+   0.2,
+   0.6
+  ],
+  "frac_texture": [
+   0.02,
+   0.04
+  ],
+  "fault_frac_gain": 1.0
+ },
+ "seeds": {
+  "train": [
+   1000,
+   1010
+  ],
+  "val": [
+   500000,
+   500020
+  ],
+  "test": [
+   700000,
+   700020
+  ],
+  "test_ood": [
+   900000,
+   900020
+  ]
+ },
+ "sizes": {
+  "val": {
+   "sections": 20,
+   "patches": 60,
+   "patches_with_visible_fault": 33
+  },
+  "test": {
+   "sections": 20,
+   "patches": 60,
+   "patches_with_visible_fault": 47
+  },
+  "test_ood": {
+   "sections": 20,
+   "patches": 60,
+   "patches_with_visible_fault": 54
+  },
+  "train": {
+   "sections": 10,
+   "patches": 30,
+   "patches_with_visible_fault": 19
+  }
+ },
+ "label_keys": [
+  "fault_label",
+  "fault_sub",
+  "fault_throw",
+  "fault_prox",
+  "frac_intensity"
+ ],
+ "notes": [
+  "patch arrays are divided by 'scale' (RMS of the NOISY section input); label arrays are NOT scaled",
+  "input_clean == apply_q_operator(reflectivity_padded, w_gates, t_start, gate_len, 'valid')",
+  "target_high_clean == valid-conv(reflectivity_padded, w_tg)  (attenuation-free)",
+  "faults/fractures act on IMPEDANCE only -> input and target stay consistent",
+  "fault_label: local throw >= label_throw_min samples; fault_sub: smaller faults; fault_prox: soft proximity; frac_intensity in [0,1]",
+  "impedance model is an SGS-inspired Gaussian-field + normal-score approximation"
+ ]
+}

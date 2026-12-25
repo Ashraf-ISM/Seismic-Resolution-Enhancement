@@ -1,0 +1,3 @@
+wavelet,best_lag_samples,best_lag_ms,signed_correlation,absolute_correlation,scored_samples
+statistical_zero_phase_proxy,0,0.0,-0.2074424458980739,0.2074424458980739,266
+regularized_well_tied,0,0.0,0.3958590970422539,0.3958590970422539,266

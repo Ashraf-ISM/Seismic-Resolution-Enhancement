@@ -1,0 +1,60 @@
+{
+  "well": "F02-1",
+  "trace": {
+    "inline": 362,
+    "crossline": 336
+  },
+  "sampling_interval_ms": 4.0,
+  "overlap_start_ms": 244.0,
+  "overlap_end_ms": 1464.0,
+  "common_grid_samples": 306,
+  "reflectivity_supported_samples": 306,
+  "max_interpolation_gap_ms": 12.0,
+  "wavelet_length_samples": 41,
+  "wavelet_length_ms": 164.0,
+  "regularization": {
+    "ridge_alpha": 0.01,
+    "smoothness_lambda": 0.5
+  },
+  "match_metrics": [
+    {
+      "wavelet": "statistical_zero_phase_proxy",
+      "best_lag_samples": 0,
+      "best_lag_ms": 0.0,
+      "signed_correlation": -0.2074424458980739,
+      "absolute_correlation": 0.2074424458980739,
+      "scored_samples": 266
+    },
+    {
+      "wavelet": "regularized_well_tied",
+      "best_lag_samples": 0,
+      "best_lag_ms": 0.0,
+      "signed_correlation": 0.3958590970422539,
+      "absolute_correlation": 0.3958590970422539,
+      "scored_samples": 266
+    }
+  ],
+  "residual_report": {
+    "statistical_wavelet": {
+      "n": 266,
+      "best_scalar_amplitude": -45812.48458028961,
+      "rmse_after_scalar_fit": 2399.5225265665904,
+      "mae_after_scalar_fit": 1811.8790016267155
+    },
+    "well_tied_wavelet": {
+      "n": 266,
+      "best_scalar_amplitude": 51256.49553871954,
+      "rmse_after_scalar_fit": 2252.5691413427517,
+      "mae_after_scalar_fit": 1711.5182683087623
+    },
+    "polarity_interpretation": "Positive signed correlation indicates same polarity; negative indicates opposite polarity. Do not flip polarity without checking SEG-Y convention and well tie."
+  },
+  "scientific_cautions": [
+    "Statistical autocorrelation estimate is a zero-phase proxy, not a unique physical wavelet.",
+    "Well-tied wavelet is a regularized estimate and may be unstable with short overlap or imperfect reflectivity.",
+    "Time shifts are reported as diagnostics and must be reconciled with checkshot and seismic datum conventions.",
+    "Reflectivity gaps were not interpolated across when wider than the configured threshold.",
+    "Correlation and residual scores do not establish geological correctness by themselves.",
+    "This notebook does not perform resolution enhancement or train a machine-learning model."
+  ]
+}

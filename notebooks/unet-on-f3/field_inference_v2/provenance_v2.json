@@ -1,0 +1,139 @@
+{
+ "created": "2026-12-12 15:42:43",
+ "seed": 42,
+ "env": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "torch": "2.14.0+cpu",
+  "segyio": "unknown"
+ },
+ "segy": {
+  "path": "/home/ashraf/Desktop/seismic_resolution_enhance/data/f3/raw/Seismic_data.sgy",
+  "size_bytes": 699003060,
+  "header_check": {
+   "traces": 600515,
+   "samples": 462,
+   "dt_ms": 4.0,
+   "t0_ms": 4.0,
+   "t_end_ms": 1848.0,
+   "format": 3,
+   "inline_range": [
+    100,
+    750
+   ],
+   "xl_range": [
+    300,
+    1250
+   ],
+   "unique_inlines": 651,
+   "unique_xl": 951
+  },
+  "note": "header matches the documented F3 file; the file under data/f3/raw was used because the external drive is not mounted"
+ },
+ "survey_scale_p99_5_abs": 9717.0,
+ "normalization": "x_norm = clip(S_2ms / survey_scale, -3, 3); one global constant; no per-patch/per-trace normalization",
+ "resampling": "scipy.signal.resample_poly(up=2, down=1, padtype=line), first 923 samples (4..1848 ms)",
+ "blending_default": {
+  "stride": 64,
+  "window": "hann",
+  "floor": 0.05
+ },
+ "inlines_processed": [
+  244,
+  362,
+  442
+ ],
+ "inline_completeness": [
+  {
+   "inline": 244,
+   "n_traces": 951,
+   "xl_min": 300,
+   "xl_max": 1250,
+   "complete_300_1250": true
+  },
+  {
+   "inline": 362,
+   "n_traces": 951,
+   "xl_min": 300,
+   "xl_max": 1250,
+   "complete_300_1250": true
+  },
+  {
+   "inline": 442,
+   "n_traces": 951,
+   "xl_min": 300,
+   "xl_max": 1250,
+   "complete_300_1250": true
+  }
+ ],
+ "checkpoints": {
+  "old Stage 4 (reference, collapsed)": {
+   "ckpt_sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+   "ckpt_input_scale": 0.09299694001674652,
+   "ckpt_target_scale": 0.06050892919301987,
+   "dataset_norm_json": "notebooks/outputs/stage3/normalization.json",
+   "dataset_input_scale": 0.09299694001674652,
+   "dataset_target_scale": 0.06050892919301987,
+   "scales_match_checkpoint_vs_dataset_json": true,
+   "f3_exposure": "none found (trained on Stage 3 synthetics; no SEG-Y use in training notebook)",
+   "unit_name": "stage3scale",
+   "clip": [
+    -3.0,
+    3.0
+   ]
+  },
+  "6.4.1 (40 ep)": {
+   "ckpt_sha256": "60260f6999038b045df4d5b2333a873d5f6b5b520056e81b7973b55978c06083",
+   "ckpt_input_scale": 0.08647077530622482,
+   "ckpt_target_scale": 0.05210491642355919,
+   "dataset_norm_json": "notebooks/outputs/stage6_4_1/corrected_dataset/normalization.json",
+   "dataset_input_scale": 0.08647077530622482,
+   "dataset_target_scale": 0.05210491642355919,
+   "scales_match_checkpoint_vs_dataset_json": true,
+   "f3_exposure": "none found (6.4.1 synthetics only)",
+   "unit_name": "s641scale",
+   "clip": [
+    -3.0,
+    3.0
+   ]
+  },
+  "4B best_signed": {
+   "ckpt_sha256": "dfe9ce2f8e3fe352732b805cfc71a3ae41f84486ab4558bf339b2d8d1b2b1910",
+   "ckpt_input_scale": 0.08647077530622482,
+   "ckpt_target_scale": 0.05210491642355919,
+   "dataset_norm_json": "notebooks/outputs/stage6_4_1/corrected_dataset/normalization.json",
+   "dataset_input_scale": 0.08647077530622482,
+   "dataset_target_scale": 0.05210491642355919,
+   "scales_match_checkpoint_vs_dataset_json": true,
+   "f3_exposure": "none found (6.4.1 synthetics only; resumed from the 40-epoch checkpoint)",
+   "unit_name": "s641scale",
+   "clip": [
+    -3.0,
+    3.0
+   ]
+  }
+ },
+ "primary_checkpoints": [
+  "6.4.1 (40 ep)",
+  "4B best_signed"
+ ],
+ "units": "normalized reflectivity (divided by the checkpoint's training target scale); *_unit-<dataset>scale files are multiplied back by that scale and are NOT physical F3 reflectivity",
+ "files": [
+  "f3_il362_old_stage4_pred_unit-normalized.npy",
+  "f3_il362_old_stage4_pred_unit-stage3scale.npy",
+  "f3_il244_s641_40ep_pred_unit-normalized.npy",
+  "f3_il244_s641_40ep_pred_unit-s641scale.npy",
+  "f3_il362_s641_40ep_pred_unit-normalized.npy",
+  "f3_il362_s641_40ep_pred_unit-s641scale.npy",
+  "f3_il442_s641_40ep_pred_unit-normalized.npy",
+  "f3_il442_s641_40ep_pred_unit-s641scale.npy",
+  "f3_il244_s4b_best_signed_pred_unit-normalized.npy",
+  "f3_il244_s4b_best_signed_pred_unit-s641scale.npy",
+  "f3_il362_s4b_best_signed_pred_unit-normalized.npy",
+  "f3_il362_s4b_best_signed_pred_unit-s641scale.npy",
+  "f3_il442_s4b_best_signed_pred_unit-normalized.npy",
+  "f3_il442_s4b_best_signed_pred_unit-s641scale.npy"
+ ]
+}

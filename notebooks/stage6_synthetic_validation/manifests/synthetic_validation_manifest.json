@@ -1,0 +1,251 @@
+{
+  "stage": "Stage 6 Synthetic Ground-Truth Validation vs Real F3 Validation",
+  "generated_utc": "2026-12-13T09:30:11.637309+00:00",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "matplotlib": "3.11.2",
+    "segyio": "1.9.14"
+  },
+  "protected_assets_verified": {
+    "count_total": 20,
+    "count_unmodified": 20,
+    "all_verified": true,
+    "files": {
+      "notebooks/outputs/stage4c/unet_4c_best.pt": {
+        "sha256": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/outputs/stage4b/unet_4b_best_signed.pt": {
+        "sha256": "dfe9ce2f8e3fe352732b805cfc71a3ae41f84486ab4558bf339b2d8d1b2b1910",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/outputs/stage4/unet_synthetic_best.pt": {
+        "sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/scripts/physics_guided_model.py": {
+        "sha256": "5816d618d15bfc92eba1f4843e8daea2c1275a69787ee08df9faa72cac58c70a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/stage5_run_manifest.json": {
+        "sha256": "55ca46ece4c329976c9d416192811fb67db8488da33cc5111ab4f8ed12761c5f",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/baseline/il362_original_seismic_2ms_norm.npy": {
+        "sha256": "a9c25f8761ee5f9338b71f46d7466c50e283b5c32cc0c94d05883d56a580b459",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/S1_well_lsq/il362_S1_enhanced_seismic.npy": {
+        "sha256": "0ab6bf7447c91488695b85e5e3e02b39fc1d353b58b9cd332692cf08dba657be",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/S2_statistical/il362_S2_enhanced_seismic.npy": {
+        "sha256": "8d122e31ef081ab50d7ea7e95de36dfa73313036909d4e66f89705b182e1b44d",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/validation/validation_manifest.json": {
+        "sha256": "4b81eb9f21c1f957c4e889f7f511fea51d0b978bb451d3b10a98643426528db0",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/validation/Stage5_Validation_Report.md": {
+        "sha256": "54ebc45a8ede760156bfc943cfd28cd9fa9a3a3b3a66879fc24f37d16a63b20c",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/corrected_validation_manifest.json": {
+        "sha256": "189032ef02d32c898964f53b663ee418c87e83edf2c7c75d3e250ed17ac63f95",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/Stage5_Corrected_Validation_Report.md": {
+        "sha256": "9080b678745ad958de742a7a06e1a43c8c3ad0596f38ede5360bc7faf8bd95c9",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/scripts/physics_guided_model_v2.py": {
+        "sha256": "aa60c5f3f02c6868239c23b8880db78fb4c7a0f71e7255073d8cd37c88ea8b27",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage-1-synthetic-data/seismic_synth.py": {
+        "sha256": "669094eee186660584937cc4152ccf51ee2a2a2b08e0499fa8fd802205925bda",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage-1-synthetic-data/data/test_ood_sections.npz": {
+        "sha256": "df662b5eb49adc3eb184e759b672926b5b0d02cf079a683fecd624263b19810b",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "data/synthetic/corrected_dataset/reflectivity.npy": {
+        "sha256": "bfdedadab13cc5bfe6f4dc7fa93b9fb0cc1d7448cbf383cbf1a96d0012d53297",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "data/synthetic/corrected_dataset/seismic_noisy.npy": {
+        "sha256": "aab4b9e6ae0d76a1ada2d25540717ed420a416b91c0ed8bba6bee0affa5fae19",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "data/synthetic/corrected_dataset/seismic_clean.npy": {
+        "sha256": "8d7677718501748c9768e7ca606da4056c4c10d4597616faef3b0f081d7a1786",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage6_final/tables/task3_unified_quantitative_benchmark.csv": {
+        "sha256": "4d8d6b2b68b9b5b00cd38b90e7a7aef025add60a0c4d249d4e55a54d069a1fe7",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage6_final/reports/Stage6_Final_Validation_Report.md": {
+        "sha256": "9b21e717168e7b4af5dd7bd46f84c933b89bc04272b8bf8389f996a6cef874fc",
+        "status": "VERIFIED_UNMODIFIED"
+      }
+    }
+  },
+  "notebook_verification": {
+    "path": "notebooks/stage6_synthetic_validation/notebooks/Synthetic_vs_Real_F3_Validation.ipynb",
+    "cell_errors": 0,
+    "embedded_png_count": 6
+  },
+  "disk_free_gb_after": 3.62,
+  "deliverables": {
+    "scripts": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/scripts/build_synthetic_notebook.py",
+        "size_kb": 12.67,
+        "sha256": "0c9dd3af2218e4809b13384fbe7ed52a05f1b81b6e802decb4dede48ee633283"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/scripts/run_synthetic_validation.py",
+        "size_kb": 56.33,
+        "sha256": "42823e9727636dba263c251be5560593df6af18149dcd763669d11a9a927aff5"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/scripts/synthetic_figures.py",
+        "size_kb": 28.55,
+        "sha256": "6b8765ef8aba62cfd241e4c4e1cbdeb4472f52a938426fa13d926746d9484ac8"
+      }
+    ],
+    "notebooks": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/notebooks/Synthetic_vs_Real_F3_Validation.ipynb",
+        "size_kb": 23453.73,
+        "sha256": "5346e8f0437599f16c6c478889dcf011847629c183ac3dec9dbba792099fc971"
+      }
+    ],
+    "figures": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig01_complete_synthetic_comparison.png",
+        "size_kb": 8530.58,
+        "sha256": "8e3ae63fd2cbae8fa0340968fde4a16d463b8306ea891d00d70746b995f473ed"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig02_single_trace_comparison.png",
+        "size_kb": 1208.72,
+        "sha256": "cde910852c176510b023c642f1d39758c7fbb1983bdfb136e2aaa0200a4c077e"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig03_frequency_spectrum_comparison.png",
+        "size_kb": 607.73,
+        "sha256": "d54f9739fe087aedc713abaeb0060bacc428a6b71cb3410115fca287fbac95ed"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig04_amplitude_distribution_comparison.png",
+        "size_kb": 773.54,
+        "sha256": "3e2e4a1a9d3975d0c8c601a3882d5f4b3e285b27cee439959435d4658727f5b6"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig05_uncertainty_confidence_vs_true_error.png",
+        "size_kb": 5462.11,
+        "sha256": "14400310ebf2bf9b71324ed35d183b604dbfbb858784237242704aca3b0fbdfb"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/figures/fig06_thinbed_resolution_4_to_32ms.png",
+        "size_kb": 865.54,
+        "sha256": "3f32758ace1b206dc16ce1dd58d9b001bdcfd369effef3bbb563a53b71b91ba8"
+      }
+    ],
+    "tables": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/stage6_synthetic_validation_summary.json",
+        "size_kb": 0.67,
+        "sha256": "9832c930030602ef76f849a93e27d3f0b1437212e44e26c74f20fbe54219afc8"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/synthetic_vs_real_f3_comparison.csv",
+        "size_kb": 1.63,
+        "sha256": "86af10a5f36ea4a5beaaa9c8d5ff9ae1918fab4b80603fd2d0d24788b9e167f6"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackA_50models_per_section_metrics.csv",
+        "size_kb": 80.94,
+        "sha256": "bee731185d0a1f62b721ae0a6e4a86d12f65fbed9caa44977236032333f43786"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackA_stratified_analysis.csv",
+        "size_kb": 3.51,
+        "sha256": "f501438c6e578d18eb5095720766c7b92e93667cffaa58d92f648b021739bbb8"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackA_summary_and_paired_bootstrap.csv",
+        "size_kb": 13.34,
+        "sha256": "3ad57ab661f2c3cdf1c5385cb69479e51afa0c54a0ee6b18cd000fd7fa659ffc"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackA_uncertainty_calibration_deciles.csv",
+        "size_kb": 0.36,
+        "sha256": "d14b805f08074a968cf82c0d0689f60d253f93d8cdf73127b9737aa78c781b40"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackA_uncertainty_vs_true_error.csv",
+        "size_kb": 11.65,
+        "sha256": "4b67efe69276508fea4b990b9e67a2999a9b6018baa6a481661e79ece9dea000"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackB_30models_per_section_metrics.csv",
+        "size_kb": 49.1,
+        "sha256": "4211fd1a0fc62917f438ac96bdd36f1e695d86e01cbeeb43a6a6201956ee2b86"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackB_summary_and_paired_bootstrap.csv",
+        "size_kb": 13.25,
+        "sha256": "e43642f77412ec455af578644a4a235f056cfa70b311fa2ef3a5e8fca756bde4"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackB_thinbed_by_spacing.csv",
+        "size_kb": 1.56,
+        "sha256": "aef681c0b5920873635f7104f57504d6e1898fbb5d29ec292916fec9a0a3845e"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackD_10ood_per_section_metrics.csv",
+        "size_kb": 15.89,
+        "sha256": "075dfb0727422c726fe36fea05962cfc6b4d8cb7fb93b2e1bc44add054072171"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/tables/trackD_ood_summary.csv",
+        "size_kb": 13.17,
+        "sha256": "cdcfc98186343ba5ef60737424f173cd00213708729a9902b0069dec09072826"
+      }
+    ],
+    "reports": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/reports/Stage6_Synthetic_Validation_Report.md",
+        "size_kb": 18.31,
+        "sha256": "00bb4a1f5f28cba464868915f76e9510432bb1ebd413b52398485526c37d5955"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "notebooks/stage6_synthetic_validation/outputs/trackA_showcase_sections.npz",
+        "size_kb": 31780.73,
+        "sha256": "335fdfb716e9029e827979f686f6673305be219d7b4411fe0d7ac5c43e2fb138"
+      },
+      {
+        "path": "notebooks/stage6_synthetic_validation/outputs/trackB_showcase_thinbed.npz",
+        "size_kb": 14660.71,
+        "sha256": "6e0bc2fb540ecf5dc18a214359ab2208a0fd2a76b7c762255248463d9e85b334"
+      }
+    ],
+    "readme": {
+      "path": "notebooks/stage6_synthetic_validation/README.md",
+      "size_kb": 2.78,
+      "sha256": "79c06cee378dca57225f4235cb469e67df0b26cf7f0b63df63d30b9ab14e43d3"
+    }
+  }
+}

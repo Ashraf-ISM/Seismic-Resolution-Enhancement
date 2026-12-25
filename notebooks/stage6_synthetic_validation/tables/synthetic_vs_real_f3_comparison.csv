@@ -1,0 +1,8 @@
+Metric,Domain_Note,Syn_TrackA_4C,Syn_TrackA_S5v2_KnownW,Syn_TrackA_S5v2_BlindStat,Syn_TrackB_4C,Syn_TrackB_S5v2_KnownW,Real_F3_4C,Real_F3_S5v2_S1,Real_F3_S5v2_S2
+Reflectivity Correlation (vs R_true) / 4-Well TDR-B r (Real F3),Synthetic = exact R_true (Track A N=50 / Track B N=30); Real F3 = TDR-uncertain 4-well tie,0.7116,0.7155,0.7046,0.4708,0.5376,0.3616,0.3948,0.3763
+Seismic Broadband Correlation (vs S_target_true) / Forward Recon Corr (F3),Synthetic = vs clean broadband target W_target*R_true; Real F3 = forward reconstruction S_rec vs S_obs,0.8801,0.8844,0.8732,0.7358,0.8215,0.8252,0.9566,0.9898
+NRMSE (Seismic Broadband vs S_target_true; Real F3 = Forward Recon NRMSE),"Lower is better; Synthetic against true broadband target, Real F3 against S_obs",0.4978,0.4727,0.4995,0.6585,0.5385,0.6085,0.2946,0.143
+SNR (dB) (Seismic Broadband vs S_target_true; Real F3 = Controlled Thin-Bed S1/S2),Real F3 has no noise-free ground truth; Track C controlled synthetic SNR reported as reference,6.31,7.08,6.44,3.79,5.82,1.68,7.61,10.48
+High-Frequency Coherence (60-95 Hz),Synthetic = 60-95 Hz corr vs S_target_true; Real F3 = 60-95 Hz 4-well TDR-B coherence (LOWO=0.291),0.7044,0.7207,0.7079,0.4717,0.5153,0.2306,0.3047,0.2188
+"Thin-Bed Min Resolvable Separation (ms, Track C Controlled 4-32 ms) / ACF FWHM (F3)",Track C S1/S2 min sep (ms); Real F3 IL 362 ACF FWHM (ms) shown in parentheses in report,7.58,7.69,7.54,20.0,12.0,6.6,6.41,6.75
+Amplitude Preservation (Broadband Amp Ratio vs 1.0; Real F3 = Bright >5 Amp Ratio),1.000 = exact preservation; Real F3 = pooled 4-inline bright-spot (|S|>=5) amplitude ratio,0.7644,0.7461,0.7397,0.5669,0.6237,1.1669,0.9918,0.9718

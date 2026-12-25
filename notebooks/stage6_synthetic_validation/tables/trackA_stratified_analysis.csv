@@ -1,0 +1,45 @@
+stratum,method,n_models,refl_corr,refl_snr_db,refl_amp_ratio,bb_corr,bb_snr_db,bb_coh_60_95Hz,rec_snr_db
+SNR_Low (<8 dB),Noisy_Input,19,,,,0.7784,3.55,0.5461,4.97
+SNR_Low (<8 dB),Frozen_4C,19,0.6958,2.87,0.4957,0.8576,5.34,0.6668,7.12
+SNR_Low (<8 dB),Stage5_v2_KnownW,19,0.682,2.64,0.4972,0.8404,5.08,0.6608,7.29
+SNR_Low (<8 dB),Stage5_v2_BlindStat,19,0.6674,2.18,0.5491,0.8263,4.66,0.6436,7.34
+SNR_Mid (8-14 dB),Noisy_Input,15,,,,0.8521,5.74,0.6607,11.0
+SNR_Mid (8-14 dB),Frozen_4C,15,0.702,3.03,0.5464,0.8866,6.57,0.7219,9.34
+SNR_Mid (8-14 dB),Stage5_v2_KnownW,15,0.7135,3.59,0.495,0.8987,7.61,0.7475,12.36
+SNR_Mid (8-14 dB),Stage5_v2_BlindStat,15,0.7043,3.31,0.4808,0.8893,6.96,0.7369,12.5
+SNR_High (>=14 dB),Noisy_Input,16,,,,0.8956,7.34,0.7011,17.07
+SNR_High (>=14 dB),Frozen_4C,16,0.7394,3.66,0.5824,0.9008,7.23,0.7327,11.0
+SNR_High (>=14 dB),Stage5_v2_KnownW,16,0.7571,3.98,0.5168,0.9233,8.96,0.7669,17.02
+SNR_High (>=14 dB),Stage5_v2_BlindStat,16,0.7492,3.68,0.5146,0.9138,8.06,0.7571,17.01
+Q_Off (Stationary),Noisy_Input,36,,,,0.8605,6.12,0.6755,10.88
+Q_Off (Stationary),Frozen_4C,36,0.7344,3.47,0.6088,0.8949,7.08,0.7357,9.57
+Q_Off (Stationary),Stage5_v2_KnownW,36,0.7448,3.87,0.5925,0.9073,8.27,0.7615,12.14
+Q_Off (Stationary),Stage5_v2_BlindStat,36,0.7306,3.37,0.6078,0.8922,7.36,0.7465,12.21
+Q_On (Non-Stationary Atten.),Noisy_Input,14,,,,0.7802,3.62,0.5135,10.06
+Q_On (Non-Stationary Atten.),Frozen_4C,14,0.6531,2.41,0.3583,0.842,4.32,0.624,7.64
+Q_On (Non-Stationary Atten.),Stage5_v2_KnownW,14,0.6403,2.02,0.2723,0.8257,4.03,0.6158,11.35
+Q_On (Non-Stationary Atten.),Stage5_v2_BlindStat,14,0.6377,2.05,0.2855,0.8243,4.07,0.6088,11.39
+Phase_Zero (|phi|<1 deg),Noisy_Input,30,,,,0.8361,5.36,0.5959,10.51
+Phase_Zero (|phi|<1 deg),Frozen_4C,30,0.7105,3.16,0.526,0.8766,6.17,0.6755,9.27
+Phase_Zero (|phi|<1 deg),Stage5_v2_KnownW,30,0.7079,3.2,0.4793,0.8731,6.48,0.6865,11.65
+Phase_Zero (|phi|<1 deg),Stage5_v2_BlindStat,30,0.7035,2.98,0.4933,0.8691,6.26,0.6795,11.6
+Phase_Rotated (|phi|>=1 deg),Noisy_Input,20,,,,0.8409,5.52,0.6814,10.86
+Phase_Rotated (|phi|>=1 deg),Frozen_4C,20,0.7132,3.19,0.5576,0.8854,6.52,0.7477,8.66
+Phase_Rotated (|phi|>=1 deg),Stage5_v2_KnownW,20,0.7269,3.58,0.5381,0.9014,7.98,0.7721,12.33
+Phase_Rotated (|phi|>=1 deg),Stage5_v2_BlindStat,20,0.7063,3.03,0.5539,0.8793,6.71,0.7505,12.56
+Freq_Lower (<41.9 Hz),Noisy_Input,25,,,,0.8141,4.48,0.5376,9.6
+Freq_Lower (<41.9 Hz),Frozen_4C,25,0.6891,2.77,0.5074,0.8622,5.49,0.633,8.62
+Freq_Lower (<41.9 Hz),Stage5_v2_KnownW,25,0.6889,2.81,0.4787,0.8627,5.75,0.6486,10.9
+Freq_Lower (<41.9 Hz),Stage5_v2_BlindStat,25,0.6767,2.52,0.5094,0.8493,5.29,0.6323,10.94
+Freq_Higher (>=41.9 Hz),Noisy_Input,25,,,,0.8619,6.36,0.7226,11.7
+Freq_Higher (>=41.9 Hz),Frozen_4C,25,0.7342,3.57,0.5699,0.898,7.13,0.7758,9.43
+Freq_Higher (>=41.9 Hz),Stage5_v2_KnownW,25,0.7421,3.89,0.5269,0.9062,8.41,0.7928,12.94
+Freq_Higher (>=41.9 Hz),Stage5_v2_BlindStat,25,0.7325,3.48,0.5257,0.8971,7.58,0.7835,13.02
+Geology_Unfaulted,Noisy_Input,35,,,,0.8362,5.47,0.6292,10.36
+Geology_Unfaulted,Frozen_4C,35,0.7099,3.15,0.5336,0.8777,6.23,0.706,8.88
+Geology_Unfaulted,Stage5_v2_KnownW,35,0.7113,3.32,0.4868,0.8786,6.95,0.7202,11.64
+Geology_Unfaulted,Stage5_v2_BlindStat,35,0.7029,3.04,0.4967,0.87,6.36,0.7092,11.69
+Geology_Faulted (>=1 fault),Noisy_Input,15,,,,0.8423,5.3,0.6322,11.32
+Geology_Faulted (>=1 fault),Frozen_4C,15,0.7155,3.21,0.5504,0.8858,6.51,0.7006,9.36
+Geology_Faulted (>=1 fault),Stage5_v2_KnownW,15,0.7253,3.42,0.5402,0.898,7.38,0.7219,12.59
+Geology_Faulted (>=1 fault),Stage5_v2_BlindStat,15,0.7086,2.89,0.5663,0.8808,6.62,0.7048,12.66

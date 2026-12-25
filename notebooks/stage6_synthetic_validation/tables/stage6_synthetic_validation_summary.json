@@ -1,0 +1,23 @@
+{
+  "elapsed_s": 571.0,
+  "n_models_trackA": 50,
+  "n_models_trackB": 30,
+  "n_models_trackD_ood": 10,
+  "trackA_uncertainty_mean_summary": {
+    "spearman_R_unc_vs_true_err": 0.2116,
+    "spearman_sigma_phase_vs_true_err": 0.2146,
+    "spearman_sigma_spec_vs_true_err": 0.2116,
+    "spearman_sigma_res_vs_true_err": 0.1331,
+    "mean_sigma_phase_phys": 0.0595,
+    "mean_sigma_spec_blind_phys": 0.0061,
+    "mean_sigma_res_phys": 0.0402,
+    "mask_coverage": 0.5417,
+    "strong_refl_in_mask": 0.8273,
+    "corr_in_mask": 0.7625,
+    "corr_out_mask": 0.3389,
+    "nrmse_in_mask": 0.6658,
+    "nrmse_out_mask": 0.943,
+    "sign_agree_in_mask": 0.8471,
+    "sign_agree_out_mask": 0.6223
+  }
+}

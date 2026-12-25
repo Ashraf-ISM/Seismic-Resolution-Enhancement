@@ -1,0 +1,29 @@
+zone,forward_model,corr_vs_S_obs,nrmse_vs_S_obs,rel_energy_err_pct,rms_ratio_rec_over_obs,residual_rms,residual_lat_corr
+Full Interior (200-1640 ms),S1_HQ_NonStat_W_t * R_hq,0.9523,0.3086,9.52,0.9071,0.296,0.6775
+Full Interior (200-1640 ms),S1_Stat_W0 * R_hq (mismatch test),0.9427,0.3338,11.14,0.9348,0.3202,0.7177
+Full Interior (200-1640 ms),S1_Stat_W0 * R_stat,0.9566,0.2946,8.68,0.9138,0.2826,0.6814
+Full Interior (200-1640 ms),S_enh_HQ = (-W_target) * R_hq,0.9085,0.4242,17.99,0.9806,0.4069,0.7814
+"User Zoom (204-498 ms, XL 373-791)",S1_HQ_NonStat_W_t * R_hq,0.9312,0.3735,13.95,0.849,0.2836,0.3616
+"User Zoom (204-498 ms, XL 373-791)",S1_Stat_W0 * R_hq (mismatch test),0.9312,0.3735,13.95,0.849,0.2836,0.3616
+"User Zoom (204-498 ms, XL 373-791)",S1_Stat_W0 * R_stat,0.9312,0.3735,13.95,0.849,0.2836,0.3616
+"User Zoom (204-498 ms, XL 373-791)",S_enh_HQ = (-W_target) * R_hq,0.8894,0.4588,21.05,0.9263,0.3483,0.4777
+"Clinoform Zoom (700-1250 ms, XL 310-560)",S1_HQ_NonStat_W_t * R_hq,0.9628,0.2723,7.41,0.9305,0.2471,0.8043
+"Clinoform Zoom (700-1250 ms, XL 310-560)",S1_Stat_W0 * R_hq (mismatch test),0.9604,0.2788,7.77,0.9622,0.2531,0.8156
+"Clinoform Zoom (700-1250 ms, XL 310-560)",S1_Stat_W0 * R_stat,0.9645,0.2653,7.04,0.94,0.2408,0.8023
+"Clinoform Zoom (700-1250 ms, XL 310-560)",S_enh_HQ = (-W_target) * R_hq,0.9311,0.3741,14.0,1.0143,0.3396,0.8824
+Shallow (200-600 ms),S1_HQ_NonStat_W_t * R_hq,0.9367,0.3535,12.49,0.8882,0.3085,0.5384
+Shallow (200-600 ms),S1_Stat_W0 * R_hq (mismatch test),0.9367,0.3535,12.49,0.8882,0.3085,0.5384
+Shallow (200-600 ms),S1_Stat_W0 * R_stat,0.9367,0.3535,12.49,0.8882,0.3085,0.5384
+Shallow (200-600 ms),S_enh_HQ = (-W_target) * R_hq,0.898,0.4476,20.03,0.9805,0.3907,0.6425
+Upper-Mid (600-1000 ms),S1_HQ_NonStat_W_t * R_hq,0.9569,0.2943,8.66,0.9085,0.2846,0.8114
+Upper-Mid (600-1000 ms),S1_Stat_W0 * R_hq (mismatch test),0.9567,0.2947,8.69,0.9096,0.285,0.812
+Upper-Mid (600-1000 ms),S1_Stat_W0 * R_stat,0.9568,0.2948,8.69,0.9085,0.285,0.8119
+Upper-Mid (600-1000 ms),S_enh_HQ = (-W_target) * R_hq,0.9241,0.3873,15.0,0.9869,0.3745,0.8674
+Lower-Mid (1000-1300 ms),S1_HQ_NonStat_W_t * R_hq,0.9626,0.2794,7.8,0.8946,0.293,0.7066
+Lower-Mid (1000-1300 ms),S1_Stat_W0 * R_hq (mismatch test),0.9568,0.2907,8.45,0.9572,0.3048,0.7581
+Lower-Mid (1000-1300 ms),S1_Stat_W0 * R_stat,0.9672,0.2593,6.72,0.9155,0.2719,0.718
+Lower-Mid (1000-1300 ms),S_enh_HQ = (-W_target) * R_hq,0.9305,0.3681,13.55,0.9668,0.386,0.8287
+Deep (1300-1640 ms),S1_HQ_NonStat_W_t * R_hq,0.9517,0.3079,9.48,0.9356,0.2973,0.6856
+Deep (1300-1640 ms),S1_Stat_W0 * R_hq (mismatch test),0.9212,0.3938,15.51,0.9823,0.3803,0.7719
+Deep (1300-1640 ms),S1_Stat_W0 * R_stat,0.9644,0.2656,7.05,0.9418,0.2565,0.701
+Deep (1300-1640 ms),S_enh_HQ = (-W_target) * R_hq,0.8779,0.4914,24.15,0.9877,0.4746,0.802

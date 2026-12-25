@@ -1,0 +1,71 @@
+{
+  "protected_files_verified": "20/20",
+  "apparent_Q_4il_mid_to_deep": {
+    "Q_eff": 107.4,
+    "slope_ln_per_hz": -0.0196,
+    "r2": 0.906
+  },
+  "apparent_Q_362_mid_to_deep": {
+    "Q_eff": 70.4,
+    "slope_ln_per_hz": -0.0299,
+    "r2": 0.902
+  },
+  "apparent_Q_4il_shallow_to_deep": {
+    "Q_eff": 172.1,
+    "slope_ln_per_hz": -0.01954,
+    "r2": 0.725
+  },
+  "s1_il362_nrmse_by_zone": {
+    "Shallow (200-600 ms)": 0.3535,
+    "Upper-Mid (600-1000 ms)": 0.2948,
+    "Lower-Mid (1000-1300 ms)": 0.2593,
+    "Deep (1300-1640 ms)": 0.2656,
+    "Calib Window (600-1300 ms)": 0.2786,
+    "Full Analysis (200-1640 ms)": 0.2946
+  },
+  "s2_il362_nrmse_by_zone": {
+    "Shallow (200-600 ms)": 0.1773,
+    "Upper-Mid (600-1000 ms)": 0.1213,
+    "Lower-Mid (1000-1300 ms)": 0.1228,
+    "Deep (1300-1640 ms)": 0.1492,
+    "Calib Window (600-1300 ms)": 0.122,
+    "Full Analysis (200-1640 ms)": 0.143
+  },
+  "s1_il362_res_lat_corr_by_zone": {
+    "Shallow (200-600 ms)": 0.5384,
+    "Upper-Mid (600-1000 ms)": 0.8119,
+    "Lower-Mid (1000-1300 ms)": 0.718,
+    "Deep (1300-1640 ms)": 0.701,
+    "Calib Window (600-1300 ms)": 0.7736,
+    "Full Analysis (200-1640 ms)": 0.6814
+  },
+  "s2_il362_res_lat_corr_by_zone": {
+    "Shallow (200-600 ms)": 0.0208,
+    "Upper-Mid (600-1000 ms)": 0.4584,
+    "Lower-Mid (1000-1300 ms)": 0.4732,
+    "Deep (1300-1640 ms)": 0.5237,
+    "Calib Window (600-1300 ms)": 0.4657,
+    "Full Analysis (200-1640 ms)": 0.3238
+  },
+  "centroid_4il_by_zone_hz": {
+    "Shallow (200-600 ms)": 48.11,
+    "Upper-Mid (600-1000 ms)": 46.2,
+    "Lower-Mid (1000-1300 ms)": 40.19,
+    "Deep (1300-1640 ms)": 32.48
+  },
+  "figures_generated": [
+    "fig01_residual_structure_and_depth_nrmse.png",
+    "fig02_time_frequency_and_attenuation_audit.png",
+    "fig03_phase_variation_with_twt.png",
+    "fig04_window_length_suitability_analysis.png",
+    "fig05_six_scenario_depth_sensitivity.png"
+  ],
+  "tables_generated": [
+    "table1_residuals_by_twt_il362.csv",
+    "table2_residuals_4inlines_by_twt.csv",
+    "table3_spectral_evolution_by_twt.csv",
+    "table4_window_length_tradeoff.csv",
+    "table5_six_scenario_depth_sensitivity.csv",
+    "table6_well_depth_spectral_and_phase_audit.csv"
+  ]
+}

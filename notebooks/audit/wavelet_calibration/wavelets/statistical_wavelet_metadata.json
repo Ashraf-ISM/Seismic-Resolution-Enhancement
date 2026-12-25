@@ -1,0 +1,30 @@
+{
+  "method": "Autocorrelation-based zero-phase statistical wavelet (Blackman-Tukey / Wiener-Khinchin)",
+  "primary_window_ms": [
+    600.0,
+    1300.0
+  ],
+  "primary_length_samples": 31,
+  "primary_length_ms": 124.0,
+  "dt_ms": 4.0,
+  "n_traces_pooled": 484,
+  "spectrum_smooth_hz": 6.0,
+  "primary_band_metrics": {
+    "f_peak_hz": 59.814453125,
+    "f_lo_hz": 8.7890625,
+    "f_hi_hz": 72.75390625,
+    "bandwidth_hz": 63.96484375,
+    "f_centroid_hz": 44.56371505565032,
+    "drop_db": 6.0
+  },
+  "corr_acf_vs_welch_method": 0.99516,
+  "corr_5x5_vs_11x11_aperture": 0.99976,
+  "corr_vs_opendtect_neg_stat120": 0.97737,
+  "corr_vs_prev_stat_F3": 0.99469,
+  "assumptions_and_limitations": [
+    "Zero phase is ASSUMED; autocorrelation is completely phase-blind and sign-blind (polarity unidentifiable).",
+    "White reflectivity is ASSUMED; F3 clastic reflectivity is blue (amplitude rises with frequency), biasing the statistical peak frequency (~58-60 Hz) higher than the true source wavelet (~35 Hz).",
+    "Stationarity is ASSUMED within each window; deeper windows (1000-1700 ms) show ~10 Hz lower spectral centroid due to attenuation and stratigraphy.",
+    "Saved with positive central peak by mathematical convention; polarity MUST be calibrated independently from wells or processing metadata."
+  ]
+}

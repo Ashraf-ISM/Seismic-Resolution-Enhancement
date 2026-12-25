@@ -1,0 +1,11 @@
+stage,term,weighted_loss,loss_share_pct,grad_l2_norm,grad_share_pct
+Iter 0 (R = R_prior),L_data (lam=1.0),0.381053,88.97,0.00131,86.21
+Iter 0 (R = R_prior),L_prior (lam=0.35),0.0,0.0,0.0,0.0
+Iter 0 (R = R_prior),"L_Cauchy (lam=0.15, sig=0.35)",0.024249,5.66,4e-05,2.63
+Iter 0 (R = R_prior),L_TVx (lam=0.08),0.016802,3.92,9.3e-05,6.11
+Iter 0 (R = R_prior),L_TVt_edge (lam=0.25),0.006199,1.45,7.7e-05,5.04
+Iter 110 (Converged R_est),L_data (lam=1.0),0.086607,43.18,0.000362,42.55
+Iter 110 (Converged R_est),L_prior (lam=0.35),0.064138,31.98,0.00032,37.59
+Iter 110 (Converged R_est),"L_Cauchy (lam=0.15, sig=0.35)",0.024213,12.07,4e-05,4.68
+Iter 110 (Converged R_est),L_TVx (lam=0.08),0.021346,10.64,9.6e-05,11.26
+Iter 110 (Converged R_est),L_TVt_edge (lam=0.25),0.004279,2.13,3.3e-05,3.92

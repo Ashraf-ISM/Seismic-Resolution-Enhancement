@@ -1,0 +1,14 @@
+{
+  "study": "Controlled_Sparsity_and_Prior_Recalibration_E4_OneSided",
+  "elapsed_s": 403.3,
+  "protected_sha256_pre": "20/20",
+  "protected_sha256_post": "20/20",
+  "parity_C0_BASE_marmousi2_max_abs_diff": 0.0,
+  "parity_C0_BASE_f3_il362_max_abs_diff": 0.0,
+  "seed": 42,
+  "env": {
+    "python": "3.11.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-12T12:11:25.013732+00:00",
+  "seed": 42,
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "segyio": "1.9.14",
+    "lasio": "0.32"
+  },
+  "wavelet_npy_sha256": {
+    "ricker_30Hz_pos_2ms.npy": "2a2f27ca72a4fa9aef3c75ea7163774a12bff0ac10cb4a0abadb336cec68e1de",
+    "ricker_30Hz_pos_4ms.npy": "75602e6a755b090b7a42f746885bc6741b1b2276f9e106dce7e32378ff556b1a",
+    "ricker_35Hz_pos_2ms.npy": "b561cc05e6c6d72043d9ece02e8b7762115ff9de4bbf6f102a53ae8cadb38280",
+    "ricker_35Hz_pos_4ms.npy": "79fc52818af1ca7fbebf5db683f01c73912c0f8d1b1d0cb09dde94d40258bdb5",
+    "ricker_40Hz_pos_2ms.npy": "515b498cc660917195d8b558162b393393edb2fcd0526f43d6aa3bc0c775b4f2",
+    "ricker_40Hz_pos_4ms.npy": "0c29b2f53a6973442f6e2b4e56d67fa683a86ecbeefad5f04637fbe4801a1118",
+    "stat_pooled_600_1300ms_2ms.npy": "67a219578f1b4c5a3ef54d46a56a1b26ecf1b6ff4aec9c5e229f6bcaa45ca7de",
+    "stat_pooled_600_1300ms_4ms.npy": "3fa59554cf0c21e2078564a15bde01bf24b8eb133f20ad4bfeb23630845bd289",
+    "well_lsq_joint_checkshot_sonic_drift_600_1300ms_2ms.npy": "22b97637ea188ee29f62d9e8356c93f6b13b0c9ad84af0d80e8e916817c7d3b2",
+    "well_lsq_joint_checkshot_sonic_drift_600_1300ms_4ms.npy": "a65482a28dcaa07bccb75f93cf496a88210a6e856b2cb8fcbc12a4ea1369d4ce",
+    "well_lsq_joint_opendtect_wlt_600_1300ms_2ms.npy": "69aa15598fa9bbccd44ff714b325ac154edac1fa8ca222ef734ab5d3298c214c",
+    "well_lsq_joint_opendtect_wlt_600_1300ms_4ms.npy": "ce7589feb5297a06a738ca6476a39d2b13dc2d07b4423d0cfafbcf7948f06b90"
+  },
+  "figures": [
+    "notebooks/audit/wavelet_calibration/figures/01_well_logs_qc_and_tdr.png",
+    "notebooks/audit/wavelet_calibration/figures/02_statistical_wavelet_analysis.png",
+    "notebooks/audit/wavelet_calibration/figures/03_well_reflectivity_and_spectra.png",
+    "notebooks/audit/wavelet_calibration/figures/04_wavelet_comparison_stat_lsq_ricker.png",
+    "notebooks/audit/wavelet_calibration/figures/05_phase_polarity_heatmaps.png",
+    "notebooks/audit/wavelet_calibration/figures/06_synthetic_vs_observed_ties.png",
+    "notebooks/audit/wavelet_calibration/figures/07_uncertainty_and_sensitivity.png"
+  ],
+  "tables": [
+    "notebooks/audit/wavelet_calibration/tables/task1_data_audit_summary.json",
+    "notebooks/audit/wavelet_calibration/tables/task1_las_curve_details.csv",
+    "notebooks/audit/wavelet_calibration/tables/task1_marker_horizon_misfits.csv",
+    "notebooks/audit/wavelet_calibration/tables/task1_requested_curves_matrix.csv",
+    "notebooks/audit/wavelet_calibration/tables/task1_well_and_tdr_audit.csv",
+    "notebooks/audit/wavelet_calibration/tables/task2_statistical_wavelet_similarity_matrix.csv",
+    "notebooks/audit/wavelet_calibration/tables/task2_statistical_wavelet_summary.csv",
+    "notebooks/audit/wavelet_calibration/tables/task3_reflectivity_and_aliasing_summary.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_lowo_fixed_reg.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_lowo_nested_reg.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_pairwise_corr_checkshot_sonic_drift.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_pairwise_corr_opendtect_wlt.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_regularization_sensitivity.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_lsq_single_well.csv",
+    "notebooks/audit/wavelet_calibration/tables/task4_wavelet_family_comparison.csv",
+    "notebooks/audit/wavelet_calibration/tables/task5_full_phase_circle_curves.csv",
+    "notebooks/audit/wavelet_calibration/tables/task5_scenario_evaluation_all_wells.csv",
+    "notebooks/audit/wavelet_calibration/tables/task5_scenario_summary_pooled.csv",
+    "notebooks/audit/wavelet_calibration/tables/task6_phase_polarity_uncertainty.csv",
+    "notebooks/audit/wavelet_calibration/tables/task6_tdr_sensitivity.csv",
+    "notebooks/audit/wavelet_calibration/tables/task6_time_window_sensitivity.csv",
+    "notebooks/audit/wavelet_calibration/tables/task6_uncertainty_summary.json"
+  ],
+  "synthetics": [
+    "notebooks/audit/wavelet_calibration/synthetics/F02_1_synthetics_checkshot_sonic_drift.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F02_1_synthetics_opendtect_wlt.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F03_2_synthetics_checkshot_sonic_drift.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F03_2_synthetics_opendtect_wlt.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F03_4_synthetics_checkshot_sonic_drift.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F03_4_synthetics_opendtect_wlt.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F06_1_synthetics_checkshot_sonic_drift.npz",
+    "notebooks/audit/wavelet_calibration/synthetics/F06_1_synthetics_opendtect_wlt.npz"
+  ]
+}

@@ -1,0 +1,5 @@
+region,"corr(R_est, S_obs)","corr(R_est, -S_obs)","corr(R_est, S_enh)","corr(R_est, -S_enh)","corr(R_est, S_enh_geological)","corr(R_est, R_prior_4C)","nrmse(R_est, R_prior_4C)","nrmse(R_est, -S_enh)","corr(S_obs, S_enh)","corr(S_obs, S_rec)","corr(R_est_HQ, R_est_Stat)","nrmse(R_est_HQ, R_est_Stat)"
+Full Interior (200-1640 ms),-0.8964,0.8964,-0.9663,0.9663,0.9663,0.9175,0.4015,0.2773,0.9085,0.9523,0.9894,0.1459
+"User Zoom (204-498 ms, XL 373-791)",-0.8783,0.8783,-0.9759,0.9759,0.9759,0.8708,0.5078,0.2289,0.8894,0.9312,1.0,0.0
+"Clinoform Zoom (700-1250 ms, XL 310-560)",-0.9147,0.9147,-0.9785,0.9785,0.9785,0.9408,0.3403,0.2167,0.9311,0.9628,0.9974,0.0753
+Deep (1300-1640 ms),-0.8781,0.8781,-0.9412,0.9412,0.9412,0.9215,0.3881,0.3922,0.8779,0.9517,0.9688,0.248

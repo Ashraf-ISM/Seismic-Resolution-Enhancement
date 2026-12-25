@@ -1,0 +1,11 @@
+patch,section,t0,x0,corr,MAE,true_std,pred_std,category,failure_cause
+125,95,384,128,0.1263515,0.024813969,0.12242449,0.06760448,negative-only,closely spaced events (median min spacing 5 samples); time shift of 1 samples (corr 0.13 -> 0.51)
+99,94,320,0,0.35208315,0.054774262,0.18308009,0.13157283,mixed,closely spaced events (median min spacing 5 samples); time shift of -1 samples (corr 0.35 -> 0.60)
+110,95,64,128,0.36598742,0.022747923,0.10621292,0.088783465,positive-only,closely spaced events (median min spacing 5 samples); time shift of 1 samples (corr 0.37 -> 0.71)
+124,95,384,64,0.37734637,0.020479888,0.12295929,0.06991443,negative-only,closely spaced events (median min spacing 5 samples)
+107,95,0,128,0.37975812,0.021672256,0.10621292,0.09060556,positive-only,closely spaced events (median min spacing 5 samples); time shift of 1 samples (corr 0.38 -> 0.67)
+100,94,320,64,0.41461393,0.052130774,0.1818096,0.13334435,mixed,closely spaced events (median min spacing 5 samples)
+101,94,320,128,0.4456408,0.050625008,0.18193124,0.13261737,mixed,closely spaced events (median min spacing 5 samples)
+109,95,64,64,0.44908148,0.019748546,0.1052512,0.09205195,positive-only,closely spaced events (median min spacing 5 samples)
+106,95,0,64,0.46086594,0.019297738,0.1052512,0.09439416,positive-only,closely spaced events (median min spacing 5 samples)
+102,94,384,0,0.5173321,0.061030142,0.21421732,0.1607819,mixed,closely spaced events (median min spacing 5 samples)

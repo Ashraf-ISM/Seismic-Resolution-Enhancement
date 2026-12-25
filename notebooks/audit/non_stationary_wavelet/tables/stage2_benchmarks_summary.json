@@ -1,0 +1,187 @@
+{
+  "protected_files_verified": "20/20",
+  "elapsed_total_s": 279.9,
+  "f3_il362_Q_estimate": {
+    "Q_raw": 85.2,
+    "Q_eff": 85.2,
+    "slope_ln_per_hz": -0.02303,
+    "r2": 0.816,
+    "dt_prop_s": 0.625,
+    "n_bins": 43
+  },
+  "synthetic_deep_refl_corr_by_case_and_method": {
+    "ConstQ_100_Causal": {
+      "E0_BlindStat": 0.4802,
+      "E0_Stationary": 0.4958,
+      "E1_SlidingWin300": 0.4802,
+      "E2_SmoothAmp_FixedPh": 0.4891,
+      "E2_SmoothAmp_SmoothPh": 0.4856,
+      "E3_ConstQ_CausalKF": 0.4922,
+      "E3_ConstQ_ZeroPh": 0.4902,
+      "E4_HybridQ_CausalKF": 0.4926,
+      "E4_HybridQ_FixedPh": 0.4904
+    },
+    "ConstQ_40_Causal": {
+      "E0_BlindStat": 0.253,
+      "E0_Stationary": 0.2897,
+      "E1_SlidingWin300": 0.2602,
+      "E2_SmoothAmp_FixedPh": 0.3122,
+      "E2_SmoothAmp_SmoothPh": 0.3011,
+      "E3_ConstQ_CausalKF": 0.2897,
+      "E3_ConstQ_ZeroPh": 0.2897,
+      "E4_HybridQ_CausalKF": 0.3002,
+      "E4_HybridQ_FixedPh": 0.3002
+    },
+    "ConstQ_70_AmpOnly": {
+      "E0_BlindStat": 0.4738,
+      "E0_Stationary": 0.4814,
+      "E1_SlidingWin300": 0.4729,
+      "E2_SmoothAmp_FixedPh": 0.4788,
+      "E2_SmoothAmp_SmoothPh": 0.4774,
+      "E3_ConstQ_CausalKF": 0.4816,
+      "E3_ConstQ_ZeroPh": 0.4818,
+      "E4_HybridQ_CausalKF": 0.481,
+      "E4_HybridQ_FixedPh": 0.4812
+    },
+    "ConstQ_70_Causal": {
+      "E0_BlindStat": 0.4083,
+      "E0_Stationary": 0.4269,
+      "E1_SlidingWin300": 0.4097,
+      "E2_SmoothAmp_FixedPh": 0.4302,
+      "E2_SmoothAmp_SmoothPh": 0.4255,
+      "E3_ConstQ_CausalKF": 0.4344,
+      "E3_ConstQ_ZeroPh": 0.4302,
+      "E4_HybridQ_CausalKF": 0.4348,
+      "E4_HybridQ_FixedPh": 0.4304
+    },
+    "Stationary_Qinf": {
+      "E0_BlindStat": 0.6576,
+      "E0_Stationary": 0.6579,
+      "E1_SlidingWin300": 0.6574,
+      "E2_SmoothAmp_FixedPh": 0.6515,
+      "E2_SmoothAmp_SmoothPh": 0.6453,
+      "E3_ConstQ_CausalKF": 0.6579,
+      "E3_ConstQ_ZeroPh": 0.6579,
+      "E4_HybridQ_CausalKF": 0.6561,
+      "E4_HybridQ_FixedPh": 0.6561
+    }
+  },
+  "synthetic_full_refl_snr_by_case_and_method": {
+    "ConstQ_100_Causal": {
+      "E0_BlindStat": 1.53,
+      "E0_Stationary": 1.58,
+      "E1_SlidingWin300": 1.54,
+      "E2_SmoothAmp_FixedPh": 1.68,
+      "E2_SmoothAmp_SmoothPh": 1.66,
+      "E3_ConstQ_CausalKF": 1.64,
+      "E3_ConstQ_ZeroPh": 1.64,
+      "E4_HybridQ_CausalKF": 1.67,
+      "E4_HybridQ_FixedPh": 1.66
+    },
+    "ConstQ_40_Causal": {
+      "E0_BlindStat": -0.12,
+      "E0_Stationary": 0.01,
+      "E1_SlidingWin300": 0.01,
+      "E2_SmoothAmp_FixedPh": 0.84,
+      "E2_SmoothAmp_SmoothPh": 0.78,
+      "E3_ConstQ_CausalKF": 0.01,
+      "E3_ConstQ_ZeroPh": 0.01,
+      "E4_HybridQ_CausalKF": 0.32,
+      "E4_HybridQ_FixedPh": 0.32
+    },
+    "ConstQ_70_AmpOnly": {
+      "E0_BlindStat": 1.3,
+      "E0_Stationary": 1.3,
+      "E1_SlidingWin300": 1.39,
+      "E2_SmoothAmp_FixedPh": 1.62,
+      "E2_SmoothAmp_SmoothPh": 1.6,
+      "E3_ConstQ_CausalKF": 1.57,
+      "E3_ConstQ_ZeroPh": 1.58,
+      "E4_HybridQ_CausalKF": 1.6,
+      "E4_HybridQ_FixedPh": 1.6
+    },
+    "ConstQ_70_Causal": {
+      "E0_BlindStat": 1.18,
+      "E0_Stationary": 1.26,
+      "E1_SlidingWin300": 1.2,
+      "E2_SmoothAmp_FixedPh": 1.37,
+      "E2_SmoothAmp_SmoothPh": 1.35,
+      "E3_ConstQ_CausalKF": 1.39,
+      "E3_ConstQ_ZeroPh": 1.38,
+      "E4_HybridQ_CausalKF": 1.4,
+      "E4_HybridQ_FixedPh": 1.38
+    },
+    "Stationary_Qinf": {
+      "E0_BlindStat": 2.29,
+      "E0_Stationary": 2.3,
+      "E1_SlidingWin300": 2.29,
+      "E2_SmoothAmp_FixedPh": 2.29,
+      "E2_SmoothAmp_SmoothPh": 2.27,
+      "E3_ConstQ_CausalKF": 2.3,
+      "E3_ConstQ_ZeroPh": 2.3,
+      "E4_HybridQ_CausalKF": 2.3,
+      "E4_HybridQ_FixedPh": 2.3
+    }
+  },
+  "f3_4well_opendtect_summary": {
+    "E0_LOWO_Stationary": {
+      "corr_bb_600_1300": 0.3756,
+      "coh_60_95": 0.3157
+    },
+    "E0_Stat_Stationary": {
+      "corr_bb_600_1300": 0.3603,
+      "coh_60_95": 0.2573
+    },
+    "E1_Sliding300_IL362": {
+      "corr_bb_600_1300": 0.3598,
+      "coh_60_95": 0.2532
+    },
+    "E2_LOWO_SmoothAmp_IL362": {
+      "corr_bb_600_1300": 0.3707,
+      "coh_60_95": 0.3134
+    },
+    "E3_LOWO_ConstQ_CausalKF_IL362": {
+      "corr_bb_600_1300": 0.3738,
+      "coh_60_95": 0.326
+    },
+    "E3_LOWO_ConstQ_ZeroPh_IL362": {
+      "corr_bb_600_1300": 0.3698,
+      "coh_60_95": 0.3161
+    },
+    "E4_LOWO_HybridQ_CausalKF_IL362": {
+      "corr_bb_600_1300": 0.373,
+      "coh_60_95": 0.3219
+    },
+    "E4_LOWO_HybridQ_CausalKF_LocalIL": {
+      "corr_bb_600_1300": 0.3756,
+      "coh_60_95": 0.3247
+    },
+    "E4_LOWO_HybridQ_FixedPh_IL362": {
+      "corr_bb_600_1300": 0.3688,
+      "coh_60_95": 0.3112
+    },
+    "E4_LOWO_HybridQ_FixedPh_LocalIL": {
+      "corr_bb_600_1300": 0.3712,
+      "coh_60_95": 0.3144
+    },
+    "E4_Stat_HybridQ_FixedPh_LocalIL": {
+      "corr_bb_600_1300": 0.3553,
+      "coh_60_95": 0.255
+    }
+  },
+  "figures_generated": [
+    "fig01_synthetic_stationary_vs_nonstationary_Q.png",
+    "fig02_pure_noise_and_deep_stability.png",
+    "fig03_f3_hyperparameter_design_grid.png",
+    "fig04_f3_time_varying_wavelets_E0_to_E4.png",
+    "fig05_f3_fourwell_and_crossinline_generalization.png"
+  ],
+  "tables_generated": [
+    "table1_synthetic_stationary_and_Q_benchmarks.csv",
+    "table2_pure_noise_falsification.csv",
+    "table3_f3_task3_parameter_design_grid.csv",
+    "table4_f3_fourwell_lowo_validation.csv",
+    "table5_f3_crossinline_generalization.csv",
+    "table6_f3_fourwell_summary_by_method.csv"
+  ]
+}

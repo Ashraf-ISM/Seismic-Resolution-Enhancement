@@ -1,0 +1,132 @@
+{
+  "seed": 42,
+  "primary_window_ms": [
+    600.0,
+    1300.0
+  ],
+  "stability_and_significance_by_tdr": {
+    "checkshot_sonic_drift": {
+      "single_well_lsq_pairwise_corr_mean": 0.0728718278168606,
+      "single_well_lsq_pairwise_corr_min": -0.37232545055373767,
+      "single_well_lsq_pairwise_corr_max": 0.49020268302598574,
+      "lowo_wavelet_pairwise_corr_mean": 0.6768146996451826,
+      "lowo_wavelet_pairwise_corr_min": 0.3951061945543758,
+      "lowo_wavelet_pairwise_corr_max": 0.9440878705820352,
+      "lowo_test_r_per_well": {
+        "F02-1": 0.2116,
+        "F03-2": -0.2047,
+        "F03-4": -0.0793,
+        "F06-1": -0.0309
+      },
+      "lowo_test_r_mean": -0.02581805847202315,
+      "lowo_n_wells_p_lt_0p05": 1,
+      "stat_rev0_r_per_well": {
+        "F02-1": 0.2702,
+        "F03-2": -0.0662,
+        "F03-4": -0.0059,
+        "F06-1": 0.4222
+      },
+      "stat_rev0_n_wells_p_two_lt_0p05": 2,
+      "stat_rev0_fisher_p_one_sided": 0.01602323618187214,
+      "stat_rev0_fisher_p_two_sided": 0.025432641069916093,
+      "cross_well_best_phase_circ_mean_deg": 172.5,
+      "cross_well_best_phase_resultant_R": 0.43045933457687935,
+      "cross_well_best_phase_circ_sd_deg": 74.39200788286784,
+      "cross_well_best_phase_rayleigh_p": 0.5041472107188968,
+      "joint_lsq_phase_summary": {
+        "f_peak_hz": 60.302734375,
+        "f_lo_hz": 43.212890625,
+        "f_hi_hz": 70.068359375,
+        "bandwidth_hz": 26.85546875,
+        "f_centroid_hz": 41.51893560895312,
+        "drop_db": 10.0,
+        "phi0_deg": 117.14510377401444,
+        "tau_ms": -6.098880635362999,
+        "polarity_reversed": true,
+        "phi0_effective_deg": -62.854896225985556,
+        "peak_lag_ms": -4.0
+      }
+    },
+    "opendtect_wlt": {
+      "single_well_lsq_pairwise_corr_mean": 0.5605696638501161,
+      "single_well_lsq_pairwise_corr_min": 0.31372795127286396,
+      "single_well_lsq_pairwise_corr_max": 0.8458169412150555,
+      "lowo_wavelet_pairwise_corr_mean": 0.9395110959706069,
+      "lowo_wavelet_pairwise_corr_min": 0.8858144321828227,
+      "lowo_wavelet_pairwise_corr_max": 0.9649831611443813,
+      "lowo_test_r_per_well": {
+        "F02-1": 0.4177,
+        "F03-2": 0.2429,
+        "F03-4": 0.5426,
+        "F06-1": 0.5027
+      },
+      "lowo_test_r_mean": 0.42647880350682354,
+      "lowo_n_wells_p_lt_0p05": 4,
+      "stat_rev0_r_per_well": {
+        "F02-1": 0.3962,
+        "F03-2": 0.2161,
+        "F03-4": 0.5302,
+        "F06-1": 0.4783
+      },
+      "stat_rev0_n_wells_p_two_lt_0p05": 4,
+      "stat_rev0_fisher_p_one_sided": 5.528750184396746e-05,
+      "stat_rev0_fisher_p_two_sided": 7.01902701821451e-05,
+      "cross_well_best_phase_circ_mean_deg": 175.7990804918462,
+      "cross_well_best_phase_resultant_R": 0.9434855817366556,
+      "cross_well_best_phase_circ_sd_deg": 19.54352168530961,
+      "cross_well_best_phase_rayleigh_p": 0.01660557148610789,
+      "joint_lsq_phase_summary": {
+        "f_peak_hz": 35.15625,
+        "f_lo_hz": 5.37109375,
+        "f_hi_hz": 47.119140625,
+        "bandwidth_hz": 41.748046875,
+        "f_centroid_hz": 38.09092508156782,
+        "drop_db": 10.0,
+        "phi0_deg": 165.35632629476817,
+        "tau_ms": -2.7028897842543538,
+        "polarity_reversed": true,
+        "phi0_effective_deg": -14.643673705231834,
+        "peak_lag_ms": 0.0
+      }
+    }
+  },
+  "time_to_phase_tradeoff_deg": {
+    "dt_1ms_at_35Hz_deg": 12.6,
+    "dt_1ms_at_45Hz_deg": 16.2,
+    "dt_1ms_at_58Hz_deg": 20.9,
+    "dt_2ms_at_35Hz_deg": 25.2,
+    "dt_2ms_at_45Hz_deg": 32.4,
+    "dt_2ms_at_58Hz_deg": 41.8,
+    "dt_4ms_at_35Hz_deg": 50.4,
+    "dt_4ms_at_45Hz_deg": 64.8,
+    "dt_4ms_at_58Hz_deg": 83.5,
+    "dt_8ms_at_35Hz_deg": 100.8,
+    "dt_8ms_at_45Hz_deg": 129.6,
+    "dt_8ms_at_58Hz_deg": 167.0
+  },
+  "seismic_only_kurtosis_phase_reference": {
+    "pooled_window_estimates_circ_mean_deg": 48.040895693021405,
+    "resultant_R": 0.47639441289705026,
+    "rayleigh_p": 0.06564987123152657,
+    "n_windows": 12,
+    "note": "phase mod 180; polarity not identifiable; kurtosis range on F3 tiny (0.02-0.42)"
+  },
+  "conclusions": {
+    "A_common_wavelet": "CONDITIONAL / PROVISIONAL ONLY (NOT fully calibrated survey-wide). Statistical amplitude-spectrum wavelets are laterally consistent across all 4 wells in 600-1300 ms (r = 0.92-0.99), but they are biased high (~60 Hz peak vs ~35 Hz well-based LSQ) by F3's blue reflectivity and shift downward with depth (1000-1700 ms centroid drops ~10 Hz). Well-based LOWO LSQ wavelets transfer significantly across all 4 independent wells under the unstretched sonic TDR (opendtect_wlt: mean LOWO r = +0.426, 4/4 wells p < 0.05, joint f_peak = 35.2 Hz), whereas they FAIL under raw Checkshot/*_TD.txt sonic_drift (mean LOWO r = -0.026) due to +-4-12 ms inter-well TDR/datum discrepancies. Because TDR provenance and caliper QC for 3/4 wells remain unresolved, no single wavelet passes full calibration.",
+    "B_phase_and_polarity": "POLARITY: Multiple independent lines of evidence favour REVERSED polarity (positive AI jump -> trough): (1) strict checkshot-bounded sonic_drift confirms reversed polarity at 0 ms in 2/4 wells (F02-1 r = +0.270, F06-1 r = +0.422, Fisher two-sided p = 0.0254); (2) unstretched sonic TDR (opendtect_wlt, 600-1300 ms, 0 ms shift) yields reversed polarity in 4/4 wells (4/4 individually p < 0.05, Fisher p = 7.02e-05) and 4/4 independent LOWO LSQ wavelets; (3) OpendTect's stored stat_120.wvlt has a negative central peak. Still flagged PROVISIONAL because SEG-Y polarity headers are unset (0), seabed is muted (>52 ms), and 3/4 wells lack calipers. PHASE: Conditionally bounded near 180 deg (+-30 deg) ONLY under opendtect_wlt (cross-well circ mean = +175.8 deg, R = 0.943, circ SD = 19.5 deg, Rayleigh p = 0.017), but UNIDENTIFIABLE under checkshot_sonic_drift (R = 0.430, Rayleigh p = 0.504) because +-2-4 ms TDR uncertainty maps into +-29-65 deg apparent phase rotation at 40-45 Hz. Seismic-only kurtosis phase is likewise weakly identifiable (+23 to +48 deg mod 180, block SD 30-65 deg).",
+    "C_stage5_scenarios": [
+      "SCENARIO 1 (Primary reversed, 0 deg, well-based LSQ spectrum): well_lsq_joint_opendtect_wlt (~35 Hz peak, reversed polarity near zero phase) \u2014 highest independent LOWO generalization (mean r = +0.426, 4/4 wells p <= 0.021).",
+      "SCENARIO 2 (Primary reversed, 0 deg, statistical broadband spectrum): -stat_pooled_600_1300ms (~60 Hz peak, -6 dB 9-73 Hz) \u2014 tests sensitivity to blue-reflectivity spectral bias vs Scenario 1.",
+      "SCENARIO 3 (Phase-uncertainty bracket, reversed +-30 deg): -stat_pooled and well_lsq rotated by -30 deg and +30 deg \u2014 brackets the residual phase-TDR uncertainty band around 180 deg (consistent with LOWO phase spread and seismic kurtosis).",
+      "SCENARIO 4 (Polarity-flip falsification control, normal +0 deg): +stat_pooled_600_1300ms (positive peak, 0 deg) \u2014 retained explicitly as a negative control so Stage 5 tests polarity sensitivity rather than assuming polarity."
+    ],
+    "D_additional_data_needed": [
+      "Caliper logs (CALI / bit size / DRHO) for F03-2, F03-4, and F06-1 to screen borehole washouts.",
+      "Original raw checkshot or VSP traveltime surveys (and full-waveform VSP if available) plus written provenance of Checkshot/*_TD.txt vs OpendTect *.wlt.",
+      "Resolution of the F03-4 KB/datum conflict (34.1 m in .well and Checkshot vs 30.0 m in LAS and .track).",
+      "Seismic processing report documenting SEG-Y polarity convention and phase treatment.",
+      "Unmuted shallow seismic traces retaining the water-bottom (seabed) reflection for direct physical polarity verification.",
+      "Consistent, audited horizon-to-marker depth/time tables (especially resolving FS7 and MFS4 discrepancies between Tops and OpendTect .wlm)."
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "investigation": "F3_IL362_Reflectivity_Estimation_Technical_Audit",
+  "elapsed_s": 13.77,
+  "protected_files_sha256_pre": "20/20",
+  "protected_files_sha256_post": "20/20",
+  "il362_rms_scale_stage5": 2504.4054009537513,
+  "viewer_global_survey_rms": 2482.72,
+  "viewer_il362_scale_ratio": 1.00873,
+  "alpha_4c_il362": 4.50503396987915,
+  "alpha_4c_viewer_global": 4.492018222808838,
+  "forward_parity": {
+    "max_abs_S_rec_HQ_vs_saved": 0.0,
+    "max_abs_S_enh_HQ_vs_saved": 0.0,
+    "max_abs_S_rec_Stat_vs_saved": 0.0
+  },
+  "wavelet_e4_metadata": {
+    "model": "E4_OneSided_HybridQ_CausalKF",
+    "one_sided": true,
+    "t_onset_ms": 1000.0,
+    "ramp_halfwidth_ms": 100.0,
+    "t_ref_ms": 950.0,
+    "f_ref_hz": 40.0,
+    "include_dispersion": true,
+    "gain_balanced": true,
+    "Q_used": 85.2,
+    "q_estimation": {
+      "Q_raw": 85.2,
+      "Q_eff": 85.2,
+      "slope_ln_per_hz": -0.02303,
+      "r2": 0.816,
+      "dt_prop_s": 0.625,
+      "n_bins": 43,
+      "fallback_stationary": false
+    },
+    "lam_Q": 1.5,
+    "lam_t": 4.0,
+    "lam_f": 3.0,
+    "win_len_ms": 350.0,
+    "overlap_frac": 0.75,
+    "L_samples_2ms": 61,
+    "centroids_hz_by_twt": {
+      "300ms": 38.13,
+      "600ms": 38.13,
+      "900ms": 38.13,
+      "1100ms": 34.51,
+      "1300ms": 30.41,
+      "1500ms": 27.22
+    }
+  },
+  "well_f021_direct_comparison": {
+    "well": "F02-1 (IL 362, XL 336, 600-1300 ms valid 4 ms samples)",
+    "n_valid_4ms_samples": 123,
+    "corr(R_est, Well_R_raw)": 0.2527,
+    "corr(R_est, Well_R_bandlimited_12_78Hz)": 0.3748,
+    "corr(R_prior_4C, Well_R_raw)": 0.2138,
+    "corr(R_prior_4C, Well_R_bandlimited_12_78Hz)": 0.3236,
+    "corr(S_enh_geological, Well_R_bandlimited_12_78Hz)": 0.3984,
+    "corr(-S_obs, Well_R_raw)": 0.228,
+    "corr(-S_obs, Well_R_bandlimited_12_78Hz)": 0.3407,
+    "corr(S_obs, Well_syn_lsq_joint)": 0.4344
+  },
+  "nullspace_nonuniqueness_test": {
+    "perturbation_band_hz": "95-250 Hz (strictly above wavelet passband)",
+    "perturbation_rms_frac_of_R": 0.5,
+    "corr(R_perturbed, R_est)": 0.8944,
+    "nrmse(R_perturbed, R_est)": 0.5,
+    "corr(S_rec_perturbed, S_rec_orig)": 0.999976,
+    "nrmse(S_rec_perturbed, S_rec_orig)": 0.006921,
+    "corr(S_rec_perturbed, S_obs)": 0.9523,
+    "nrmse(S_rec_perturbed, S_obs)": 0.3087
+  },
+  "survey_inline_q_estimates": {
+    "IL_244": {
+      "Q_raw": 80.0,
+      "Q_eff": 80.0,
+      "slope_ln_per_hz": -0.02454,
+      "r2": 0.834,
+      "dt_prop_s": 0.625,
+      "n_bins": 41,
+      "fallback_stationary": false
+    },
+    "IL_362": {
+      "Q_raw": 85.2,
+      "Q_eff": 85.2,
+      "slope_ln_per_hz": -0.02303,
+      "r2": 0.816,
+      "dt_prop_s": 0.625,
+      "n_bins": 43,
+      "fallback_stationary": false
+    },
+    "IL_442": {
+      "Q_raw": 112.1,
+      "Q_eff": 112.1,
+      "slope_ln_per_hz": -0.01752,
+      "r2": 0.729,
+      "dt_prop_s": 0.625,
+      "n_bins": 51,
+      "fallback_stationary": false
+    },
+    "IL_722": {
+      "Q_raw": 284.0,
+      "Q_eff": 284.0,
+      "slope_ln_per_hz": -0.00691,
+      "r2": 0.35,
+      "dt_prop_s": 0.625,
+      "n_bins": 51,
+      "fallback_stationary": false
+    }
+  },
+  "solver_invariants": {
+    "boundary_mode": "full_reg_tapered_edge_tvt",
+    "clip_mode": "no_clip",
+    "lam_tvt": 0.25,
+    "data_ramp": 16,
+    "lr": 0.04,
+    "n_iters": 110,
+    "lam_data": 1.0,
+    "lam_prior": 0.35,
+    "lam_sparse": 0.15,
+    "sigma_s": 0.35,
+    "lam_tvx": 0.08,
+    "eps_tv": 0.0001
+  }
+}

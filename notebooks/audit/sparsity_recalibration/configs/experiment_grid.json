@@ -1,0 +1,106 @@
+{
+  "invariants": {
+    "seed": 42,
+    "optimizer": "Adam",
+    "lr": 0.04,
+    "n_iters": 110,
+    "lam_data": 1.0,
+    "sigma_s": 0.35,
+    "lam_tvx": 0.08,
+    "lam_tvt": 0.25,
+    "eps_tv": 0.0001,
+    "data_ramp": 16,
+    "boundary_mode": "full_reg_tapered_edge_tvt",
+    "clip_mode": "no_clip"
+  },
+  "experiments": [
+    {
+      "id": "C0_BASE",
+      "group": "Baseline",
+      "label": "Baseline Cauchy (0.15*s^2, lp=0.35)",
+      "penalty": "cauchy_scaled",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.15
+    },
+    {
+      "id": "C1_CAUCHY_3X",
+      "group": "Scaled_Cauchy",
+      "label": "Scaled Cauchy 3x (0.45*s^2, lp=0.35)",
+      "penalty": "cauchy_scaled",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.45
+    },
+    {
+      "id": "M1_MOD_LO",
+      "group": "Mod_Cauchy",
+      "label": "Mod-Cauchy Low (0.05, lp=0.35)",
+      "penalty": "cauchy_unscaled",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.05
+    },
+    {
+      "id": "M2_MOD_MID",
+      "group": "Mod_Cauchy",
+      "label": "Mod-Cauchy Mid (0.15, lp=0.35)",
+      "penalty": "cauchy_unscaled",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.15
+    },
+    {
+      "id": "M3_MOD_HI",
+      "group": "Mod_Cauchy",
+      "label": "Mod-Cauchy High (0.30, lp=0.35)",
+      "penalty": "cauchy_unscaled",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.3
+    },
+    {
+      "id": "L1_LO",
+      "group": "L1",
+      "label": "L1 Low (0.08, lp=0.35)",
+      "penalty": "l1",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.08
+    },
+    {
+      "id": "L2_MID",
+      "group": "L1",
+      "label": "L1 Mid (0.15, lp=0.35)",
+      "penalty": "l1",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.15
+    },
+    {
+      "id": "L3_HI",
+      "group": "L1",
+      "label": "L1 High (0.30, lp=0.35)",
+      "penalty": "l1",
+      "lam_prior": 0.35,
+      "lam_sparse": 0.3
+    },
+    {
+      "id": "P1_MOD_LP20",
+      "group": "Prior_Tradeoff",
+      "label": "Mod-Cauchy (0.10) + lp=0.20",
+      "penalty": "cauchy_unscaled",
+      "lam_prior": 0.2,
+      "lam_sparse": 0.1
+    },
+    {
+      "id": "P2_L1_LP20",
+      "group": "Prior_Tradeoff",
+      "label": "L1 (0.15) + lp=0.20",
+      "penalty": "l1",
+      "lam_prior": 0.2,
+      "lam_sparse": 0.15
+    },
+    {
+      "id": "P3_MOD_LP10",
+      "group": "Prior_Stress",
+      "label": "Mod-Cauchy (0.15) + lp=0.10",
+      "penalty": "cauchy_unscaled",
+      "lam_prior": 0.1,
+      "lam_sparse": 0.15
+    }
+  ]
+}

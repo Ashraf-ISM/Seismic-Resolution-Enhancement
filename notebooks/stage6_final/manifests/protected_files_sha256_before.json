@@ -1,0 +1,15 @@
+{
+  "notebooks/outputs/stage4c/unet_4c_best.pt": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+  "notebooks/outputs/stage4b/unet_4b_best_signed.pt": "dfe9ce2f8e3fe352732b805cfc71a3ae41f84486ab4558bf339b2d8d1b2b1910",
+  "notebooks/outputs/stage4/unet_synthetic_best.pt": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+  "notebooks/stage5/scripts/physics_guided_model.py": "5816d618d15bfc92eba1f4843e8daea2c1275a69787ee08df9faa72cac58c70a",
+  "notebooks/stage5/stage5_run_manifest.json": "55ca46ece4c329976c9d416192811fb67db8488da33cc5111ab4f8ed12761c5f",
+  "notebooks/stage5/outputs/baseline/il362_original_seismic_2ms_norm.npy": "a9c25f8761ee5f9338b71f46d7466c50e283b5c32cc0c94d05883d56a580b459",
+  "notebooks/stage5/outputs/S1_well_lsq/il362_S1_enhanced_seismic.npy": "0ab6bf7447c91488695b85e5e3e02b39fc1d353b58b9cd332692cf08dba657be",
+  "notebooks/stage5/outputs/S2_statistical/il362_S2_enhanced_seismic.npy": "8d122e31ef081ab50d7ea7e95de36dfa73313036909d4e66f89705b182e1b44d",
+  "notebooks/stage5/validation/validation_manifest.json": "4b81eb9f21c1f957c4e889f7f511fea51d0b978bb451d3b10a98643426528db0",
+  "notebooks/stage5/validation/Stage5_Validation_Report.md": "54ebc45a8ede760156bfc943cfd28cd9fa9a3a3b3a66879fc24f37d16a63b20c",
+  "notebooks/stage5/corrected_validation/corrected_validation_manifest.json": "189032ef02d32c898964f53b663ee418c87e83edf2c7c75d3e250ed17ac63f95",
+  "notebooks/stage5/corrected_validation/Stage5_Corrected_Validation_Report.md": "9080b678745ad958de742a7a06e1a43c8c3ad0596f38ede5360bc7faf8bd95c9",
+  "notebooks/stage5/corrected_validation/scripts/physics_guided_model_v2.py": "aa60c5f3f02c6868239c23b8880db78fb4c7a0f71e7255073d8cd37c88ea8b27"
+}

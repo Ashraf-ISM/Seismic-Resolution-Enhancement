@@ -1,0 +1,36 @@
+# Stage 6: Final Geophysical Validation, 3D Demonstration & Project Completion
+seed: 42
+
+paths:
+  segy: data/f3/raw/Seismic_data.sgy
+  il362_npz: notebooks/outputs/f3_reconstruction/il362_original_seismic.npz
+  horizons_csv: data/f3/raw/horizons/horizon_twt_at_wells.csv
+  checkpoint_4c: notebooks/outputs/stage4c/unet_4c_best.pt
+  checkpoint_4c_expected_sha256: a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a
+  stage5_dir: notebooks/stage5
+  stage5_v2_dir: notebooks/stage5/corrected_validation
+  stage6_dir: notebooks/stage6_final
+
+stage5_v2_frozen_params:
+  boundary_mode: full_reg_tapered_edge_tvt
+  lam_tvt: 0.25
+  clip_mode: no_clip
+  global_survey_rms: 2482.72   # Measured from 10% uniform sample of all 600,515 live F3 traces
+
+volume_3d:
+  # Contiguous 21-inline 3D subvolume centered on F02-1 (IL 362, XL 336): 525 m x 23.75 km x 1.84 s
+  cube_il_start: 352
+  cube_il_end: 372             # inclusive -> 21 contiguous complete inlines (951 XL each)
+  # Survey-wide N-S spatial stability transects spanning full F3 extent (includes all 4 wells + incomplete IL 722)
+  transect_inlines: [150, 200, 244, 300, 362, 400, 442, 500, 550, 600, 650, 722]
+  crosslines_showcase: [336, 830]  # XL 336 passes directly through F02-1; XL 830 passes through IL 362 brightest spot
+  timeslices_ms: [810.0, 1080.0]   # FS8 (~810 ms) and FS6/MFS4 clinoform package (~1080 ms)
+  analysis_t_min_ms: 200.0
+  analysis_t_max_ms: 1640.0
+
+wells:
+  F02-1: {inline: 362, crossline: 336}
+  F03-2: {inline: 722, crossline: 848}
+  F03-4: {inline: 442, crossline: 1007}
+  F06-1: {inline: 244, crossline: 387}
+

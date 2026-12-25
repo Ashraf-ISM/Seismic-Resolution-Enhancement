@@ -1,0 +1,25 @@
+test_id,category,condition,Original,Frozen_4C_aligned,Stage5_v2_S1,Stage5_v2_S2,S1_minus_Orig_dB,status
+F01_low_snr_0dB,1_Low_SNR,Band-limited SNR = 0 dB (16 ms opp bed),-2.41,-0.93,0.28,-0.83,2.69,FAILS (<2 dB)
+F01_low_snr_3dB,1_Low_SNR,Band-limited SNR = 3 dB (16 ms opp bed),-0.42,1.49,2.98,1.04,3.4,PASS / IMPROVED
+F01_low_snr_6dB,1_Low_SNR,Band-limited SNR = 6 dB (16 ms opp bed),1.5,3.28,5.45,2.83,3.95,PASS / IMPROVED
+F02_weak_refl_0.15,2_Weak_Reflectors,Weak reflector 0.15x next to 1.0x (12 dB SNR),-4.47,-2.22,1.08,-1.66,5.55,FAILS (<2 dB)
+F02_weak_refl_0.25,2_Weak_Reflectors,Weak reflector 0.25x next to 1.0x (12 dB SNR),-1.76,-0.33,3.28,1.0,5.04,PASS / IMPROVED
+F03_subtuning_2ms,3_SubTuning_ThinBeds,"Same-pol (+1,+1) sep = 2 ms (clean)",5.3,7.89,12.95,6.45,7.65,PASS / IMPROVED
+F03_subtuning_4ms,3_SubTuning_ThinBeds,"Same-pol (+1,+1) sep = 4 ms (clean)",6.05,10.05,17.91,7.84,11.86,PASS / IMPROVED
+F03_subtuning_6ms,3_SubTuning_ThinBeds,"Same-pol (+1,+1) sep = 6 ms (clean)",7.09,7.23,12.79,7.78,5.7,PASS / IMPROVED
+F04_opp_asym_4ms,4_Opposite_Polarity,"Opposite-pol (+1.0, -0.3) sep = 4 ms (12 dB)",3.87,5.53,8.38,4.66,4.51,PASS / IMPROVED
+F04_opp_asym_8ms,4_Opposite_Polarity,"Opposite-pol (+1.0, -0.3) sep = 8 ms (12 dB)",4.23,7.25,10.16,5.38,5.93,PASS / IMPROVED
+F05_same_asym_16ms,5_Same_Polarity,"Same-pol (+1.0, +0.3) sep = 16 ms (12 dB)",4.76,6.64,10.06,5.73,5.3,PASS / IMPROVED
+F05_same_asym_8ms,5_Same_Polarity,"Same-pol (+1.0, +0.3) sep = 8 ms (12 dB)",4.48,5.68,9.7,5.65,5.22,PASS / IMPROVED
+F06_spike_15x_noclip,6_Amplitude_Extremes,Corrupted 15x RMS single-trace spike (no_clip vs soft_clip),6.13,6.02,9.75,7.45,3.62,PASS / IMPROVED
+F06_spike_25x_noclip,6_Amplitude_Extremes,Corrupted 25x RMS single-trace spike (no_clip vs soft_clip),4.83,4.31,7.27,5.91,2.44,PASS / IMPROVED
+F07_phase_err_30deg,7_Phase_Mismatch,True wavelet rotated +30° vs assumed 0°,2.32,2.68,4.96,2.59,2.64,PASS / IMPROVED
+F07_phase_err_45deg,7_Phase_Mismatch,True wavelet rotated +45° vs assumed 0°,0.91,1.54,2.83,1.33,1.92,PASS / IMPROVED
+F07_phase_err_60deg,7_Phase_Mismatch,True wavelet rotated +60° vs assumed 0°,-0.38,0.33,0.97,0.06,1.35,FAILS (<2 dB)
+F07_phase_err_90deg,7_Phase_Mismatch,True wavelet rotated +90° vs assumed 0°,-2.44,-1.98,-1.88,-2.11,0.56,FAILS (<2 dB)
+F08_deepQ_15Hz_mismatch,8_Spectral_Mismatch,15 Hz attenuated wavelet inverted with stationary S1 (35 Hz) / S2 (60 Hz),1.5,2.27,1.47,1.57,-0.03,FAILS (<2 dB)
+F09_shallow_collar_16_40ms,9_Boundary_Effects,True shallow reflectors at t = 16 ms & 40 ms inside 60 ms collar,9.11,8.55,7.25,7.22,-1.86,DEGRADED vs Orig
+F10a_sharp_fault_12ms,10_Spatial_Discontinuity,"Sharp vertical fault (12 ms throw at x=64, evaluating fault corridor x=62..66)",3.9,5.25,9.05,4.41,5.15,PASS / IMPROVED
+F10b_steep_dip_45deg,10_Spatial_Discontinuity,"Steeply dipping pair (2 ms/trace apparent dip, horizontal TV stress)",4.34,5.39,10.01,5.3,5.67,PASS / IMPROVED
+F11_hf_noise_130_220Hz,11_HighFreq_Noise,6 dB colored HF noise (130_220Hz) added to 16 ms bed,1.44,3.18,8.68,4.19,7.24,PASS / IMPROVED
+F11_hf_noise_70_120Hz,11_HighFreq_Noise,6 dB colored HF noise (70_120Hz) added to 16 ms bed,1.67,3.43,8.08,3.89,6.41,PASS / IMPROVED

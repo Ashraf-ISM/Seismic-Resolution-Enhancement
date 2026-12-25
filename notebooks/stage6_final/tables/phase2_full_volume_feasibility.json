@@ -1,0 +1,28 @@
+{
+  "inline_benchmarked": 362,
+  "shape_2ms": [
+    923,
+    951
+  ],
+  "t_load_s": 0.05,
+  "t_4c_both_polarities_s": 4.96,
+  "t_s1_solver_s": 8.16,
+  "t_s2_solver_s": 7.11,
+  "total_per_complete_inline_s": 20.28,
+  "extrapolated_full_651_inlines_hours_cpu": 3.67,
+  "extrapolated_4volumes_float32_gb": 8.52,
+  "extrapolated_full_dual_outputs_float32_gb": 17.03,
+  "workspace_free_gb": 5.9,
+  "full_volume_feasible_on_this_workstation": false,
+  "blocking_constraints": [
+    "Disk budget: 4 comparison volumes (8.52 GB float32) or full dual outputs (17.0 GB) exceed 5.9 GB free disk space.",
+    "CPU runtime: 3.67 hours estimated on CPU-only (4 threads, CUDA=False)."
+  ],
+  "selected_representative_3d_plan": {
+    "contiguous_3d_cube": "IL 352-372 (21 contiguous complete inlines x 951 XL x 923 samples, centered on F02-1 at IL 362 / XL 336)",
+    "survey_wide_transects": "12 inlines spanning full N-S F3 extent [150, 200, 244(F06-1), 300, 362(F02-1), 400, 442(F03-4), 500, 550, 600, 650, 722(F03-2, 587 XL incomplete)]",
+    "total_unique_inlines": 32,
+    "estimated_runtime_min": 10.8,
+    "estimated_disk_mb": 420
+  }
+}

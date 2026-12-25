@@ -1,0 +1,61 @@
+{
+  "mode": "representative_3d",
+  "elapsed_s": 570.4,
+  "global_survey_rms": 2482.72,
+  "alpha_4c_global": 4.492,
+  "n_unique_inlines_processed": 32,
+  "frac_of_651_volume": 0.0492,
+  "contiguous_3d_inlines": [
+    352,
+    372
+  ],
+  "survey_transect_inlines": [
+    150,
+    200,
+    244,
+    300,
+    362,
+    400,
+    442,
+    500,
+    550,
+    600,
+    650,
+    722
+  ],
+  "cube_file_mb": 194.6,
+  "continuity_3d": [
+    {
+      "method": "Original",
+      "inline_to_inline_adj_corr": 0.8631,
+      "crossline_to_crossline_adj_corr": 0.8604,
+      "semblance_3d_3x3": 0.8175,
+      "per_inline_rms_cv": 0.0043,
+      "cube_rms": 0.9699
+    },
+    {
+      "method": "Frozen_4C_aligned",
+      "inline_to_inline_adj_corr": 0.9202,
+      "crossline_to_crossline_adj_corr": 0.9418,
+      "semblance_3d_3x3": 0.8826,
+      "per_inline_rms_cv": 0.00915,
+      "cube_rms": 0.9804
+    },
+    {
+      "method": "Stage5_v2_S1",
+      "inline_to_inline_adj_corr": 0.8944,
+      "crossline_to_crossline_adj_corr": 0.9112,
+      "semblance_3d_3x3": 0.8527,
+      "per_inline_rms_cv": 0.00756,
+      "cube_rms": 0.9366
+    },
+    {
+      "method": "Stage5_v2_S2",
+      "inline_to_inline_adj_corr": 0.898,
+      "crossline_to_crossline_adj_corr": 0.9108,
+      "semblance_3d_3x3": 0.8576,
+      "per_inline_rms_cv": 0.00689,
+      "cube_rms": 0.9092
+    }
+  ]
+}

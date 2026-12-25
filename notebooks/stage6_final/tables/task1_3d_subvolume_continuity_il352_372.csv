@@ -1,0 +1,5 @@
+method,inline_to_inline_adj_corr,crossline_to_crossline_adj_corr,semblance_3d_3x3,per_inline_rms_cv,cube_rms
+Original,0.8631,0.8604,0.8175,0.0043,0.9699
+Frozen_4C_aligned,0.9202,0.9418,0.8826,0.00915,0.9804
+Stage5_v2_S1,0.8944,0.9112,0.8527,0.00756,0.9366
+Stage5_v2_S2,0.898,0.9108,0.8576,0.00689,0.9092

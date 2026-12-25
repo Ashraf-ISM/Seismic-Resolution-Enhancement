@@ -1,0 +1,13 @@
+zone,t_window_ms,xl_window,method,f_centroid_hz,acf_fwhm_ms,event_sharpness,rms_ratio_vs_orig,lateral_adj_corr,semblance_3trace,dip_orientation_preservation,discontinuity_loc_corr,fault_edge_contrast_ratio
+Zone1_Clinoforms_F021,700-1250,310-560,Original,46.95,6.55,0.4644,1.0,0.9474,0.9533,1.0,1.0,1.0
+Zone1_Clinoforms_F021,700-1250,310-560,Frozen_4C_aligned,47.66,6.19,0.4515,1.0409,0.9841,0.9801,0.9703,0.5634,0.2375
+Zone1_Clinoforms_F021,700-1250,310-560,Stage5_v2_S1,50.38,6.02,0.4792,0.9918,0.972,0.9699,0.9649,0.7125,0.4697
+Zone1_Clinoforms_F021,700-1250,310-560,Stage5_v2_S2,46.77,6.3,0.4636,0.9512,0.9712,0.9699,0.9884,0.8674,0.5529
+Zone2_Eastern_Bright_Faulted,500-1050,700-1050,Original,48.67,6.26,0.4812,1.0,0.9249,0.9314,1.0,1.0,1.0
+Zone2_Eastern_Bright_Faulted,500-1050,700-1050,Frozen_4C_aligned,48.53,6.07,0.4643,0.9561,0.9744,0.9694,0.967,0.6629,0.4405
+Zone2_Eastern_Bright_Faulted,500-1050,700-1050,Stage5_v2_S1,50.88,5.96,0.4857,0.9772,0.9559,0.954,0.9601,0.7971,0.6805
+Zone2_Eastern_Bright_Faulted,500-1050,700-1050,Stage5_v2_S2,48.45,6.17,0.4752,0.9284,0.9543,0.9534,0.9905,0.9023,0.7374
+Zone3_Deep_Salt_Deformed,1300-1640,600-1000,Original,31.22,8.79,0.3061,1.0,0.7773,0.7892,1.0,1.0,1.0
+Zone3_Deep_Salt_Deformed,1300-1640,600-1000,Frozen_4C_aligned,36.65,7.8,0.2922,1.0549,0.7571,0.7915,0.8905,0.6772,0.7235
+Zone3_Deep_Salt_Deformed,1300-1640,600-1000,Stage5_v2_S1,36.75,7.82,0.319,0.9419,0.7708,0.786,0.9211,0.8129,0.8249
+Zone3_Deep_Salt_Deformed,1300-1640,600-1000,Stage5_v2_S2,32.61,8.61,0.2889,0.9348,0.7875,0.8005,0.9826,0.8817,0.8755

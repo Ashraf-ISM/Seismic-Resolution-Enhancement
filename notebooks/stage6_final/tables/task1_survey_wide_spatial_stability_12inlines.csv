@@ -1,0 +1,5 @@
+scenario,n_inlines,f_cent_mean,f_cent_sd,acf_fwhm_mean,acf_fwhm_sd,rms_ratio_mean,rms_ratio_sd,bright_gt5_nrmse_mean,rec_corr_mean,rec_corr_sd,lat_adj_mean,lat_adj_sd,semb_3tr_mean,super_nyq_max,top_collar_R_mean
+Frozen_4C_aligned,12,48.5417,2.8229,6.6983,0.4277,1.0263,0.0464,0.249,0.8213,0.0057,0.9453,0.0165,0.939,0.0,0.3162
+Original,12,45.7592,3.466,7.1217,0.5624,1.0,0.0,0.0,1.0,0.0,0.8507,0.0292,0.8758,0.0,
+Stage5_v2_S1,12,49.8575,3.3233,6.5267,0.47,0.9723,0.0127,0.1467,0.9559,0.0033,0.9081,0.0231,0.9123,0.0,0.2724
+Stage5_v2_S2,12,47.0358,3.8821,6.9467,0.6518,0.9417,0.0107,0.0877,0.9893,0.0012,0.9074,0.021,0.9135,0.0,0.2726

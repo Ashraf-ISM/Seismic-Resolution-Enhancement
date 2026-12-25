@@ -1,0 +1,307 @@
+{
+  "stage": "Stage 6 \u2014 Final Geophysical Validation, 3D Demonstration & Project Completion",
+  "generated_utc": "2026-12-12T14:41:40.575684+00:00",
+  "environment": {
+    "python": "3.11.16",
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "matplotlib": "3.11.2",
+    "segyio": "1.9.14"
+  },
+  "stage5b_training_executed": false,
+  "protected_assets_verified": {
+    "count_total": 13,
+    "count_unmodified": 13,
+    "all_verified": true,
+    "files": {
+      "notebooks/outputs/stage4c/unet_4c_best.pt": {
+        "sha256": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/outputs/stage4b/unet_4b_best_signed.pt": {
+        "sha256": "dfe9ce2f8e3fe352732b805cfc71a3ae41f84486ab4558bf339b2d8d1b2b1910",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/outputs/stage4/unet_synthetic_best.pt": {
+        "sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/scripts/physics_guided_model.py": {
+        "sha256": "5816d618d15bfc92eba1f4843e8daea2c1275a69787ee08df9faa72cac58c70a",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/stage5_run_manifest.json": {
+        "sha256": "55ca46ece4c329976c9d416192811fb67db8488da33cc5111ab4f8ed12761c5f",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/baseline/il362_original_seismic_2ms_norm.npy": {
+        "sha256": "a9c25f8761ee5f9338b71f46d7466c50e283b5c32cc0c94d05883d56a580b459",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/S1_well_lsq/il362_S1_enhanced_seismic.npy": {
+        "sha256": "0ab6bf7447c91488695b85e5e3e02b39fc1d353b58b9cd332692cf08dba657be",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/outputs/S2_statistical/il362_S2_enhanced_seismic.npy": {
+        "sha256": "8d122e31ef081ab50d7ea7e95de36dfa73313036909d4e66f89705b182e1b44d",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/validation/validation_manifest.json": {
+        "sha256": "4b81eb9f21c1f957c4e889f7f511fea51d0b978bb451d3b10a98643426528db0",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/validation/Stage5_Validation_Report.md": {
+        "sha256": "54ebc45a8ede760156bfc943cfd28cd9fa9a3a3b3a66879fc24f37d16a63b20c",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/corrected_validation_manifest.json": {
+        "sha256": "189032ef02d32c898964f53b663ee418c87e83edf2c7c75d3e250ed17ac63f95",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/Stage5_Corrected_Validation_Report.md": {
+        "sha256": "9080b678745ad958de742a7a06e1a43c8c3ad0596f38ede5360bc7faf8bd95c9",
+        "status": "VERIFIED_UNMODIFIED"
+      },
+      "notebooks/stage5/corrected_validation/scripts/physics_guided_model_v2.py": {
+        "sha256": "aa60c5f3f02c6868239c23b8880db78fb4c7a0f71e7255073d8cd37c88ea8b27",
+        "status": "VERIFIED_UNMODIFIED"
+      }
+    }
+  },
+  "notebook_verification": {
+    "path": "notebooks/stage6_final/notebooks/F3_Stage6_Final_Validation_and_3D_Demo.ipynb",
+    "cell_errors": 0,
+    "embedded_png_count": 12
+  },
+  "disk_free_gb_after_stage6": 5.27,
+  "deliverables": {
+    "config": [
+      {
+        "path": "notebooks/stage6_final/config/stage6_config.yaml",
+        "size_kb": 1.57,
+        "sha256": "a62f5ea9121294727a9ea474aa8e9ed5595b1db188e2f5ae216e71cbccc10cb6"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "notebooks/stage6_final/scripts/build_stage6_notebook.py",
+        "size_kb": 14.52,
+        "sha256": "7302af52b927a1ba27d5b851c9c8f773528e2118e7602d7733befdbecc253bac"
+      },
+      {
+        "path": "notebooks/stage6_final/scripts/final_figures.py",
+        "size_kb": 46.47,
+        "sha256": "746f8769b999ba8a4130382d36384abefe34d55b85d33f65e8f891d12465df69"
+      },
+      {
+        "path": "notebooks/stage6_final/scripts/geological_validation.py",
+        "size_kb": 13.24,
+        "sha256": "c86fa51a0cef839c00f036b0c72a5b643eee616ea630320debf4a62af2724b53"
+      },
+      {
+        "path": "notebooks/stage6_final/scripts/process_3d_volume.py",
+        "size_kb": 22.35,
+        "sha256": "210e227fab46d6d1cd68d63a395b104ae8857d0a359de0a691bbe2031cc95469"
+      },
+      {
+        "path": "notebooks/stage6_final/scripts/quantitative_benchmark.py",
+        "size_kb": 12.6,
+        "sha256": "5d653f41b364a3505dd0587e4a8f53351e9ab2f78f840688cd2097585bdcc95a"
+      },
+      {
+        "path": "notebooks/stage6_final/scripts/scientific_falsification.py",
+        "size_kb": 20.2,
+        "sha256": "a11da9736d0a5bf376b074b6a8c893f97f1ec4e353fb94da6c8cbaf9d1c3a385"
+      }
+    ],
+    "notebooks": [
+      {
+        "path": "notebooks/stage6_final/notebooks/F3_Stage6_Final_Validation_and_3D_Demo.ipynb",
+        "size_kb": 99598.96,
+        "sha256": "ee85e340bef8107587a65c20bcf9191fb55d45ee31df1a41260cb4adff29b3ee"
+      }
+    ],
+    "figures": [
+      {
+        "path": "notebooks/stage6_final/figures/fig01_orig_vs_4c_vs_stage5v2_sections.png",
+        "size_kb": 14644.22,
+        "sha256": "27e7a61a505cced50a149d606adf03dbfc2493902365a661de3d2b15faa30c46"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig02_full_inline_comparison_il362.png",
+        "size_kb": 12071.52,
+        "sha256": "65f2475fe0fe90606eaf442b8c285f542df153b2ddb35979e38d5bf011a36a37"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig03_3d_crossline_and_timeslice_comparison.png",
+        "size_kb": 4786.55,
+        "sha256": "3474dd3007721de62594a78d5a37a20e237e1e2c8ef0c4717a72c89aca518313"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig04_thinbed_interval_zoom.png",
+        "size_kb": 7346.66,
+        "sha256": "169e20752c32a43fe6430fb310692fe59a6229884f553e780dcf5dd70577a590"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig05_frequency_spectrum_comparison.png",
+        "size_kb": 515.94,
+        "sha256": "d5904a6fcc896ac407e409461453b6fcc3c9d40783a868e9332441c32db95483"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig06_amplitude_distribution_comparison.png",
+        "size_kb": 515.1,
+        "sha256": "44be31b806ecc74735b661477eb963a1603a3c713faab57a2a91f90ca670375e"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig07_reflectivity_estimation.png",
+        "size_kb": 4792.48,
+        "sha256": "507f7119215d977c86c132a299dade3b9540d385c8681d3eb242a429177fb4f7"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig08_reflectivity_uncertainty_map.png",
+        "size_kb": 10114.45,
+        "sha256": "07c26c3f2f47a286a7800a8ed3b084a4e4cea3181c74b89f2c3e9f8ac50dbf96"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig09_confidence_and_uncertainty_mask.png",
+        "size_kb": 5769.45,
+        "sha256": "5839ce838759734b9bfd84ca9fe89088e1821ebb4bb7273a542c58ee6ce94c87"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig10_four_well_validation.png",
+        "size_kb": 1452.27,
+        "sha256": "79e9f4c6a5fe04a2c982dc06f04a5ee9756f1d155bfcca030a5ae049460a4826"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig11_geological_interpretation_comparison.png",
+        "size_kb": 11746.6,
+        "sha256": "411cc8ccfbf1023a51bd5557e8b04004ccd51c57bbdb5f5f02a09afd454385cd"
+      },
+      {
+        "path": "notebooks/stage6_final/figures/fig12_quantitative_performance_scorecard.png",
+        "size_kb": 859.32,
+        "sha256": "26962f4cf5fd5b50c5597d36619a1c2ea4200f29a46c03c7a7050b27f84b55b6"
+      }
+    ],
+    "tables": [
+      {
+        "path": "notebooks/stage6_final/tables/phase2_full_volume_feasibility.json",
+        "size_kb": 1.1,
+        "sha256": "69fc2337d076be28765d99ef69008b452ed577acb922510d5408ee0e29ad56d4"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/phase2_segy_3d_geometry_audit.json",
+        "size_kb": 1.32,
+        "sha256": "0eeb55fbc7ab12a77e11573e8b9b6c273c4aa6db9721c525541c1694e455b2cb"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task1_3d_all_32_inlines_metrics.csv",
+        "size_kb": 28.99,
+        "sha256": "c6fa5dfc74dc4418236437332228f673a4ef536a8dbbbb970d0e9ad0ccd83602"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task1_3d_processing_summary.json",
+        "size_kb": 1.32,
+        "sha256": "eae8e4a4393b9ff0c3b7d0d1afb0d4490a404cf1f660c80f9aed2cea722aa1c2"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task1_3d_subvolume_continuity_il352_372.csv",
+        "size_kb": 0.3,
+        "sha256": "335c1440fdcf52f5fcd258de39e43cf012ad6cf5ea564d556068207c3098e2ef"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task1_survey_wide_spatial_stability_12inlines.csv",
+        "size_kb": 0.62,
+        "sha256": "f7b033228d2dfc46e8735b2b9eecdb50f7dc4f67aaa3ecc858c8159df979687e"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task2_geological_validation_summary.json",
+        "size_kb": 1.1,
+        "sha256": "46866e3703b5e13a8409ee322a67493dbb8346f58eeb007f6e5bacf9a2220f3c"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task2_geological_zones_structural_audit.csv",
+        "size_kb": 1.53,
+        "sha256": "9c4e1a61fecbd57ca93e53b38208c339a786f433366f150c6df62c65ab37faf1"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task2_horizon_and_top_alignment_4wells.csv",
+        "size_kb": 2.27,
+        "sha256": "352cc76d9c217262aa3ff9ea1af022e984e7444137adfaf84436fcc300673f81"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task2_well_vicinity_continuity_4wells.csv",
+        "size_kb": 1.51,
+        "sha256": "ac5fc38daa2170ec1d4f9ca1d793be1ea514cc74ba4eed4bb4f93479a7408e70"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task3_unified_benchmark_summary.json",
+        "size_kb": 7.99,
+        "sha256": "9a39cab5f9d75c6eb690cf5eccc9b2bd5bad2ce0c76e75620a8aa5a25d9830d3"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task3_unified_quantitative_benchmark.csv",
+        "size_kb": 2.61,
+        "sha256": "4d8d6b2b68b9b5b00cd38b90e7a7aef025add60a0c4d249d4e55a54d069a1fe7"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task4_falsification_11_stress_tests.csv",
+        "size_kb": 20.29,
+        "sha256": "b7f196a5a1b17411388154af9b8068a756747a55d00b46b9cd536a74919d68e9"
+      },
+      {
+        "path": "notebooks/stage6_final/tables/task4_falsification_summary_pivot.csv",
+        "size_kb": 3.12,
+        "sha256": "1f62e8d77d1665a99d0b5d1d796cc143366c3605f9ca9716a3231923bcc8b444"
+      }
+    ],
+    "reports": [
+      {
+        "path": "notebooks/stage6_final/reports/Conference_Presentation_Outline_12Slides.md",
+        "size_kb": 11.43,
+        "sha256": "339dd953b4898d16b61c7deb530f2550f7da99a5865a0d5ed021413aa34f3e76"
+      },
+      {
+        "path": "notebooks/stage6_final/reports/Stage6_Final_Validation_Report.md",
+        "size_kb": 20.77,
+        "sha256": "9b21e717168e7b4af5dd7bd46f84c933b89bc04272b8bf8389f996a6cef874fc"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "notebooks/stage6_final/outputs/cube_3d_il352_372/f3_3d_subvolume_il352_372_float16.npz",
+        "size_kb": 199317.86,
+        "sha256": "97df3500fba7a86cb521301564ba87a62e10485b5646d6056b78ed9867ef8bf9"
+      },
+      {
+        "path": "notebooks/stage6_final/outputs/transects_survey_wide/il244_v2_3d_transect.npz",
+        "size_kb": 9545.72,
+        "sha256": "54b2bd72c52252f661408717794e6c6dddc1b7c5cff6dbe6d0a04de63a2acf40"
+      },
+      {
+        "path": "notebooks/stage6_final/outputs/transects_survey_wide/il362_v2_3d_transect.npz",
+        "size_kb": 9539.39,
+        "sha256": "5494c0e267cf641fc6a46e5a0e5c3a068bc093a466a3a0cf515330825d8b43c1"
+      },
+      {
+        "path": "notebooks/stage6_final/outputs/transects_survey_wide/il442_v2_3d_transect.npz",
+        "size_kb": 9554.17,
+        "sha256": "eeea669935596abfc881dd2f68be73d7bdf7edcd4ccbede4d85bb2723cf42dd4"
+      },
+      {
+        "path": "notebooks/stage6_final/outputs/transects_survey_wide/il722_v2_3d_transect.npz",
+        "size_kb": 5879.71,
+        "sha256": "e06dedf283f8832df554eb904c1706255bc8a4e6ec99089ad689a1693e24752a"
+      }
+    ],
+    "root_readme": {
+      "path": "notebooks/stage6_final/README.md",
+      "size_kb": 6.35,
+      "sha256": "df38e86b92e50032b85c769c1a9203928de594db8a6887dc8bcb47021597eafc"
+    }
+  }
+}

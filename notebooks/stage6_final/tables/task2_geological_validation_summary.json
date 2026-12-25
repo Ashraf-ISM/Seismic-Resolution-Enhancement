@@ -1,0 +1,21 @@
+{
+  "available_geological_inputs": [
+    "4 wells (F02-1, F03-2, F03-4, F06-1): AI, RHOB, DT/Vp, GR, PHIE; CALI on F02-1 only",
+    "OpendTect well markers (.wlm) & Tops/*_markers.txt",
+    "Well-intersection OpendTect seismic horizon TWTs (horizon_twt_at_wells.csv: Shallow, FS8, FS7, FS6, Truncation, Top-Foresets, MFS4)",
+    "Checkshot tables (Checkshot/*_TD.txt) and OpendTect sonic-integrated TDRs (WellInfo/*.wlt)"
+  ],
+  "unavailable_geological_inputs_explicitly_documented": [
+    "Full 3D interpreted seismic horizon surface grids (only well-point TWT intersections exist)",
+    "3D interpreted fault sticks / fault polygon files (fault/discontinuity preservation evaluated via local structural discontinuity attribute D = 1 - Semblance_3tr and dip-vector orientation preservation)",
+    "Caliper logs (CALI) for F03-2, F03-4, and F06-1",
+    "Verified raw checkshot/VSP provenance and resolved F03-4 4.1 m KB datum conflict"
+  ],
+  "mean_abs_horizon_offset_ms": {
+    "Original": 2.52,
+    "Frozen_4C_aligned": 2.71,
+    "Stage5_v2_S1": 3.28,
+    "Stage5_v2_S2": 2.44
+  },
+  "mean_abs_horizon_vs_tdr_b_ms": 6.95
+}

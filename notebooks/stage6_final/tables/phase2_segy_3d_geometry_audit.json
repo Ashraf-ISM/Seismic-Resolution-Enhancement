@@ -1,0 +1,67 @@
+{
+  "segy_path": "/home/ashraf/Desktop/seismic_resolution_enhance/data/f3/raw/Seismic_data.sgy",
+  "file_size_mb": 666.62,
+  "segy_format_code": 3,
+  "n_traces_actual": 600515,
+  "n_samples_4ms": 462,
+  "n_samples_2ms": 923,
+  "dt_ms": 4.0,
+  "t_range_ms": [
+    4.0,
+    1848.0
+  ],
+  "inline_range": [
+    100,
+    750
+  ],
+  "n_unique_inlines": 651,
+  "crossline_range": [
+    300,
+    1250
+  ],
+  "n_unique_crosslines": 951,
+  "full_regular_grid_traces": 619101,
+  "missing_traces": 18586,
+  "missing_trace_frac": 0.03002,
+  "n_complete_inlines_951xl": 601,
+  "complete_inline_range": [
+    100,
+    700
+  ],
+  "n_incomplete_inlines": 50,
+  "dead_traces_in_10pct_sample": 0,
+  "global_rms_10pct_sample": 2482.72,
+  "abs_amp_percentiles_50_90_99_995_999_100": [
+    1284.0,
+    3876.0,
+    7982.0,
+    9715.0,
+    15001.98,
+    31500.0
+  ],
+  "well_inline_trace_counts": {
+    "F02-1": 951,
+    "F03-2": 587,
+    "F03-4": 951,
+    "F06-1": 951
+  },
+  "rms_by_inline": {
+    "150": 2537.03,
+    "200": 2558.71,
+    "244": 2565.73,
+    "300": 2531.27,
+    "350": 2510.33,
+    "362": 2502.29,
+    "374": 2512.38,
+    "400": 2484.15,
+    "442": 2502.97,
+    "500": 2482.62,
+    "550": 2402.91,
+    "600": 2341.41,
+    "650": 2388.28,
+    "700": 2384.04,
+    "722": 2352.84
+  },
+  "full_3d_float32_single_volume_gb": 2.129,
+  "inspection_elapsed_s": 1.95
+}

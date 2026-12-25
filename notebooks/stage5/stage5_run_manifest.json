@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-12T12:34:46.767915+00:00",
+  "elapsed_total_s": 240.8,
+  "seed": 42,
+  "display_clip_fixed_identical": 2.98,
+  "checkpoint_4c_sha256_before_and_after": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+  "checkpoint_4c_preserved_unmodified": true,
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "torch": "2.14.1+cpu",
+    "segyio": "1.9.14",
+    "lasio": "0.32"
+  },
+  "figures": [
+    "notebooks/stage5/figures/fig_01_master_comparison_all_scenarios.png",
+    "notebooks/stage5/figures/fig_02_well_validation_4wells.png",
+    "notebooks/stage5/figures/fig_03_synthetic_wedge_resolution.png",
+    "notebooks/stage5/figures/fig_04_uncertainty_and_robustness.png",
+    "notebooks/stage5/figures/fig_scenario_Baseline_4C.png",
+    "notebooks/stage5/figures/fig_scenario_S1.png",
+    "notebooks/stage5/figures/fig_scenario_S2.png",
+    "notebooks/stage5/figures/fig_scenario_S3_m30.png",
+    "notebooks/stage5/figures/fig_scenario_S3_p30.png",
+    "notebooks/stage5/figures/fig_scenario_S4_m30.png",
+    "notebooks/stage5/figures/fig_scenario_S4_p30.png",
+    "notebooks/stage5/figures/fig_scenario_S5.png"
+  ],
+  "tables": [
+    "notebooks/stage5/tables/all_inlines_quantitative_metrics.csv",
+    "notebooks/stage5/tables/checkpoint_4c_inspection.json",
+    "notebooks/stage5/tables/cross_inline_stability.csv",
+    "notebooks/stage5/tables/il362_quantitative_metrics.csv",
+    "notebooks/stage5/tables/pairwise_reflectivity_corr_il362.csv",
+    "notebooks/stage5/tables/pairwise_seismic_corr_il362.csv",
+    "notebooks/stage5/tables/synthetic_wedge_benchmark.csv",
+    "notebooks/stage5/tables/uncertainty_robustness_summary.json",
+    "notebooks/stage5/tables/wavelet_scenarios_summary.csv",
+    "notebooks/stage5/tables/wavelet_scenarios_summary.json",
+    "notebooks/stage5/tables/well_validation_4wells.csv",
+    "notebooks/stage5/tables/well_validation_pooled_by_tdr.csv"
+  ]
+}

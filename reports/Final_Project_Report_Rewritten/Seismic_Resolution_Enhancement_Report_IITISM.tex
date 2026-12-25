@@ -1,0 +1,977 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[a4paper,top=1.0in,bottom=1.0in,left=1.15in,right=1.0in]{geometry}
+\usepackage{setspace}
+\setstretch{1.20}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=6pt,width=0.96\textwidth}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{NavLink}{RGB}{15,35,75}
+\usepackage[colorlinks=true,linkcolor=NavLink,citecolor=NavLink,urlcolor=NavLink]{hyperref}
+\usepackage[nottoc]{tocbibind}
+\graphicspath{{/tmp/report_imgs/}}
+\numberwithin{equation}{chapter}
+\raggedbottom
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{black}}{\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}[\vspace{4pt}\hrule height 0.8pt]
+\titlespacing*{\chapter}{0pt}{-12pt}{18pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{black}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{black}}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small IIT (ISM) Dhanbad}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+\includegraphics[width=2.9cm]{logo_ism.png}\\[0.65cm]
+{\large\bfseries INDIAN INSTITUTE OF TECHNOLOGY (INDIAN SCHOOL OF MINES), DHANBAD}\\[0.25cm]
+{\normalsize Department of Applied Geophysics}\\[1.2cm]
+\rule{0.85\textwidth}{1.0pt}\\[0.65cm]
+{\LARGE\bfseries Self-Supervised Physics-Guided Seismic Resolution Enhancement with Wavelet Uncertainty Quantification}\\[0.45cm]
+{\large Evaluation on the Netherlands Offshore F3 Survey, Synthetic Ground-Truth Models, and the Elastic Marmousi2 Benchmark}\\[0.65cm]
+\rule{0.85\textwidth}{1.0pt}\\[1.4cm]
+{\large M.Sc. (Tech.) Final Project Report}\\[1.6cm]
+{\normalsize Submitted by}\\[0.25cm]
+{\Large\bfseries Md Ashraf}
+\vfill
+{\normalsize Department of Applied Geophysics}\\[0.15cm]
+{\normalsize Dhanbad -- 826004, Jharkhand, India}\\[0.35cm]
+{\normalsize\bfseries December 2026}
+\end{titlepage}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+{\setstretch{1.12}
+Seismic reflection data recorded offshore are naturally band-limited. Thin geological beds whose thickness falls below the tuning threshold interfere with one another, so interpreters cannot easily separate their top and base reflections. Classical deconvolution tries to recover a sharper reflectivity series, yet it tends to boost high-frequency noise when the signal-to-noise ratio is low. Supervised deep learning can learn sharp mappings on synthetic data, but networks trained only on synthetic sections often break down when applied to real field surveys because of differences in noise, wavelet shape, polarity, and attenuation.
+
+In this project, we test a hybrid workflow on the public Netherlands F3 offshore 3D seismic survey. A compact 2D U-Net (UNetSmall, 483,153 parameters) is trained offline using synthetic sections generated from relative geological time (RGT) models with faults, folds, colored noise, and anelastic Q attenuation. Its weights are then frozen so that no field seismic data or well logs are used for network retraining. On real seismic data, the network output acts only as a structural prior inside a physics-guided maximum-a-posteriori (MAP) inversion solver that enforces wavelet convolution consistency, heavy-tailed Cauchy sparsity, lateral total variation, and tapered-edge temporal total variation. Because well-log quality and time-depth ties on F3 leave the wavelet phase and polarity only provisionally constrained, seven wavelet scenarios are propagated to quantify epistemic uncertainty instead of relying on one assumed wavelet. The solver produces two separate outputs: a signed sparse reflectivity estimate with uncertainty and confidence masks, and a band-limited enhanced seismic section restricted below the 125 Hz Nyquist limit.
+
+We evaluate the method across four independent checks: 90 held-out synthetic sections with paired model-level bootstrap intervals and 1,120 controlled thin-bed tests; the real F3 survey covering Inline 362, 12 evenly spaced inlines, a 32-inline 3D sub-volume (IL 352-372), four wells under leave-one-well-out testing, and a 24-case stress suite; an isolated non-stationary Hybrid-Q wavelet extension; an external zero-shot benchmark on the elastic Marmousi2 model; and a seven-configuration MAP loss ablation study. On synthetic thin beds, the minimum resolvable separation improves from 16 ms to 12 ms with the well-based wavelet (PG-Well) and from 12 ms to 8 ms with the statistical wavelet (PG-Stat). On real F3 data, PG-Well raises four-well OpendTect-TDR correlation from 0.3758 to 0.3948 (0.3914 strictly blind) and lifts 60-95 Hz well coherence from 0.2436 to 0.3047, while keeping bright anomalies above 5 times survey RMS at 0.992 amplitude ratio and zero energy above 125 Hz. On attenuated Marmousi2 (Q = 70 below 1500 ms), the optional Hybrid-Q branch raises reflectivity correlation from 0.6448 to 0.6648 and lifts deep 12 ms same-polarity bed resolution from 37.5\% to 87.5\%. On F3, however, Hybrid-Q raises deep forward misfit, so the stationary Stage 5 v2 solver remains our recommended production model. The loss ablation confirms that the frozen U-Net prior provides the main stabilizing effect, preventing the data-only solver from overfitting noise.
+
+\vspace{0.20cm}
+\noindent\textbf{Keywords:} Seismic resolution enhancement, reflectivity inversion, physics-guided MAP optimization, self-supervised field inference, U-Net prior, wavelet uncertainty, F3 North Sea dataset, Marmousi2 benchmark.
+}
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\chapter{Introduction}
+\section{Background and Motivation}
+Subsurface seismic surveys are the main tool for mapping sedimentary layers, faults, stratigraphic pinch-outs, and potential hydrocarbon reservoirs before drilling. In a conventional post-stack seismic section, every trace is a band-limited version of the earth reflectivity series because the seismic source emits energy over a finite frequency range and the earth gradually absorbs high frequencies with depth. As a result, closely spaced rock interfaces do not appear as clean individual spikes. Their wavelets overlap and interfere, which hides thin sand beds, shale seals, and subtle channel boundaries.
+
+For interpreters working on offshore basins such as the Dutch North Sea F3 block, this vertical resolution limit has direct practical consequences. Deltaic clinoforms, thin gas-bearing sands, and dipping strata near salt structures can fall near or below the quarter-wavelength tuning thickness \cite{widess1973,kallweit1982}. Improving vertical resolution without inventing fake reflectors or distorting true reflection polarity is therefore a long-standing goal in applied geophysics.
+
+Two traditional routes exist, and both have clear weaknesses. Classical model-based deconvolution tries to invert the convolutional forward model directly \cite{robinson1980,sacchi1997}, which works well at high signal-to-noise ratio (SNR) but amplifies random noise and ringing when data are noisy or the wavelet is slightly wrong. Modern supervised deep learning offers an attractive alternative because a convolutional network can learn to map synthetic seismograms back to sparse reflectivity spikes \cite{ronneberger2015,wu2019}. In practice, however, purely synthetic training leaves a domain gap. A model trained on clean, fixed-polarity synthetic patches often produces unstable signs, clipped bright spots, or high-frequency noise when fed real field traces.
+
+\section{Problem Statement}
+Real field seismic volumes rarely have reliable dense ground-truth reflectivity labels. In the F3 survey, only four exploration wells intersect a grid of more than 600,000 traces. Three of those wells lack caliper logs, the raw SEG-Y polarity headers are unset, the seabed is muted above roughly 52 ms, and the two available time-depth references disagree significantly. Under these conditions, fine-tuning a neural network directly on well logs risks memorizing four noisy tie locations instead of learning real seismic physics. At the same time, trusting a single estimated wavelet ignores real phase, polarity, and spectral uncertainty.
+
+The central problem addressed in this work is how to use a synthetic-trained deep neural network to aid reflectivity estimation and resolution enhancement on real field data without fine-tuning on field labels, while explicitly enforcing forward seismic physics, preserving bright-spot amplitudes and fault geometry, avoiding super-Nyquist artifacts, and reporting honest uncertainty bounds where the field data cannot uniquely fix the wavelet.
+
+\section{Objectives of the Study}
+The project was carried out with six concrete technical goals:
+
+\begin{itemize}
+\item Audit the raw F3 3D SEG-Y volume, four well-log suites, checkshots, and wavelet extraction workflows to establish defensible data quality limits and dual time-depth references.
+\item Diagnose failure modes in earlier synthetic U-Net models (especially negative-reflector collapse and domain mismatch) and build a polarity-balanced, frozen neural prior trained on RGT and Q-attenuated synthetics.
+\item Formulate a self-supervised physics-guided MAP inversion solver on field data using seven wavelet scenarios, full-domain boundary regularization, unclipped amplitude scaling, and separate reflectivity and seismic outputs.
+\item Quantify uncertainty from both wavelet ambiguity and local forward misfit, and verify that polarity controls automatically reject reversed-sign inputs.
+\item Validate performance honestly across held-out synthetics, real F3 inlines, a 3D sub-volume, blind leave-one-well-out ties, a 24-case stress suite, and an external elastic benchmark (Marmousi2).
+\item Test whether a non-stationary Hybrid-Q wavelet model improves deep F3 and Marmousi2 results, and run a seven-configuration loss ablation to measure the real contribution of each term in the MAP objective.
+\end{itemize}
+\section{Scope and Report Organization}
+Every experiment in this report operates on post-stack time-migrated data with normal-incidence convolutional modeling. Pre-stack amplitude-versus-offset (AVO) effects, multiples, and elastic mode conversions are outside the present solver scope, although elastic wave-equation synthetics from Marmousi2 are used as an independent stress test. This rewritten report incorporates corrections verified directly against project code, raw SEG-Y headers, checkpoints, and output tables, including three completed studies added after the December 13, 2026 draft: the non-stationary Hybrid-Q module, the zero-shot Marmousi2 benchmark, and the seven-configuration MAP loss ablation.
+
+The rest of the report is organized as follows. Chapter 2 reviews the basic physics of seismic resolution, wavelets, attenuation, and MAP inversion. Chapter 3 summarizes relevant geophysical and deep-learning literature. Chapter 4 documents the F3 survey, four wells, synthetic datasets, and Marmousi2 data. Chapter 5 describes the full methodology, wavelet scenarios, and Hybrid-Q extension. Chapter 6 covers the UNetSmall architecture and training setup. Chapter 7 presents all experimental results. Chapter 8 discusses why the method works where it does and where it struggles. Chapter 9 states the main limitations and practical next steps. Chapter 10 summarizes our conclusions, and Appendix A lists the repository paths and integrity checks needed to reproduce the work.
+
+\chapter{Background and Theoretical Concepts}
+\section{Convolutional Forward Model and Acoustic Impedance}
+In 1D post-stack seismic modeling, the earth is treated as a stack of horizontal layers characterized by P-wave velocity Vp and bulk density rho. Their product defines the acoustic impedance AI of each layer, which controls how strongly a vertically traveling sound wave reflects at a boundary:
+
+\begin{equation}
+\label{eq:ai_refl}
+AI_i = \rho_i V_{p,i}, \qquad R_i = \frac{AI_{i+1} - AI_i}{AI_{i+1} + AI_i}.
+\end{equation}
+Here $R_i$ is the normal-incidence reflection coefficient between layer i and the layer directly below it. Under standard normal polarity, an increase in acoustic impedance downward produces a positive reflection coefficient and a seismic peak; under reversed polarity (European convention), it produces a trough. After converting depth to two-way travel time (TWT), the observed seismic trace s(t) is commonly written as the convolution of the reflectivity series r(t) with a seismic wavelet w(t) plus additive noise n(t) \cite{robinson1980}:
+
+\begin{equation}
+\label{eq:conv}
+s(t) = (w * r)(t) + n(t) = \int_{-\infty}^{\infty} w(\tau)\, r(t - \tau)\, d\tau + n(t).
+\end{equation}
+In matrix form on a discrete time grid, convolution becomes a Toeplitz linear operator W acting on a vector r. Because w(t) acts as a band-pass filter, both very low frequencies (below roughly 6-10 Hz) and very high frequencies (above roughly 70-95 Hz on F3) are missing or strongly damped in s(t). Estimating r from s is therefore an ill-posed inverse problem: many different high-frequency spike sequences can match the same band-limited seismic trace within the noise level.
+
+\section{Vertical Resolution, Tuning Thickness, and Spectral Limits}
+Vertical resolution describes the minimum time or thickness separation at which two closely spaced reflectors can still be seen as distinct events. In the classic thin-bed analysis of Widess \cite{widess1973}, a layer bounded by equal and opposite reflection coefficients begins to show constructive interference near a quarter of the dominant wavelength lambda. For a wave with velocity v and dominant frequency $f_{\mathrm{dom}}$, the Rayleigh tuning thickness is:
+
+\begin{equation}
+\label{eq:tuning}
+h_{\text{tune}} = \frac{\lambda_{\text{dom}}}{4} = \frac{v}{4 f_{\text{dom}}}, \qquad \Delta t_{\text{tune}} = \frac{1}{2 f_{\text{dom}}}.
+\end{equation}
+Below the tuning thickness, the top and base wavelets merge into a composite shape whose amplitude varies roughly linearly with thickness while its peak separation stays nearly fixed \cite{kallweit1982}. For a 45 Hz dominant frequency and a sediment velocity of 2000 m/\allowbreak{}s, tuning occurs near 11 m (about 11 ms TWT). In practice, zero-phase Ricker or Ormsby wavelets resolve opposite-polarity beds slightly more easily than same-polarity beds, because two opposite spikes reinforce a sharp zero-crossing whereas two equal-sign spikes merge into one wider lobe.
+
+A useful point that is sometimes missed in deep-learning seismic papers is the difference between bandwidth expansion inside the true Nyquist limit and spurious frequencies above it. A seismic dataset sampled at 4 ms cannot represent real wavefield energy above its native Nyquist frequency of 125 Hz. Even when data are interpolated to 2 ms for finer spike placement (a new grid Nyquist of 250 Hz), any output power sitting above 125 Hz cannot come from the original field recording and must either be synthetic texture or noise. Checking spectral coherence against known reflectivity and ensuring zero super-Nyquist energy in the final enhanced seismic are therefore essential safeguards.
+
+\section{Wavelet Estimation and the Phase-Timing Trade-Off}
+Two main approaches exist to estimate a wavelet from post-stack data. Statistical extraction assumes that reflectivity behaves like white random noise, so the autocorrelation of the seismic trace approximates the autocorrelation of the wavelet. Taking the square root of the smoothed power spectrum yields a zero-phase wavelet whose amplitude spectrum matches the seismic data \cite{robinson1980,walden1998}. This method needs no wells, but it cannot determine wavelet phase or polarity. Worse, if real earth reflectivity is blue (richer in high frequencies than white noise), the statistical wavelet absorbs that spectral tilt and ends up shifted higher in frequency than the true source wavelet.
+
+Well-based least-squares (LSQ) estimation removes the white-reflectivity assumption by comparing well-derived reflectivity directly with nearby seismic traces \cite{walden1998,white2003}. Over a set of wells m, we solve:
+
+\begin{equation}
+\label{eq:well_lsq}
+\hat{w}_{\text{LSQ}} = \arg\min_{w} \sum_{m} \| \mathbf{R}_m w - s_m \|_2^2 + \mu \|w\|_2^2 + \gamma \| \mathbf{D}_2 w \|_2^2.
+\end{equation}
+Here $\mathbf{R}_m$ is the Toeplitz convolution matrix formed from well reflectivity, $s_m$ is the extracted seismic trace around well m, mu controls ridge damping for numerical stability, and gamma penalizes rough oscillations via the second-difference matrix D\_\allowbreak{}2. Well-based LSQ can recover both polarity and phase, but only as accurately as the time-depth relationship (TDR). A small timing error $\Delta t_{\mathrm{TDR}}$ maps directly into a frequency-dependent phase error:
+
+\begin{equation}
+\label{eq:tdr_phase}
+\Delta \phi(f) = 360^\circ \cdot f \cdot \Delta t_{\text{TDR}}.
+\end{equation}
+At frequencies between 40 and 58 Hz, an error of only 2 to 4 ms in a checkshot or Kelly Bushing (KB) datum corresponds to roughly 29 to 84 degrees of apparent phase rotation. That coupling is why independent time-depth checks and phase-uncertainty brackets are critical before running inversion.
+
+\section{Anelastic Attenuation and Constant-Q Dispersion}
+Real sedimentary rocks are not perfectly elastic. As seismic waves travel deeper, internal friction converts high-frequency energy into heat and gradually shifts the wavelet centroid downward. In the standard constant-Q viscoacoustic model \cite{kolsky1956,futterman1962,kjartansson1979}, a lower quality factor Q means stronger attenuation. To satisfy causality (no energy arriving before the wave), amplitude decay must be paired with velocity dispersion, giving a slight phase lag across frequency:
+
+\begin{equation}
+\label{eq:kf_q}
+A(f, t) = \exp\!\left(-\frac{\pi f t}{Q}\right), \qquad \phi_Q(f, t) = \frac{2 f t}{Q} \ln\!\left(\frac{f}{f_{\text{ref}}}\right).
+\end{equation}
+In this Kolsky-Futterman relation, $f_{\mathrm{ref}}$ is a reference frequency near the center of the seismic band (40 Hz in our Hybrid-Q module). Equation \eqref{eq:kf_q} explains why a single stationary wavelet can fit shallow layers cleanly while leaving systematic low-frequency residuals at greater travel times. However, direct inverse Q-filtering amplifies deep noise exponentially \cite{wang2006}, so attenuation compensation works best when embedded carefully inside a regularized forward model rather than applied as an unguarded spectral boost.
+
+\section{Bayesian MAP Inversion and Plug-and-Play Neural Priors}
+Instead of treating neural prediction and physics inversion as separate tools, we combine them through Bayesian maximum-a-posteriori (MAP) estimation \cite{sacchi1997,venkatakrishnan2013,romano2017}. Given observed seismic data $S_{\mathrm{obs}}$, a scenario wavelet $W_k$, and an initial structural estimate $R_{\mathrm{prior}}$ from a frozen neural network, the posterior estimate solves:
+
+\begin{equation}
+\label{eq:map_bayes}
+\hat{R} = \arg\min_{R} \Big[ -\log p(S_{\text{obs}} \mid R, W_k) - \log p_{\text{NN}}(R \mid R_{\text{prior}}) - \log p_{\text{geo}}(R) \Big].
+\end{equation}
+Each negative log-probability term plays a clear physical role. The data likelihood penalizes any reflectivity model whose forward convolution with $W_k$ disagrees with the observed seismic trace. The neural-prior term pulls the solution gently toward the geologically coherent reflection patterns produced by the frozen U-Net, damping high-frequency noise without requiring field training labels. Finally, the geological prior combines heavy-tailed Cauchy sparsity (which shrinks small background ripples while avoiding excessive damping of bright reflectors) with anisotropic total variation (which encourages lateral reflector continuity across neighboring traces) \cite{rudin1992}.
+
+Notice that this approach differs from standard supervised deep learning and from full self-supervised retraining. The network weights stay frozen at inference time; only the reflectivity section R itself is optimized to fit the observed seismic trace under the forward physics. Because no well logs or field reflectivity labels enter the loss function, the field adaptation step is unsupervised (self-supervised through forward physics consistency) and leaves the four F3 wells free for independent evaluation.
+
+\chapter{Literature Review}
+\section{Classical Resolution Enhancement and Sparse-Spike Deconvolution}
+Early seismic resolution theory was shaped by Widess \cite{widess1973} and Kallweit and Wood \cite{kallweit1982}, who quantified how thin beds tune and established practical Rayleigh and Ricker resolution limits. Classical predictive and Wiener deconvolution \cite{robinson1980} offered fast ways to shorten the wavelet, but they rely heavily on white reflectivity and minimum-phase assumptions that break down in finely layered sedimentary basins.
+
+To recover spiky reflectivity more faithfully, sparse-spike methods replaced purely quadratic penalties with non-Gaussian priors. Sacchi \cite{sacchi1997} introduced reweighted Cauchy-norm deconvolution, showing that a heavy-tailed penalty suppresses background clutter while preserving strong reflection coefficients better than quadratic damping. Velis \cite{velis2008} extended sparse-spike inversion through stochastic optimization. In parallel, total-variation regularization from image processing \cite{rudin1992} became popular in geophysics because it preserves sharp lateral breaks such as faults while smoothing flat or gently dipping layers.
+
+\section{Wavelet Estimation, Well Ties, and Attenuation Modeling}
+Accurate deconvolution depends directly on knowing the wavelet. Walden and White \cite{walden1998} analyzed seismic wavelet estimation as a noisy input-output problem in the frequency domain, highlighting how noise in both the seismic trace and well reflectivity biases extracted filters. White and Simm \cite{white2003} provided practical rules for well-to-seismic ties, emphasizing independent QC of sonic and density logs, checkshot consistency, and caution against over-stretching logs to force high correlations.
+
+Because deeper reflections lose high frequencies through absorption, constant-Q dispersion models developed by Kolsky \cite{kolsky1956}, Futterman \cite{futterman1962}, and Kjartansson \cite{kjartansson1979} remain standard in seismic processing. Wang \cite{wang2006} formulated a stabilized inverse Q-filter for resolution enhancement, noting the inherent trade-off between high-frequency recovery and noise amplification at large travel times. Our isolated Hybrid-Q experiment builds directly on this physical formulation while checking whether F3 deep data actually benefit from Q compensation once real residual misfit is measured.
+
+\section{Deep Learning and Plug-and-Play Priors in Geophysics}
+The U-Net encoder-decoder architecture \cite{ronneberger2015} has become a baseline across seismic interpretation because skip connections carry sharp local timing information from shallow encoder layers straight to the output. To overcome the scarcity of labeled field data, Wu et al. \cite{wu2019,wu2020} showed that diverse synthetic 3D geological models containing folds, faults, and realistic stratigraphy allow networks trained solely on synthetic data to generalize effectively to field volumes. We follow that design philosophy in our Stage 4C RGT+Q synthetic generator.
+
+When transferring a pretrained network to noisy or shifted field data, Plug-and-Play (PnP) priors \cite{venkatakrishnan2013} and Regularization by Denoising (RED) \cite{romano2017} provide a clean mathematical bridge. Instead of retraining the network, PnP uses a pretrained denoiser or predictor as an implicit prior inside a classical physics-based solver. For future work where the wavelet itself changes during inference, Feature-wise Linear Modulation (FiLM) \cite{perez2018} offers a compact way to condition network layers on wavelet parameters without inflating parameter counts.
+
+\section{Research Gap Addressed by This Project}
+Many published deep-learning resolution studies report visually sharp sections or single-number training metrics without separating sparse reflectivity from band-limited seismic, without checking super-Nyquist artifact energy, or without propagating wavelet phase and polarity uncertainty on real wells. In addition, synthetic-to-field transfer is often tested on only one benchmark or lacks ablation controls showing whether physics terms actually help over the neural prior alone. This project addresses those gaps directly by combining frozen synthetic pretraining, scenario-based MAP inversion, dual-output synthesis, honest well-tie uncertainty reporting, an external elastic benchmark (Marmousi2 \cite{martin2006}), and a reproducible loss ablation.
+
+\chapter{Study Area and Datasets}
+\section{Netherlands Offshore F3 3D Seismic Survey}
+The primary field dataset is the public F3 block from the Dutch sector of the North Sea \cite{f3dataset}, provided by dGB Earth Sciences through OpendTect. It covers an offshore Cenozoic deltaic system characterized by prograding Eridanos clinoforms in the upper and middle interval (600-1250 ms), localized bright gas anomalies and minor faulting (500-1050 ms), and deeper Zechstein salt-diapir deformation (1300-1640 ms). Because the survey is open and well studied, it provides a realistic testbed for thin-bed imaging, bright-spot preservation, and structural continuity.
+
+Rather than relying on previously copied metadata, we audited the raw SEG-Y file (Seismic\_\allowbreak{}data.sgy) programmatically using segyio. Table \ref{tab:tab_4_1} lists the verified geometry, sample format, missing-trace locations, and amplitude statistics. One minor correction worth recording is the sample format: earlier drafts wrote 'IBM/\allowbreak{}int16', whereas the raw SEG-Y header explicitly specifies format code 3 (16-bit signed integer, int16). Another key operational detail is that 18,586 grid nodes (3.00\%) are missing, all in the northern inlines IL 701-750, which includes well F03-2 on IL 722.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified header, geometry, and amplitude properties of the raw F3 Netherlands 3D SEG-Y file (Seismic\_\allowbreak{}data.sgy).}
+\label{tab:tab_4_1}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.288\textwidth}>{\raggedright\arraybackslash}p{0.672\textwidth}@{}}
+\toprule
+Property & Verified Value \\
+\midrule
+File size and sample format & 666.62 MB; 16-bit signed integer (int16, SEG-Y format code 3) \\
+Inline and crossline grid & 651 inlines (IL 100-750) $\times$ 951 crosslines (XL 300-1250); 25 m $\times$ 25 m bins \\
+Time sampling & 462 samples/\allowbreak{}trace, dt = 4.0 ms (4-1848 ms); native Nyquist = 125 Hz \\
+Live and missing traces & 600,515 live of 619,101 grid nodes; 18,586 missing (3.00\%) in IL 701-750; 0 dead in 10\% sample \\
+Global survey RMS & 2482.72 (uniform 10\% sample of live traces); bright anomalies reach 9.6-10.5 $\times$ RMS \\
+Polarity and seabed headers & ImpulseSignalPolarity and VibratoryPolarity unset (0); muted above \textasciitilde{}52 ms \\
+Main geological intervals & Eridanos clinoforms (600-1250 ms), bright gas/\allowbreak{}faulting (500-1050 ms), deep salt (1300-1640 ms) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Well Logs, Checkshots, and Data-Quality Constraints}
+Four exploration wells intersect the F3 seismic cube: F02-1, F03-2, F03-4, and F06-1. Direct inspection of the supplied LAS files, checkshot text tables, well markers, and OpendTect wavelet metadata revealed several practical limitations that shape how field validation must be interpreted (Table \ref{tab:tab_4_2}). In particular, only F02-1 includes a caliper curve (CALI), where washout quality control retains 48.6\% of log samples as good. The other three wells lack caliper and density-correction logs, and no raw VSP waveform recordings are available in the dataset.
+
+\begin{table}[htbp]
+\centering
+\caption{Inventory and quality-control findings for the four F3 exploration wells.}
+\label{tab:tab_4_2}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.096\textwidth}>{\raggedright\arraybackslash}p{0.202\textwidth}>{\raggedright\arraybackslash}p{0.259\textwidth}>{\raggedright\arraybackslash}p{0.403\textwidth}@{}}
+\toprule
+Well & Location & Key Log Curves & Main Data-Quality Constraint \\
+\midrule
+F02-1 & IL 362, XL 336 & RHOB, DT, GR, PHIE, AI, CALI & Washout QC flags 48.6\% good log fraction; only well with caliper \\
+F03-2 & IL 722, XL 848 & RHOB, DT, GR, PHIE, AI & No caliper; incomplete inline (587/\allowbreak{}951 live); 1,384 deep samples truncated at checkshot bound \\
+F03-4 & IL 442, XL 1007 & RHOB, DT, GR, PHIE, AI & No caliper; 4.1 m KB datum conflict (30.0 m LAS vs 34.1 m checkshot/\allowbreak{}.wlt) \\
+F06-1 & IL 244, XL 387 & RHOB, DT, GR, PHIE, AI & No caliper; logs to 1700 m but checkshot ends at 1261.34 m (2,924 samples truncated) \\
+\bottomrule
+\end{tabular}
+\end{table}
+Two timing issues required explicit handling before computing well ties. First, in F06-1 the logs extend to 1700 m depth, while the checkshot file stops at 1261.34 m (1221 ms). Extrapolating below the deepest checkshot knot earlier caused 8-12 ms misalignment on deeper strong reflectors; truncating logs at the checkshot bound removes 2,924 extrapolated samples in F06-1 and 1,384 in F03-2. Second, F03-4 contains an unresolved 4.1 m Kelly Bushing (KB) datum mismatch between its LAS header (30.0 m) and its checkshot/\allowbreak{}.wlt files (34.1 m), which translates to roughly 4 ms of shift.
+
+Even inside checkshot-bounded intervals, the raw checkshot tables show irregular velocity jumps of 18-25 ms between neighboring knots, whereas the stored OpendTect .wlt time-depth curves follow smooth unstretched sonic integration over 600-1300 m. Because we cannot prove which curve is exact without raw VSP picks, every real-well evaluation in this report presents both time-depth relationships side by side: checkshot-drift TDR (TDR-A) and OpendTect TDR (TDR-B).
+
+\section{Synthetic Training and Validation Datasets}
+Three distinct synthetic datasets are used in the project so that model pretraining, in-domain testing, and cross-domain testing remain clearly separated. For Stage 4C pretraining, a deterministic RGT+Q generator (seismic\_\allowbreak{}synth.py) creates 400 training sections (seeds 2,000,000-2,000,399, giving 2,400 patches of 128 x 128 samples at 2 ms) and 100 validation sections (seeds 500,000-500,099). Each section models dense layered reflectivity with folding, faulting, colored noise, a 30\% chance of non-stationary Q attenuation, and F3-matched high-cut corners between 58 and 72 Hz. No F3 traces or well logs enter this generator.
+
+For independent Stage 6 synthetic ground-truth validation, we use two non-overlapping test collections plus a controlled thin-bed benchmark. Track A holds 50 fresh in-domain RGT+Q models with seeds disjoint from training and validation. Track B holds 30 cross-domain sections drawn from the earlier sparse 6.4.1 geological generator (different reflectivity statistics and layer spacing) to measure transfer outside the training distribution. Track C reuses 1,120 controlled two-reflector thin-bed tests spanning separations from 4 to 32 ms across multiple noise levels, polarities, and amplitude ratios.
+
+\section{External Elastic Benchmark: Marmousi2}
+To test whether our frozen F3-oriented workflow generalizes to a totally different geological structure, we added the public Marmousi2 elastic model \cite{martin2006} (CC BY 4.0). The native depth model spans 17 km horizontally by 3.5 km vertically on a 1.25 m grid and includes steep thrust faults, gas-sand channels, thin shales, and a deep high-velocity flank. Using exact vertical travel-time integration dt = 2*dz/\allowbreak{}Vp, the model was converted to two-way time at 2 ms sampling and 25 m trace spacing, producing a 1061 x 681 section (560-2680 ms, 0-17 km).
+
+Two benchmark tracks were built on Marmousi2. Track M1 generates controlled convolutional synthetics with additive Gaussian noise at 12 dB (primary), 15 dB, and 6 dB under three attenuation regimes: M-A (lossless, $Q = \infty$), M-B (piecewise Q = 70 below 1500 ms with gain balancing, matching an attenuated deep basin), and M-C (uniform Q = 65 at true amplitude). Track M2 runs zero-shot inference directly on the original University of Houston elastic time synthetics (SYNTHETIC\_\allowbreak{}time) and Kirchhoff pre-stack time-migrated seismic (Kirchhoff\_\allowbreak{}PreSTM\_\allowbreak{}time), which contain real wave-equation diffractions, migration noise, and phase differences absent from our training generator.
+
+\chapter{Methodology}
+\section{End-to-End Hybrid Workflow}
+Figure \ref{fig:fig_workflow} summarizes the complete workflow from synthetic pretraining to field inference and evaluation. The design separates two stages deliberately. Stage A runs offline on synthetic data only and produces a frozen UNetSmall checkpoint. Stage B runs on field seismic without updating any neural weights: the network predicts a structural prior using tiled Hann-window inference, and a differentiable physics-guided MAP optimizer refines the signed reflectivity section against the observed seismic under a chosen wavelet scenario. An optional isolated Hybrid-Q branch replaces the stationary wavelet with a smoothly varying time-dependent operator below 900 ms.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth,height=0.72\textheight,keepaspectratio]{fig_workflow.png}
+\caption{End-to-end hybrid workflow separating offline synthetic pretraining from field-domain physics-guided MAP inversion, uncertainty estimation, and optional non-stationary wavelet propagation.}
+\label{fig:fig_workflow}
+\end{figure}
+\section{Seismic Preprocessing and Amplitude Scaling}
+Native F3 traces are sampled at 4 ms (462 samples per trace). Before inference, each section is resampled cleanly to 2 ms (923 samples) using polyphase anti-alias filtering (scipy.signal.resample\_\allowbreak{}poly), keeping original energy strictly below the native 125 Hz Nyquist frequency. All wavelet comparisons and thin-bed spike placements take place on this 2 ms grid, avoiding coarse 4 ms quantization.
+
+Rather than scaling every inline independently, all F3 inputs are divided by a single global survey RMS constant of 2482.72 measured from a uniform 10\% sample of the 600,515 live traces. Keeping one survey-wide constant preserves true relative amplitude changes between quiet background zones and bright gas anomalies. Earlier Stage 5 v1 scripts applied hard clipping at $\pm$5.0 RMS before optimization, which flattened gas bright spots reaching 9.6-10.5 times RMS. In Stage 5 v2, we replaced hard clipping with unclipped scaling (no\_\allowbreak{}clip), verified directly by the clipping ablation in Chapter 7.
+
+\section{Multi-Well Wavelet Calibration and Seven Scenarios}
+We extracted statistical autocorrelation wavelets across 484 seismic traces surrounding the four wells (four 11 x 11 neighborhoods in the 600-1300 ms window) and compared them against regularized joint four-well LSQ wavelets and a zero-phase Ricker reference (Figure \ref{fig:fig_wavelet_comp}). Across the four well neighborhoods, the statistical wavelets agree closely (pairwise correlation 0.918-0.987) and match OpendTect's stored -stat\_\allowbreak{}120.wvlt (r = 0.9774), whose negative central lobe matches reversed polarity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_wavelet_comp.jpg}
+\caption{Comparison of pooled statistical ACF wavelet, joint four-well LSQ wavelet, and zero-phase Ricker reference in time and frequency domains (600-1300 ms extraction window).}
+\label{fig:fig_wavelet_comp}
+\end{figure}
+However, the well-log reflectivity spectra are distinctly blue across all four wells (spectral centroids 67.2-88.0 Hz compared to 62.5 Hz for white reflectivity). That blue bias pulls the pooled statistical wavelet peak up to 59.8 Hz (power centroid 44.6 Hz), whereas the regularized four-well LSQ wavelet peaks at 35.2 Hz on the native 4 ms grid (34.6 Hz after resampling and tapering to 2 ms; power centroid 38.1 Hz). Table \ref{tab:tab_5_1} summarizes the quantitative calibration checks at fixed 0 ms shift, including strictly blind leave-one-well-out (LOWO) tests.
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-well wavelet calibration summary across 600-1300 ms at fixed 0 ms shift (four F3 wells).}
+\label{tab:tab_5_1}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.442\textwidth}>{\raggedleft\arraybackslash}p{0.259\textwidth}>{\raggedleft\arraybackslash}p{0.259\textwidth}@{}}
+\toprule
+Calibration Metric & Checkshot-Drift TDR (TDR-A) & OpendTect TDR (TDR-B) \\
+\midrule
+Pooled -Stat (0 deg) per-well r (F02-1/\allowbreak{}F03-2/\allowbreak{}F03-4/\allowbreak{}F06-1) & +0.270 /\allowbreak{} -0.066 /\allowbreak{} -0.006 /\allowbreak{} +0.422 & +0.396 /\allowbreak{} +0.216 /\allowbreak{} +0.530 /\allowbreak{} +0.478 \\
+Pooled -Stat (0 deg) 4-well mean r (Fisher p) & +0.155 (p = 0.0254, 2/\allowbreak{}4 sig.) & +0.405 (p = 7.02e-5, 4/\allowbreak{}4 sig.) \\
+Cross-well phase: circular mean /\allowbreak{} R /\allowbreak{} Rayleigh p & +172.5 deg /\allowbreak{} 0.430 /\allowbreak{} 0.504 & +175.8 deg /\allowbreak{} 0.943 /\allowbreak{} 0.017 \\
+Single-well LSQ pairwise wavelet r (mean [min, max]) & +0.073 [-0.37, +0.49] & +0.561 [+0.31, +0.85] \\
+Blind LOWO LSQ 4-well mean r & -0.026 (fails transfer) & +0.426 (4/\allowbreak{}4 wells p $\le$ 0.021) \\
+Nested LOWO LSQ 4-well mean r & -0.051 & +0.427 (4/\allowbreak{}4 wells p $\le$ 0.021) \\
+LOWO wavelet pairwise stability (mean [min, max]) & 0.677 [0.40, 0.94] & 0.940 [0.89, 0.96] \\
+\bottomrule
+\end{tabular}
+\end{table}
+Under OpendTect TDR (TDR-B), all four wells correlate significantly with reversed polarity (mean r = 0.405, Fisher p = 7.02e-5), cross-well phase clusters tightly near 175.8 degrees (Rayleigh p = 0.017), and blind LOWO wavelets transfer cleanly to unseen wells (mean r = 0.426, pairwise stability 0.940). Under checkshot-drift TDR (TDR-A), correlation drops to 0.155 and blind LOWO transfer fails (-0.026). Because key raw field headers are missing and TDR-A disagrees with TDR-B, polarity and phase remain provisional rather than certain. We therefore propagate seven explicit wavelet configurations (Table \ref{tab:tab_5_2}), each 61 samples long (120 ms at 2 ms) and normalized to unit mean amplitude over 15-55 Hz. Every wavelet sign and rotation is verified programmatically to avoid accidental double-reversal.
+
+\begin{table}[htbp]
+\centering
+\caption{Seven wavelet scenarios propagated through the Stage 5 v2 physics-guided solver (2 ms, 61 samples, unit gain over 15-55 Hz). Native 4 ms PG-Well peak is 35.2 Hz; after 2 ms resampling and tapering it is 34.6 Hz (power centroid 38.1 Hz).}
+\label{tab:tab_5_2}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.182\textwidth}>{\raggedright\arraybackslash}p{0.163\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\raggedleft\arraybackslash}p{0.154\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Scenario Label & Wavelet Source & Polarity & Phase & $f_{\mathrm{peak}}$ /\allowbreak{} $f_{\mathrm{cent}}$ (Hz) & Purpose \\
+\midrule
+PG-Well (S1) & Joint 4-well LSQ & Rev (-1) & 0 deg & 34.6 /\allowbreak{} 38.1 & Primary well-based scenario \\
+PG-Stat (S2) & Pooled ACF stat. & Rev (-1) & 0 deg & 59.8 /\allowbreak{} 44.6 & Well-blind companion \\
+PG-Well (-30/\allowbreak{}+30) & Joint 4-well LSQ & Rev (-1) & -30, +30 & 34.6 /\allowbreak{} 38.1 & Well-based phase uncertainty \\
+PG-Stat (-30/\allowbreak{}+30) & Pooled ACF stat. & Rev (-1) & -30, +30 & 59.8 /\allowbreak{} 44.6 & Statistical phase uncertainty \\
+Wrong-Polarity Ctrl & Pooled ACF stat. & Norm (+1) & 0 deg & 59.8 /\allowbreak{} 44.6 & Polarity falsification check \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Physics-Guided MAP Optimization Formulation (Stage 5 v2)}
+For an observed seismic section $S_{\mathrm{obs}}$ of shape nt x nx and scenario wavelet $W_k$ of length 2c + 1 (c = 30 samples, or 60 ms half-width), we first align input polarity using $p_k \in \{-1, +1\}$ and run the frozen UNetSmall network in 128 x 128 tiles with stride 64 and Hann tapering to form the scaled prior $R_p$ = $\alpha_{4\mathrm{C}}$ * $f_\theta(p_k S_{\mathrm{obs}})$. Starting from the warm-start initialization $R^{(0)}$ = $R_p$, the Stage 5 v2 solver minimizes five terms using Adam (lr = 0.04, 110 iterations, seed 42):
+
+\begin{equation}
+\label{eq:map_total}
+\mathcal{L}_{\text{total}}(R) = \lambda_d \mathcal{L}_{\text{data}}(R) + \lambda_p \mathcal{L}_{\text{prior}}(R) + \lambda_s \mathcal{L}_{\text{Cauchy}}(R) + \lambda_x \mathcal{L}_{\text{TV}_x}(R) + \lambda_t \mathcal{L}_{\text{TV}_t}(R).
+\end{equation}
+With forward residual $r_{t,x}$ = $(W_k * R)_{t,x}$ - $S_{\mathrm{obs},t,x}$ computed by zero-padded 1D convolution and default weights $\lambda_d$ = 1.0, $\lambda_p$ = 0.35, $\lambda_s$ = 0.15, $\lambda_x$ = 0.08, and $\lambda_t$ = 0.25, the exact coded terms in physics\_\allowbreak{}guided\_\allowbreak{}model\_\allowbreak{}v2.py are:
+
+\begin{equation}
+\label{eq:map_dp}
+\mathcal{L}_{\text{data}} = \frac{1}{N_x N_t} \sum_{x=0}^{N_x-1} \sum_{t=0}^{N_t-1} w_{\text{data}}(t)\, r_{t,x}^2, \qquad \mathcal{L}_{\text{prior}} = \frac{1}{N_x N_t} \sum_{x=0}^{N_x-1} \sum_{t=0}^{N_t-1} (R_{t,x} - R_{p,t,x})^2,
+\end{equation}
+\begin{equation}
+\label{eq:map_cauchy}
+\mathcal{L}_{\text{Cauchy}} = \frac{1}{N_x N_t} \sum_{x=0}^{N_x-1} \sum_{t=0}^{N_t-1} \sigma_s^2 \ln\!\left(1 + \frac{R_{t,x}^2}{\sigma_s^2}\right), \qquad \sigma_s = 0.35,
+\end{equation}
+\begin{equation}
+\label{eq:map_tvx}
+\mathcal{L}_{\text{TV}_x} = \frac{1}{(N_x - 1) N_t} \sum_{x=0}^{N_x-2} \sum_{t=0}^{N_t-1} \sqrt{(R_{t,x+1} - R_{t,x})^2 + \varepsilon_{\text{tv}}}, \qquad \varepsilon_{\text{tv}} = 10^{-4},
+\end{equation}
+\begin{equation}
+\label{eq:map_tvt}
+\mathcal{L}_{\text{TV}_t} = \frac{1}{N_x N_t} \sum_{x=0}^{N_x-1} \sum_{t=0}^{N_t-2} w_{\text{edge}}(t) \sqrt{(R_{t+1,x} - R_{t,x})^2 + \varepsilon_{\text{tv}}},
+\end{equation}
+Two details corrected from the earlier draft matter mathematically. First, lateral TV averages over ($N_x$ - 1) $N_t$ adjacent trace pairs, not $N_x$ N\_\allowbreak{}t. Second, the data taper $w_{\mathrm{data}}(t)$ is zero over the truncated convolution collars [0, c) and [$N_t$ - c, $N_t$), rises smoothly over 16 cosine-taper samples, and equals 1 inside the interior. The edge temporal TV weight acts strictly on the collar and transition ramp via the pairwise average $w_{\mathrm{edge}}(t)$ = 1 - 0.5 * ($w_{\mathrm{data}}(t)$ + $w_{\mathrm{data}}(t+1)$) for t = 0 to $N_t$ - 2. Because $w_{\mathrm{edge}}(t)$ is zero inside the interior, Stage 5 v2 suppresses edge oscillations at the top and bottom of a section without smearing real interior thin beds. Earlier Stage 5 v1 sliced out 30 samples from all regularizers (slice(30, nt-30)), leaving 60 ms unregularized collars that blew up to more than six times the prior amplitude.
+
+\section{Dual Outputs, Uncertainty Quantification, and Confidence Masking}
+A common source of confusion in seismic inversion is comparing spiky reflectivity directly against band-limited seismic. Stage 5 v2 keeps the two physical quantities strictly separate. Output 1 is the signed sparse reflectivity $R_{\mathrm{est}}$ estimated by the MAP solver. Output 2 is the enhanced seismic section $S_{\mathrm{enh}}$ formed by convolving $R_{\mathrm{est}}$ with a fixed zero-phase Ormsby target wavelet (6-12-78-96 Hz, aligned to scenario polarity $p_k$):
+
+\begin{equation}
+\label{eq:s_enh}
+S_{\text{enh}} = (p_k W_{\text{Ormsby}}) * R_{\text{est}}.
+\end{equation}
+Because the high-cut taper of the Ormsby filter ends at 96 Hz, $S_{\mathrm{enh}}$ is guaranteed to hold zero energy above the native 125 Hz Nyquist frequency. Any resolution gain seen in $S_{\mathrm{enh}}$ comes from flattening and broadening the usable passband rather than injecting super-Nyquist spikes.
+
+To show where $R_{\mathrm{est}}$ should be trusted, we compute a combined uncertainty $\sigma_R$ from the spread across the six reversed-polarity wavelet scenarios ($\sigma_{\mathrm{wavelet}}$) and the local forward-misfit spread ($\sigma_{\mathrm{residual}}$):
+
+\begin{equation}
+\label{eq:unc}
+\sigma_R(t, x) = \sqrt{\sigma_{\text{wavelet}}^2(t, x) + \sigma_{\text{residual}}^2(t, x)}, \qquad \text{SNR}_R = \frac{|R_{\text{est}}|}{\sigma_R + \epsilon}.
+\end{equation}
+It is important to state accurately that $\sigma_{\mathrm{residual}}$ measures local forward-misfit spread, which mixes random noise with any unmodeled forward-operator error such as phase shift or attenuation; it is not purely random aleatoric noise. Using local sign agreement $A_{\mathrm{sign}}$ across the six wavelet scenarios and local normalized reconstruction error $\mathrm{NRMSE}_{\mathrm{loc}}$, we compute a bounded confidence score $C \in [0, 1]$ and binary interpretation mask $R_{\mathrm{mask}}$:
+
+\begin{equation}
+\label{eq:conf}
+C = \frac{\text{SNR}_R}{\text{SNR}_R + 1.5} \cdot A_{\text{sign}} \cdot \left(0.5 + 0.5\,\text{clip}(1 - \text{NRMSE}_{\text{loc}}, 0, 1)\right).
+\end{equation}
+\section{Optional Non-Stationary Hybrid-Q Extension (E4-OneSided)}
+Real F3 deep strata (1300-1640 ms) lose roughly 10 Hz of centroid frequency relative to the shallow section. To test whether accounting for attenuation helps, we built an isolated non-stationary module (notebooks/\allowbreak{}stage5\_\allowbreak{}nonstationary/\allowbreak{}) implementing the E4-OneSided Hybrid-Q wavelet model. It leaves the shallow and upper-clinoform interval ($\le$ 900 ms) identical to stationary Stage 5 v2, transitions smoothly with a $C^1$-continuous $\sin^2$ gate between 900 and 1100 ms, and applies causal Kolsky-Futterman Q attenuation and dispersion ($f_{\mathrm{ref}}$ = 40 Hz) paired with a Tikhonov-smoothed Welch residual ($\lambda_Q$ = 1.5, $\lambda_t$ = 4.0, $\lambda_f$ = 3.0) below 1000 ms (Figure \ref{fig:fig_nonstat_op}). On F3 IL 362, the blind spectral-ratio estimator returns an effective $Q_{\mathrm{eff}}$ of 85.2. Before running field tests, 10 unit checks passed including dense-matrix equivalence, PyTorch gradcheck, stationary parity (< 1e-4), causality, and pure-noise stability.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_nonstat_op.jpg}
+\caption{Time-varying Hybrid-Q wavelet operator constructed with causal Kolsky-Futterman dispersion and a smooth one-sided onset between 900 and 1100 ms on F3 IL 362.}
+\label{fig:fig_nonstat_op}
+\end{figure}
+\section{Evaluation Metrics and Validation Protocol}
+Metrics are always kept inside matching physical domains. Estimated reflectivity $R_{\mathrm{est}}$ is compared against true reflectivity (on synthetics) or well-log reflectivity (on F3) using Pearson correlation, MAE, NRMSE, reflectivity SNR, sign accuracy, detection precision/\allowbreak{}recall/\allowbreak{}F1, and false peaks per trace. Band-limited enhanced seismic $S_{\mathrm{enh}}$ is compared against clean target seismic (on synthetics) or original seismic (on F3) using correlation, NRMSE, broadband SNR, frequency-band coherence (10-35, 35-60, 60-95, and 95-120 Hz), autocorrelation central-lobe FWHM, -6 dB bandwidth, lateral adjacent-trace correlation, 3-trace/\allowbreak{}3x3 semblance, dip preservation, and fault-edge contrast. On Track A and Track B synthetics, uncertainty intervals come from paired bootstrap resampling at the independent geological-model level (50 and 30 models), not at the pixel or trace level.
+
+\chapter{Model Architecture and Training Strategy}
+\section{Choice of the Compact UNetSmall Backbone}
+For the offline neural prior, we kept the exact UNetSmall encoder-decoder architecture established earlier in the repository so that comparisons across stages remain fair. The network takes a single-channel 128 x 128 seismic patch (time by trace at 2 ms sampling) and outputs a single-channel 128 x 128 signed reflectivity patch. It contains 483,153 parameters in total (Table \ref{tab:tab_6_1}), small enough to train and run on CPU while keeping skip connections at every resolution scale to preserve event timing.
+
+\begin{table}[htbp]
+\centering
+\caption{Architecture of the frozen UNetSmall network (483,153 trainable parameters, linear output head without activation).}
+\label{tab:tab_6_1}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.163\textwidth}>{\centering\arraybackslash}p{0.144\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.211\textwidth}>{\raggedright\arraybackslash}p{0.317\textwidth}@{}}
+\toprule
+Stage /\allowbreak{} Block & Feature Size & Channels & Norm /\allowbreak{} Activation & Main Layers \\
+\midrule
+enc1 & 128 $\times$ 128 & 1 $\to$ 16 & GroupNorm(8), ReLU & Two 3x3 convs (padding 1) \\
+enc2 & 64 $\times$ 64 & 16 $\to$ 32 & GroupNorm(8), ReLU & 2x2 MaxPool + two 3x3 convs \\
+enc3 & 32 $\times$ 32 & 32 $\to$ 64 & GroupNorm(8), ReLU & 2x2 MaxPool + two 3x3 convs \\
+bottleneck & 16 $\times$ 16 & 64 $\to$ 128 & GroupNorm(8), ReLU & 2x2 MaxPool + two 3x3 convs \\
+up3 + dec3 & 32 $\times$ 32 & 128 $\to$ 64 & GroupNorm(8), ReLU & 2x2 ConvTranspose + skip concat + two 3x3 convs \\
+up2 + dec2 & 64 $\times$ 64 & 64 $\to$ 32 & GroupNorm(8), ReLU & 2x2 ConvTranspose + skip concat + two 3x3 convs \\
+up1 + dec1 & 128 $\times$ 128 & 32 $\to$ 16 & GroupNorm(8), ReLU & 2x2 ConvTranspose + skip concat + two 3x3 convs \\
+out & 128 $\times$ 128 & 16 $\to$ 1 & Linear (none) & 1x1 conv for signed reflectivity \\
+\bottomrule
+\end{tabular}
+\end{table}
+Two implementation choices are worth mentioning. First, GroupNorm(8) is used after convolutions instead of BatchNorm because small batch sizes (batch size 8) and wide amplitude variations between quiet and bright-spot patches make batch statistics noisy. Second, the final 1 x 1 output layer is strictly linear with no tanh, sigmoid, or ReLU activation, allowing the network to predict unbounded positive and negative reflection coefficients symmetrically.
+
+\section{Failure Diagnosis in Earlier Models (Stage 4 and Stage 4B)}
+Before selecting Stage 4C, we audited two earlier checkpoints that still sit inside the repository. The earliest Stage 4 model (unet\_\allowbreak{}synthetic\_\allowbreak{}best.pt), trained for only 5 epochs on the legacy Stage 3 dataset, suffered complete negative-reflector collapse. On its own test set, negative recall was 0.0\%; on F3 IL 362 it output zero samples below -0.01, and roughly 49\% of its mean FFT magnitude landed above 125 Hz as sharp positive spikes. Running a polarity sign-flip test produced nearly the same positive fraction (0.0531 vs 0.0529), showing it had failed to learn antisymmetric reflection physics.
+
+Stage 4B resumed training on the section-disjoint sparse 6.4.1 dataset (10-19 interfaces per trace) for 40 epochs. That run fully restored polarity balance, reaching r = 0.822 with positive/\allowbreak{}negative recall of 0.918 and 0.966 on its own sparse test set. Yet when we evaluated Stage 4B on denser, Q-attenuated F3-like synthetic data, correlation dropped sharply to 0.233 and sign agreement fell to 0.593. This proved that clean sparse training data alone cannot prepare a network for dense offshore basins.
+
+\section{Stage 4C Pretraining, Checkpoint Selection, and Freezing}
+Stage 4C addressed the domain gap by training UNetSmall on the RGT+Q synthetic dataset (400 training sections, 100 validation sections; 2,400 patches at 2 ms). Training used Adam with learning rate 5e-4, weight decay 1e-5, L1 loss, gradient clipping at 1.0, batch size 8, and ReduceLROnPlateau scheduling, with a maximum of 25 epochs and early stopping patience of 5 epochs on validation correlation.
+
+We verified the saved checkpoint metadata (unet\_\allowbreak{}4c\_\allowbreak{}best.pt, SHA-256 a69f2d108ffb29bb...) directly. The best model was selected at epoch 22 with a validation correlation of 0.6688 (validation L1 = 0.2217). Earlier drafts mixed up validation and test correlation here. The separate held-out 200-section F3-like synthetic test set (seeds 700,000-700,199) gives r = 0.6272 (L1 = 0.2201, RMSE = 0.4279, $R^2$ = 0.3920), with positive and negative recall within $\pm$1 sample of 0.7556 and 0.7369, sign agreement of 89.99\%, and antisymmetry corr(f(-x), -f(x)) = 0.9593 (0.951 on real F3 IL 362).
+
+Once selected, the Stage 4C weights were locked read-only and verified by SHA-256 before and after every later experiment. At field inference time, tiled 128 x 128 windows slide across the input section with stride 64 (50\% overlap) and smooth Hann tapering (floor 0.05) to remove tile seams. No F3 traces, wells, or Marmousi2 patches were ever shown to the network during training or checkpoint selection.
+
+\section{Why the Frozen Prior Is Combined with MAP Optimization}
+Even a polarity-balanced U-Net has two weaknesses when run alone on field data. First, it has no explicit wavelet input, so it implicitly assumes the phase and spectrum seen during synthetic training. Second, nothing stops its predicted reflectivity from disagreeing with the observed seismic trace after forward convolution. Wrapping the frozen U-Net inside the Stage 5 v2 MAP solver fixes both issues: the solver enforces exact consistency with whichever scenario wavelet $W_k$ is supplied, keeps bright amplitudes honest, and allows uncertainty propagation across wavelets without touching the neural weights.
+
+\chapter{Experimental Results}
+\section{Model Evolution Across Synthetic Pretraining Stages}
+Table \ref{tab:tab_7_1} summarizes the progression from the initial collapsed Stage 4 checkpoint through Stage 4B and into the selected frozen Stage 4C prior. Although Stage 4B reports a higher in-domain correlation (0.822), that number reflects simpler sparse sections with clean wavelets. On realistic dense, attenuated synthetics, Stage 4C improves correlation nearly threefold over Stage 4B (0.627 vs 0.233) while maintaining balanced positive and negative recall.
+
+\begin{table}[htbp]
+\centering
+\caption{Evolution from early Stage 4 through Stage 4C across synthetic test benchmarks.}
+\label{tab:tab_7_1}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.154\textwidth}>{\raggedright\arraybackslash}p{0.202\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.154\textwidth}>{\raggedleft\arraybackslash}p{0.106\textwidth}>{\raggedright\arraybackslash}p{0.259\textwidth}@{}}
+\toprule
+Model Stage & Training Data & Test r & Pos /\allowbreak{} Neg Recall & Sign Agree & Key Finding \\
+\midrule
+Old Stage 4 & Legacy Stage 3 & 0.645 & pos only /\allowbreak{} 0.0\% & collapsed & 0\% values < -0.01 on F3; 49\% >125 Hz \\
+Stage 4B & Sparse 6.4.1 (in-dom.) & 0.822 & 0.918 /\allowbreak{} 0.966 & balanced & Fixed signs, but dense transfer failed \\
+Stage 4B (X-dom.) & Evaluated on F3-like & 0.233 & degraded & 0.593 & Domain gap to dense Q-attenuated data \\
+Stage 4C (Frozen) & RGT+Q (400/\allowbreak{}100) & 0.627 & 0.756 /\allowbreak{} 0.737 & 0.900 & Selected prior; val epoch 22 r = 0.669 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Synthetic Ground-Truth Validation (Tracks A, B, and C)}
+To measure accuracy where true reflectivity and clean target seismic are both known, we evaluated the frozen U-Net and Stage 5 v2 across Track A (50 independent in-domain RGT+Q models) and Track B (30 cross-domain sections). Both oracle-wavelet (KnownW, upper bound) and blind statistical-wavelet (BlindStat) runs were recorded separately so the two conditions are never mixed (Table \ref{tab:tab_7_2} and Figure \ref{fig:fig_syn_01}).
+
+\begin{table}[htbp]
+\centering
+\caption{Synthetic Track A (50 in-domain RGT+Q models) and Track B (30 cross-domain sections) evaluation against ground truth. Paired bootstrap CIs are computed across independent models, not individual traces.}
+\label{tab:tab_7_2}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.326\textwidth}>{\raggedleft\arraybackslash}p{0.144\textwidth}>{\raggedleft\arraybackslash}p{0.154\textwidth}>{\raggedleft\arraybackslash}p{0.163\textwidth}>{\raggedleft\arraybackslash}p{0.173\textwidth}@{}}
+\toprule
+Track /\allowbreak{} Metric & Noisy Input & Frozen U-Net & Stage 5 (KnownW) & Stage 5 (BlindStat) \\
+\midrule
+Track A: Reflectivity corr (r) & -- & 0.7116 & 0.7155 & 0.7046 \\
+Track A: Reflectivity NRMSE & -- & 0.7024 & 0.6942 & 0.7200 \\
+Track A: Reflectivity SNR (dB) & -- & 3.17 & 3.35 & 3.00 \\
+Track A: Detection F1 /\allowbreak{} FP per tr & -- & 0.633 /\allowbreak{} 13.64 & 0.614 /\allowbreak{} 14.00 & 0.605 /\allowbreak{} 15.76 \\
+Track A: Broadband seis. corr (r) & 0.8380 & 0.8801 & 0.8844 & 0.8732 \\
+Track A: Broadband seis. SNR (dB) & 5.42 & 6.31 & 7.08 & 6.44 \\
+Track A: 60-95 Hz coherence & 0.6301 & 0.7044 & 0.7207 & 0.7079 \\
+Track A: Recon. NRMSE vs clean & 0.3509 & 0.3690 & 0.2886 & 0.2859 \\
+Track B: Reflectivity corr (r) & -- & 0.4708 & 0.5376 & 0.5185 \\
+Track B: Reflectivity NRMSE & -- & 1.5368 & 0.8414 & 0.9245 \\
+Track B: Reflectivity SNR (dB) & -- & -3.15 & 1.53 & 0.80 \\
+Track B: False peaks per trace & -- & 39.50 & 2.52 & 12.04 \\
+Track B: Broadband seis. corr (r) & 0.7404 & 0.7358 & 0.8215 & 0.8003 \\
+Track B: Broadband seis. SNR (dB) & 3.86 & 3.79 & 5.82 & 5.23 \\
+Track B: Broadband amp ratio & 0.5703 & 0.5669 & 0.6237 & 0.6084 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_01.jpg}
+\caption{Representative synthetic test comparison showing ground-truth reflectivity, noisy seismic input, frozen U-Net prior, physics-guided reflectivity, clean target seismic, and enhanced seismic output.}
+\label{fig:fig_syn_01}
+\end{figure}
+Two clear patterns stand out. On in-domain Track A, the frozen U-Net already starts close to the data limit (reflectivity r = 0.7116, broadband seismic r = 0.8801), so Stage 5 v2 KnownW adds a modest gain in reflectivity correlation (+0.0039, 95\% bootstrap CI -0.0025 to +0.0102) while clearly improving broadband seismic SNR (+0.77 dB, 6.31 to 7.08 dB), 60-95 Hz coherence (0.7044 to 0.7207), and forward reconstruction NRMSE (0.3690 to 0.2886). Under blind statistical wavelet estimation on Track A, reflectivity correlation drops slightly (-0.0070 vs frozen U-Net) even though forward reconstruction NRMSE still improves markedly (0.2859). This reminds us that lower forward misfit alone does not guarantee better reflectivity when the estimated wavelet differs slightly from truth.
+
+On cross-domain Track B, where the frozen U-Net faces geology outside its training distribution, the benefit of physics-guided inversion becomes much larger. KnownW lifts reflectivity correlation from 0.4708 to 0.5376 (all 30 models improved), raises reflectivity SNR from -3.15 dB to +1.53 dB, reduces false peaks from 39.50 to 2.52 per trace, and improves broadband seismic correlation from 0.7358 to 0.8215. Even BlindStat delivers clear cross-domain gains (reflectivity r = 0.5185, SNR +0.80 dB, broadband r = 0.8003, SNR 5.23 dB), confirming that enforcing forward physics helps the network recover when data shift away from its training set.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_02.jpg}
+\caption{Single-trace comparison on synthetic test models illustrating reflector timing, polarity alignment, and amplitude shrinkage relative to true reflectivity spikes.}
+\label{fig:fig_syn_02}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_03.jpg}
+\caption{Synthetic amplitude spectra and band-limited coherence against clean ground-truth seismic for Track A (50 in-domain models) and Track B (30 cross-domain sections).}
+\label{fig:fig_syn_03}
+\end{figure}
+Figures \ref{fig:fig_syn_02} through \ref{fig:fig_syn_05} inspect single-trace alignment, frequency-band coherence, amplitude distribution, and uncertainty calibration. On single traces (Figure \ref{fig:fig_syn_02}), reflector timing and polarity align tightly with ground truth, while absolute peak amplitudes are moderately shrunk compared to exact raw spikes because regularization damps extreme amplitudes inside noise. Figure \ref{fig:fig_syn_03} confirms that high-frequency coherence above 60 Hz tracks clean target seismic faithfully without inventing unstable energy. Figure \ref{fig:fig_syn_04} compares weak, moderate, and strong reflector distributions, and Figure \ref{fig:fig_syn_05} verifies that higher estimated uncertainty and lower confidence score genuinely coincide with larger true reflectivity errors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_04.jpg}
+\caption{Synthetic amplitude-distribution audit comparing input, frozen U-Net, and physics-guided outputs across weak, moderate, and strong reflector classes.}
+\label{fig:fig_syn_04}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_05.jpg}
+\caption{Calibration of estimated reflectivity uncertainty and confidence score against true absolute prediction error on synthetic ground-truth models.}
+\label{fig:fig_syn_05}
+\end{figure}
+Figure \ref{fig:fig_syn_06} summarizes the 1,120 controlled thin-bed wedge tests (Track C) across separations from 4 to 32 ms. Using the well-based wavelet (PG-Well), minimum resolvable separation tightens from 16 ms (original) and 20 ms (frozen U-Net) down to 12 ms, while SNR rises from 3.80 dB and 1.68 dB to 7.61 dB. Using the broader statistical wavelet (PG-Stat), minimum separation improves from 12 ms to 8 ms and SNR rises from 7.95 dB and 3.05 dB to 10.48 dB. False peaks drop from 2.14 per trace in original seismic to 0.51 (PG-Well) and 0.65 (PG-Stat).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_syn_06.jpg}
+\caption{Controlled thin-bed separation benchmark (4 to 32 ms) and regime-stratified performance summary comparing input seismic, frozen U-Net, and Stage 5 v2.}
+\label{fig:fig_syn_06}
+\end{figure}
+\section{Stage 5 v2 Implementation Fixes: Boundary and Clipping Ablations}
+Independent review of the initial Stage 5 v1 solver caught two coding defects: sliced boundary regularization leaving 60 ms unregularized top and bottom collars, and $\pm$5.0 RMS hard clipping flattening bright gas anomalies. Tables \ref{tab:tab_7_3} and \ref{tab:tab_7_4} document the exact improvements after correcting both defects in Stage 5 v2.
+
+\begin{table}[htbp]
+\centering
+\caption{Boundary regularization ablation on real F3 IL 362 comparing legacy sliced regularization (v1) against full-domain regularization and tapered-edge temporal TV (v2).}
+\label{tab:tab_7_3}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.259\textwidth}>{\raggedleft\arraybackslash}p{0.134\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.211\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}@{}}
+\toprule
+Scenario /\allowbreak{} Mode & Top Collar R RMS & Ratio vs 4C & Muted $S_{\mathrm{enh}}$ RMS /\allowbreak{} Max & Top Kink Ratio & Interior r \\
+\midrule
+S1 Legacy sliced (v1) & 1.8641 & 6.66$\times$ & 1.5243 /\allowbreak{} 4.8615 & 2.154 & 0.9563 \\
+S1 Full reg, no $\mathrm{TV}_t$ & 0.2497 & 0.89$\times$ & 0.1159 /\allowbreak{} 0.6253 & 0.208 & 0.9563 \\
+S1 Full reg + edge $\mathrm{TV}_t$ (v2) & 0.2331 & 0.83$\times$ & 0.1037 /\allowbreak{} 0.6232 & 0.175 & 0.9563 \\
+S2 Legacy sliced (v1) & 1.7241 & 6.16$\times$ & 1.1628 /\allowbreak{} 3.8957 & 2.175 & 0.9896 \\
+S2 Full reg + edge $\mathrm{TV}_t$ (v2) & 0.2406 & 0.86$\times$ & 0.1076 /\allowbreak{} 0.6660 & 0.178 & 0.9896 \\
+\bottomrule
+\end{tabular}
+\end{table}
+In Stage 5 v1 on F3 IL 362, the top 0-64 ms reflectivity collar inflated to RMS 1.8641 under PG-Well, which is 6.6 times the aligned frozen 4C prior (0.2830). Enabling full-domain regularization plus tapered-edge temporal TV in Stage 5 v2 cuts that collar 8.0-fold down to 0.2331 (7.2-fold on PG-Stat, 1.7241 to 0.2406). In the muted seabed interval, peak enhanced seismic amplitude drops 7.8-fold (4.8615 to 0.6232) and RMS drops 14.7-fold (1.5243 to 0.1037), while the artificial step kink at 64 ms falls 12.3-fold (2.154 to 0.175). Interior metrics remain unchanged to four decimals (r = 0.9563), confirming that edge stabilization does not blur real geology. On a separate synthetic zero-collar check, edge RMS fell 34-fold (0.1672 to 0.0049).
+
+\begin{table}[htbp]
+\centering
+\caption{Amplitude clipping ablation pooled across strong reflectors ($|S|$ > 5 $\times$ RMS) verifying why unclipped scaling (no\_\allowbreak{}clip) was adopted in Stage 5 v2.}
+\label{tab:tab_7_4}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.182\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.173\textwidth}>{\raggedleft\arraybackslash}p{0.182\textwidth}>{\raggedleft\arraybackslash}p{0.182\textwidth}@{}}
+\toprule
+Scenario & Clip Mode & RMS Ratio & Bright (>5) Amp Ratio & Bright $S_{\mathrm{enh}}$ NRMSE & Bright Recon. NRMSE \\
+\midrule
+S1 & hard\_\allowbreak{}clip\_\allowbreak{}5 & 0.9350 & 0.8568 & 0.2314 & 0.2384 \\
+S1 & soft\_\allowbreak{}clip & 0.9446 & 0.9594 & 0.1526 & 0.1460 \\
+S1 & no\_\allowbreak{}clip (v2) & 0.9479 & 0.9918 & 0.1417 & 0.1210 \\
+S2 & hard\_\allowbreak{}clip\_\allowbreak{}5 & 0.9179 & 0.8321 & 0.2131 & 0.1734 \\
+S2 & soft\_\allowbreak{}clip & 0.9270 & 0.9390 & 0.1068 & 0.0815 \\
+S2 & no\_\allowbreak{}clip (v2) & 0.9301 & 0.9718 & 0.0873 & 0.0693 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Removing hard $\pm$5.0 RMS clipping in favor of unclipped scaling (no\_\allowbreak{}clip) also gave clean numerical gains without stability problems (zero non-finite values, identical max gradient norm 0.0014 on S1 and 0.0012 on S2). On bright reflectors exceeding 5 times survey RMS, amplitude ratio recovers from 0.8568 to 0.9918 for PG-Well (enhanced NRMSE drops 38.8\%, from 0.2314 to 0.1417; reconstruction NRMSE drops 49.2\%, from 0.2384 to 0.1210). For PG-Stat, bright-reflector amplitude ratio rises from 0.8321 to 0.9718, with enhanced NRMSE falling 59.0\% (0.2131 to 0.0873) and reconstruction NRMSE falling 60.0\% (0.1734 to 0.0693).
+
+\section{Real F3 Results: Inline 362, 12-Inline Sample, and 3D Sub-Volume}
+With Stage 5 v2 locked, we evaluated real F3 seismic across Inline 362, 12 evenly spaced survey inlines, and a contiguous 32-inline 3D sub-volume (IL 352-372, processed in overlapping chunks without boundary seams). Table \ref{tab:tab_7_5} collects the unified quantitative results across all metric groups, keeping wrong-polarity control (S5) visible as a falsification check.
+
+\begin{table}[htbp]
+\centering
+\caption{Unified quantitative benchmark on real F3 seismic (IL 362, 12-inline survey sample, 32-inline 3D sub-volume, and four-well tie metrics).}
+\label{tab:tab_7_5}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.288\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.134\textwidth}>{\raggedleft\arraybackslash}p{0.134\textwidth}>{\raggedleft\arraybackslash}p{0.134\textwidth}>{\raggedleft\arraybackslash}p{0.144\textwidth}@{}}
+\toprule
+Metric & Original & Frozen U-Net & PG-Well (S1) & PG-Stat (S2) & Wrong-Pol (S5) \\
+\midrule
+IL 362 ACF FWHM (ms) & 6.96 & 6.60 & 6.41 & 6.75 & 6.73 \\
+12-IL mean ACF FWHM (ms) & 7.12 & 6.70 & 6.53 & 6.95 & -- \\
+IL 362 centroid freq. (Hz) & 47.30 & 49.43 & 50.92 & 48.41 & 48.42 \\
+IL 362 -6 dB bandwidth (Hz) & 42.97 & 25.39 & 39.06 & 60.55 & 60.55 \\
+Thin-bed min sep S1 /\allowbreak{} S2 (ms) & 16 /\allowbreak{} 12 & 20 /\allowbreak{} 12 & 12 /\allowbreak{} 8 & 20 /\allowbreak{} 8 & -- \\
+Thin-bed SNR S1 /\allowbreak{} S2 (dB) & 3.80 /\allowbreak{} 7.95 & 1.68 /\allowbreak{} 3.05 & 7.61 /\allowbreak{} 5.60 & 4.15 /\allowbreak{} 10.48 & -5.42 /\allowbreak{} -6.02 \\
+Pure-noise 60-100 Hz gain & 1.00$\times$ & 0.31$\times$ & 0.73$\times$ & 0.69$\times$ & 0.69$\times$ \\
+Bright (>5 RMS) amp ratio & 1.000 & 1.167 & 0.992 & 0.972 & 0.937 \\
+IL 362 recon. corr /\allowbreak{} NRMSE & 1.00 /\allowbreak{} 0.00 & 0.825 /\allowbreak{} 0.609 & 0.957 /\allowbreak{} 0.295 & 0.990 /\allowbreak{} 0.143 & 0.990 /\allowbreak{} 0.143 \\
+Energy above 125 Hz (\%) & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% \\
+3D 3x3 semblance (IL 352-372) & 0.8175 & 0.8826 & 0.8527 & 0.8576 & -- \\
+4-well TDR-B mean r & 0.3758 & 0.3616 & 0.3948 & 0.3763 & -0.3762 \\
+4-well TDR-B 60-95 Hz coh. & 0.2436 & 0.2306 & 0.3047 & 0.2188 & -0.2232 \\
+4-well TDR-A mean r & 0.1493 & 0.1319 & 0.1143 & 0.1583 & -0.1600 \\
+Mask coverage /\allowbreak{} strong ret. & -- & -- & 45.0\% /\allowbreak{} 98.4\% & 52.7\% /\allowbreak{} 98.9\% & 0.01\% /\allowbreak{} 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_01.jpg}
+\caption{Full-section comparison on real F3 Inline 362 (200-1640 ms) showing original seismic, aligned frozen U-Net, PG-Well, and PG-Stat enhanced seismic under fixed symmetric clipping.}
+\label{fig:fig_f3_01}
+\end{figure}
+Figure \ref{fig:fig_f3_01} compares original seismic, polarity-aligned frozen U-Net, PG-Well, and PG-Stat enhanced seismic along IL 362 under identical symmetric amplitude clips. Both Stage 5 v2 outputs sharpen dipping clinoforms and preserve lateral continuity without introducing checkerboard tile artifacts. Across 12 survey-wide inlines (Figure \ref{fig:fig_f3_02}), PG-Well narrows mean autocorrelation FWHM from 7.12 ms to 6.53 ms and raises centroid frequency from 45.76 Hz to 49.86 Hz while holding forward reconstruction correlation steady at 0.956 (0.989 for PG-Stat) with zero energy above 125 Hz on every tested inline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_02.jpg}
+\caption{Survey-wide spatial stability across 12 evenly spaced F3 inlines comparing centroid frequency, autocorrelation FWHM, RMS amplitude ratio, and lateral trace correlation.}
+\label{fig:fig_f3_02}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_03.jpg}
+\caption{3D sub-volume continuity across IL 352-372 shown through orthogonal crossline slices and horizontal time slices comparing original and enhanced seismic volumes.}
+\label{fig:fig_f3_03}
+\end{figure}
+The 3D sub-volume check across IL 352-372 (Figure \ref{fig:fig_f3_03}) confirms that independent 2D inline processing stays coherent in the orthogonal crossline direction. Adjacent crossline correlation actually increases from 0.8604 (original) to 0.9112 (PG-Well) and 0.9108 (PG-Stat), adjacent inline correlation rises from 0.8631 to 0.8944 and 0.8980, and 3 x 3 3D semblance rises from 0.8175 to 0.8527 and 0.8576. Per-inline RMS coefficient of variation remains tiny (0.0076 for PG-Well and 0.0069 for PG-Stat, vs 0.0043 in the original cube).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_04.jpg}
+\caption{Zoomed geological view of prograding Cenozoic clinoforms near well F02-1 (700-1250 ms, XL 310-560) comparing thin-bed definition across methods.}
+\label{fig:fig_f3_04}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_05.jpg}
+\caption{F3 amplitude spectra and frequency-band coherence against four-well synthetic reflectivity under the OpendTect time-depth relationship.}
+\label{fig:fig_f3_05}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_06.jpg}
+\caption{Amplitude preservation and bright-spot fidelity audit on F3 IL 362 verifying retention of high-amplitude gas anomalies exceeding 5 times survey RMS.}
+\label{fig:fig_f3_06}
+\end{figure}
+Figure \ref{fig:fig_f3_04} zooms into the Eridanos clinoform package near well F02-1 (700-1250 ms, XL 310-560), where foreset pinch-outs and closely spaced horizons show clearer peak-trough separation in PG-Well and PG-Stat. Figure \ref{fig:fig_f3_05} shows that spectral energy stays strictly below 125 Hz while four-well coherence strengthens in the 60-95 Hz band for PG-Well. Figure \ref{fig:fig_f3_06} verifies that high-amplitude gas anomalies above 5 times RMS are retained cleanly (0.992 amplitude ratio for PG-Well, 0.972 for PG-Stat) rather than being clipped or inflated.
+
+\section{Dual Outputs, Uncertainty Maps, and Polarity Control}
+Figures \ref{fig:fig_f3_07} through \ref{fig:fig_f3_09} illustrate the practical value of separating sparse reflectivity from band-limited enhanced seismic and mapping confidence explicitly. On IL 362 (Figure \ref{fig:fig_f3_07}), $R_{\mathrm{est}}$ gives sharp candidate interfaces for stratigraphic interpretation, while $S_{\mathrm{enh}}$ remains smooth, continuous, and Nyquist-bounded for structural display and well-tie comparison. The uncertainty map (Figure \ref{fig:fig_f3_08}) concentrates higher $\sigma_R$ inside steeply dipping, faulted, and low-SNR deep zones where wavelet phase changes shift peak locations most strongly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_07.jpg}
+\caption{Direct side-by-side separation of estimated sparse reflectivity ($R_{\mathrm{est}}$) and band-limited enhanced seismic ($S_{\mathrm{enh}}$) on F3 IL 362.}
+\label{fig:fig_f3_07}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_08.jpg}
+\caption{Spatial maps of reflectivity uncertainty combining six-scenario wavelet spread and local forward-model misfit on F3 IL 362.}
+\label{fig:fig_f3_08}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_09.jpg}
+\caption{Confidence score map and binary interpretation mask highlighting regions where sign agreement, local SNR, and forward fit remain reliable.}
+\label{fig:fig_f3_09}
+\end{figure}
+Figure \ref{fig:fig_f3_09} displays the resulting confidence score and binary mask. Under reversed polarity, PG-Well retains 45.0\% interior coverage (98.4\% of strong reflectors, mean confidence 0.545 inside mask vs 0.190 outside) and PG-Stat retains 52.7\% coverage (98.9\% of strong reflectors, 0.614 vs 0.203). By contrast, when fed the wrong normal-polarity control (S5), the solver's mask coverage collapses to 0.01\% (0.0\% strong-reflector retention), giving an automatic, label-free warning that the assumed polarity disagrees with the neural prior and data.
+
+\section{Independent Four-Well Ties and Geological Zone Audit}
+Table \ref{tab:tab_7_6} and Figure \ref{fig:fig_f3_10} report seismic-to-well correlations across all four F3 wells over 600-1300 ms, listing both OpendTect TDR (TDR-B) and checkshot-drift TDR (TDR-A). Critically, the column S1 LOWO evaluates each well using a wavelet fitted strictly on the other three wells, preventing target-well leakage.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-well seismic-to-well correlations (600-1300 ms) comparing strictly blind leave-one-well-out PG-Well (LOWO) and full Stage 5 v2 scenarios under both OpendTect TDR (TDR-B) and checkshot-drift TDR (TDR-A).}
+\label{tab:tab_7_6}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}>{\raggedleft\arraybackslash}p{0.125\textwidth}@{}}
+\toprule
+Well & TDR & Original & 4C Aligned & S1 LOWO & S1 Full & S2 Stat & S5 Control \\
+\midrule
+F02-1 & TDR-B & 0.3677 & 0.3599 & 0.4154 & 0.4261 & 0.4099 & -0.4178 \\
+F03-2 & TDR-B & 0.2129 & 0.2386 & 0.2112 & 0.2015 & 0.2356 & -0.2178 \\
+F03-4 & TDR-B & 0.5040 & 0.4513 & 0.5202 & 0.4924 & 0.4754 & -0.4754 \\
+F06-1 & TDR-B & 0.4184 & 0.3964 & 0.4188 & 0.4594 & 0.3843 & -0.3936 \\
+Mean & TDR-B & 0.3758 & 0.3616 & 0.3914 & 0.3948 & 0.3763 & -0.3762 \\
+F02-1 & TDR-A & 0.2428 & 0.2302 & 0.2424 & 0.2436 & 0.2649 & -0.2460 \\
+F03-2 & TDR-A & -0.0326 & -0.1334 & -0.0808 & -0.1184 & -0.0275 & 0.0154 \\
+F03-4 & TDR-A & 0.0101 & 0.0400 & 0.0180 & 0.0049 & 0.0321 & -0.0303 \\
+F06-1 & TDR-A & 0.3769 & 0.3908 & 0.3331 & 0.3272 & 0.3636 & -0.3790 \\
+Mean & TDR-A & 0.1493 & 0.1319 & 0.1282 & 0.1143 & 0.1583 & -0.1600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_10.jpg}
+\caption{Four-well seismic-to-well tie evaluation across F02-1, F03-2, F03-4, and F06-1 showing both OpendTect TDR (TDR-B) and checkshot-drift TDR (TDR-A).}
+\label{fig:fig_f3_10}
+\end{figure}
+Under TDR-B, PG-Well raises the four-well mean correlation from 0.3758 (original) and 0.3616 (aligned frozen 4C) to 0.3948 (full) and 0.3914 (strictly blind LOWO). Gains occur on F02-1 (0.3677 to 0.4154 blind /\allowbreak{} 0.4261 full), F03-4 (0.5040 to 0.5202 blind), and F06-1 (0.4184 to 0.4594 full), while F03-2 stays nearly flat (0.2129 to 0.2112 blind). In the critical 60-95 Hz band, PG-Well lifts four-well TDR-B coherence from 0.2436 (original) and 0.2306 (frozen 4C) to 0.3047 (+0.061 over original). Under TDR-A, however, correlations are much weaker and noisier: mean r falls from 0.1493 to 0.1282 (LOWO) /\allowbreak{} 0.1143 (full) for PG-Well, while PG-Stat edges slightly up to 0.1583. That split directly reflects the unresolved checkshot zigzags and F03-4 datum mismatch documented in Chapter 4.
+
+Across three distinct geological zones on IL 362 (Table \ref{tab:tab_7_7} and Figure \ref{fig:fig_f3_11}), Stage 5 v2 preserves dip orientation strongly (0.921-0.965 for PG-Well, 0.983-0.991 for PG-Stat) and keeps fault and discontinuity positions much closer to the original seismic than the frozen U-Net alone. For example, in the eastern faulted zone, discontinuity correlation rises from 0.663 (frozen 4C) to 0.797 (PG-Well) and 0.902 (PG-Stat), and fault-edge contrast rises from 0.441 to 0.681 and 0.737. The deep Zechstein salt-deformed interval remains the hardest region, where attenuated frequencies drop the original centroid to 31.22 Hz and lateral correlation drops near 0.77-0.79.
+
+\begin{table}[htbp]
+\centering
+\caption{Geological zone structural audit on F3 IL 362 measuring reflector continuity, dip preservation, discontinuity correlation, and fault-edge contrast relative to original seismic.}
+\label{tab:tab_7_7}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.154\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}>{\raggedleft\arraybackslash}p{0.096\textwidth}@{}}
+\toprule
+Geological Zone & Method & $f_{\mathrm{cent}}$ (Hz) & FWHM (ms) & Lat. Corr & Dip Pres. & Disc. Corr & Fault Edge \\
+\midrule
+Clinoforms (700-1250) & Original & 46.95 & 6.55 & 0.947 & 1.000 & 1.000 & 1.000 \\
+Clinoforms (700-1250) & Frozen 4C & 47.66 & 6.19 & 0.984 & 0.970 & 0.563 & 0.238 \\
+Clinoforms (700-1250) & PG-Well (S1) & 50.38 & 6.02 & 0.972 & 0.965 & 0.713 & 0.470 \\
+Clinoforms (700-1250) & PG-Stat (S2) & 46.77 & 6.30 & 0.971 & 0.988 & 0.867 & 0.553 \\
+East Fault (500-1050) & Original & 48.67 & 6.26 & 0.925 & 1.000 & 1.000 & 1.000 \\
+East Fault (500-1050) & Frozen 4C & 48.53 & 6.07 & 0.974 & 0.967 & 0.663 & 0.441 \\
+East Fault (500-1050) & PG-Well (S1) & 50.88 & 5.96 & 0.956 & 0.960 & 0.797 & 0.681 \\
+East Fault (500-1050) & PG-Stat (S2) & 48.45 & 6.17 & 0.954 & 0.991 & 0.902 & 0.737 \\
+Deep Salt (1300-1640) & Original & 31.22 & 8.79 & 0.777 & 1.000 & 1.000 & 1.000 \\
+Deep Salt (1300-1640) & Frozen 4C & 36.65 & 7.80 & 0.757 & 0.891 & 0.677 & 0.724 \\
+Deep Salt (1300-1640) & PG-Well (S1) & 36.75 & 7.82 & 0.771 & 0.921 & 0.813 & 0.825 \\
+Deep Salt (1300-1640) & PG-Stat (S2) & 32.61 & 8.61 & 0.788 & 0.983 & 0.882 & 0.876 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_11.jpg}
+\caption{Structural and fault-zone preservation across the eastern faulted zone and deep Zechstein salt-deformed interval of F3 IL 362.}
+\label{fig:fig_f3_11}
+\end{figure}
+\section{Stress Testing and Falsification Boundaries (24-Case Suite)}
+Knowing where an algorithm fails matters as much as knowing where it succeeds. Figure \ref{fig:fig_f3_12} and Table \ref{tab:tab_7_8} summarize the 24-case stress and falsification suite built to probe noise floors, weak reflectors, phase mismatch, spectral attenuation mismatch, collar events, faults, steep dips, and colored high-frequency noise.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected results from the 24-case stress and falsification suite (SNR values in dB; full CSV contains all 24 cases). Overall: 18 pass/\allowbreak{}improved, 5 fail (<2 dB), 1 degrades near the muted top collar.}
+\label{tab:tab_7_8}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.211\textwidth}>{\raggedright\arraybackslash}p{0.278\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}@{}}
+\toprule
+Test ID & Stress Condition & Orig (dB) & 4C (dB) & S1 (dB) & S2 (dB) & Outcome \\
+\midrule
+F01\_\allowbreak{}low\_\allowbreak{}snr\_\allowbreak{}0dB & 16 ms opp bed, 0 dB SNR & -2.41 & -0.93 & 0.28 & -0.83 & Fail (<2 dB) \\
+F01\_\allowbreak{}low\_\allowbreak{}snr\_\allowbreak{}3dB & 16 ms opp bed, 3 dB SNR & -0.42 & 1.49 & 2.98 & 1.04 & Pass \\
+F02\_\allowbreak{}weak\_\allowbreak{}0.15 & 0.15$\times$ reflector near 1.0$\times$ & -4.47 & -2.22 & 1.08 & -1.66 & Fail (<2 dB) \\
+F03\_\allowbreak{}sub\_\allowbreak{}4ms & Same-pol 4 ms (clean) & 6.05 & 10.05 & 17.91 & 7.84 & Pass \\
+F04\_\allowbreak{}opp\_\allowbreak{}8ms & Opp-pol (+1,-0.3) 8 ms & 4.23 & 7.25 & 10.16 & 5.38 & Pass \\
+F06\_\allowbreak{}spike\_\allowbreak{}25$\times$ & 25$\times$ RMS single spike & 4.83 & 4.31 & 7.27 & 5.91 & Pass \\
+F07\_\allowbreak{}phase\_\allowbreak{}30deg & +30 deg phase error & 2.32 & 2.68 & 4.96 & 2.59 & Pass \\
+F07\_\allowbreak{}phase\_\allowbreak{}60deg & +60 deg phase error & -0.38 & 0.33 & 0.97 & 0.06 & Fail (<2 dB) \\
+F07\_\allowbreak{}phase\_\allowbreak{}90deg & +90 deg phase error & -2.44 & -1.98 & -1.88 & -2.11 & Fail (<2 dB) \\
+F08\_\allowbreak{}deepQ\_\allowbreak{}15Hz & 15 Hz input vs 35/\allowbreak{}60 Hz W & 1.50 & 2.27 & 1.47 & 1.57 & Fail (<2 dB) \\
+F09\_\allowbreak{}collar & True events at 16 \& 40 ms & 9.11 & 8.55 & 7.25 & 7.22 & Degraded \\
+F10a\_\allowbreak{}fault\_\allowbreak{}12ms & Sharp vertical fault (12 ms) & 3.90 & 5.25 & 9.05 & 4.41 & Pass \\
+F10b\_\allowbreak{}steep\_\allowbreak{}dip & Steep dip (2 ms/\allowbreak{}trace) & 4.34 & 5.39 & 10.01 & 5.30 & Pass \\
+F11\_\allowbreak{}hf\_\allowbreak{}noise & 6 dB noise (130-220 Hz) & 1.44 & 3.18 & 8.68 & 4.19 & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{fig_f3_12.jpg}
+\caption{Summary validation scorecard and results of the 24-case stress and falsification test suite covering low SNR, phase error, spectral mismatch, and steep dip.}
+\label{fig:fig_f3_12}
+\end{figure}
+Overall, 18 of 24 cases pass or improve substantially (including 4 ms sub-tuning clean separation, 8 ms asymmetric beds, 25x RMS single-trace spikes, 12 ms sharp vertical faults, steep 2 ms/\allowbreak{}trace dips, and 6 dB colored HF noise). Five cases fail the 2 dB threshold, defining clear physical operating limits: severe noise (0 dB SNR), very weak reflectors (0.15x next to 1.0x), large unmodeled phase errors (+60 and +90 degrees), and strong deep spectral mismatch (15 Hz wavelet inverted with 35/\allowbreak{}60 Hz wavelets). The remaining case (F09\_\allowbreak{}collar) confirms that true reflectors placed right inside the 60 ms muted edge collar lose SNR (9.11 to 7.25 dB) because the data taper deliberately zeroes the collar.
+
+\section{Non-Stationary Hybrid-Q Evaluation on Real F3}
+The isolated Hybrid-Q extension (E4-OneSided) was tested directly against stationary Stage 5 v2 (E0) on full F3 IL 362 and across all four blind LOWO wells (Table \ref{tab:tab_7_9}). Because the smooth onset gate stays at zero above 900 ms, shallow metrics match E0 identically (0.0000 change in 200-600 ms). In the deep 1300-1640 ms window, Hybrid-Q pushes 60-95 Hz enhanced seismic power from 8.5\% to 14.3\% (S1), lowers deep wavelet ensemble spread $\sigma_{\mathrm{wavelet}}$ from 0.2429 to 0.2305, and lifts deep 1000-1500 ms blind 60-95 Hz well coherence from 0.1165 to 0.1268 (PG-Well) and 0.0883 to 0.1031 (PG-Stat), led by F02-1 (+0.0590 under TDR-B).
+
+\begin{table}[htbp]
+\centering
+\caption{Stationary (E0) versus non-stationary Hybrid-Q (E4-OneSided) comparison on F3 IL 362 and four-well blind LOWO validation.}
+\label{tab:tab_7_9}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.326\textwidth}>{\raggedleft\arraybackslash}p{0.154\textwidth}>{\raggedleft\arraybackslash}p{0.163\textwidth}>{\raggedright\arraybackslash}p{0.317\textwidth}@{}}
+\toprule
+Dataset /\allowbreak{} Metric & Stationary E0 & Hybrid-Q (E4-1S) & Interpretation \\
+\midrule
+IL 362 S1 shallow NRMSE (200-600) & 0.3535 & 0.3535 & Exact shallow preservation \\
+IL 362 S1 deep NRMSE (1300-1640) & 0.2656 & 0.3079 & Misfit rises (Q over-attenuates) \\
+IL 362 S2 deep NRMSE (1300-1640) & 0.1492 & 0.1684 & Same deep misfit increase \\
+IL 362 S1 deep R lat. corr & 0.8710 & 0.8425 & Slight continuity loss \\
+IL 362 S1 deep 60-95 Hz power & 8.5\% & 14.3\% & Stronger deep HF energy \\
+IL 362 S1 deep $\sigma_{\mathrm{wavelet}}$ & 0.2429 & 0.2305 & Lower scenario spread \\
+4-well LOWO TDR-B (600-1300 ms) & 0.3756 & 0.3711 & Slight broadband drop (-0.0045) \\
+4-well LOWO deep 60-95 Hz (PG-Well) & 0.1165 & 0.1268 & Modest deep HF coherence gain \\
+4-well LOWO deep 60-95 Hz (PG-Stat) & 0.0883 & 0.1031 & Modest deep HF coherence gain \\
+Unseen 3-IL deep NRMSE (PG-Well) & 0.3507 & 0.3963 & Worse out-of-inline fit \\
+\bottomrule
+\end{tabular}
+\end{table}
+At the same time, Hybrid-Q reveals an honest field-data trade-off. Deep forward-model NRMSE increases on IL 362 (0.2656 to 0.3079 on S1; 0.1492 to 0.1684 on S2) and on unseen inlines (0.3507 to 0.3963 across three inlines), deep lateral reflectivity correlation dips from 0.8710 to 0.8425, and four-well OpendTect broadband correlation drops slightly from 0.3756 to 0.3711. The physical cause is straightforward: observed deep F3 seismic still has a 36.1 Hz centroid, whereas applying $Q_{\mathrm{eff}}$ = 85.2 to PG-Well's already low 38.1 Hz base wavelet drives the deep operator down to 27.2 Hz, over-attenuating the forward model. For that reason, stationary Stage 5 v2 remains our recommended production setting on F3.
+
+\section{External Zero-Shot Marmousi2 Benchmark}
+Unlike real F3, where ground-truth reflectivity is unknown, Marmousi2 provides an exact elastic model completely unseen during training. Table \ref{tab:tab_7_10} summarizes Track M1 (12 dB convolutional regimes M-A, M-B, M-C) and Track M2 (University of Houston wave-equation elastic synthetics and Kirchhoff pre-stack time-migrated seismic), while Figure \ref{fig:fig_marm_q70} shows the full M-B section comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{External zero-shot Marmousi2 benchmark summary (12 dB noise for Track M1; UH elastic/\allowbreak{}PreSTM time volumes for Track M2). Full\_\allowbreak{}SubSeafloor metrics are reported for Track M1.}
+\label{tab:tab_7_10}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.211\textwidth}>{\raggedright\arraybackslash}p{0.182\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.163\textwidth}>{\raggedright\arraybackslash}p{0.202\textwidth}@{}}
+\toprule
+Regime /\allowbreak{} Dataset & Method & Refl. r & Refl. NRMSE & BB Corr /\allowbreak{} SNR & Deep 12 ms /\allowbreak{} Note \\
+\midrule
+M-A ($Q=\infty$, 12 dB) & Frozen U-Net & 0.6732 & 0.7436 & 0.8388 /\allowbreak{} 5.28 dB & Lossless baseline \\
+M-A ($Q=\infty$, 12 dB) & Classical (no prior) & 0.3498 & 0.9553 & 0.7688 /\allowbreak{} 3.86 dB & Poor without prior \\
+M-A ($Q=\infty$, 12 dB) & Stationary PG & 0.7218 & 0.7052 & 0.9166 /\allowbreak{} 7.69 dB & Matches Hybrid-Q \\
+M-A ($Q=\infty$, 12 dB) & Hybrid-Q (E4-1S) & 0.7220 & 0.7051 & 0.9167 /\allowbreak{} 7.70 dB & No overfitting \\
+M-B (Q = 70, 12 dB) & Noisy Input & -- & -- & 0.7508 /\allowbreak{} 3.54 dB & 12 ms same: 0.0\% \\
+M-B (Q = 70, 12 dB) & Classical (no prior) & 0.3241 & 0.9755 & 0.6680 /\allowbreak{} 2.52 dB & 60-95 Hz coh -0.235 \\
+M-B (Q = 70, 12 dB) & Frozen U-Net & 0.6146 & 0.7890 & 0.7893 /\allowbreak{} 4.22 dB & 12 ms same: 12.5\% \\
+M-B (Q = 70, 12 dB) & Stationary PG & 0.6448 & 0.7669 & 0.8381 /\allowbreak{} 5.24 dB & 12 ms same: 37.5\% \\
+M-B (Q = 70, 12 dB) & Hybrid-Q (E4-1S) & 0.6648 & 0.7536 & 0.8673 /\allowbreak{} 5.91 dB & 12 ms same: 87.5\% \\
+M-B BlindStat (12 dB) & Stationary /\allowbreak{} Hybrid-Q & 0.6370 /\allowbreak{} 0.6647 & 0.7735 /\allowbreak{} 0.7559 & 0.8303 /\allowbreak{} 0.8662 & No true wavelet used \\
+M-C (Q = 65, true amp) & Stationary /\allowbreak{} Hybrid-Q & 0.4523 /\allowbreak{} 0.4918 & 0.9007 /\allowbreak{} 0.8799 & 0.5954 /\allowbreak{} 0.6606 & E4-2S: r = 0.5074 \\
+M2 UH Synth. (time) & Input $\to$ Stat. PG & -- & -- & -0.5123 $\to$ 0.8900 & 1 pseudo-well LSQ \\
+M2 UH PreSTM flank & Input $\to$ Stat. PG & -- & -- & 0.6753 zero-lag & Best-lag r = 0.7243 \\
+M2 UH PreSTM fault & Stationary PG & -- & -- & 0.1899 zero-lag & Heavy migration noise \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth,height=0.72\textheight,keepaspectratio]{fig_marm_q70.jpg}
+\caption{External zero-shot Marmousi2 piecewise-attenuated benchmark (Q = 70 below 1500 ms, 12 dB noise) comparing ground-truth reflectivity, noisy input, frozen U-Net, stationary PG, and Hybrid-Q outputs.}
+\label{fig:fig_marm_q70}
+\end{figure}
+On lossless M-A ($Q = \infty$), stationary PG and Hybrid-Q tie closely (reflectivity r = 0.7218 vs 0.7220; broadband r = 0.9166 vs 0.9167), confirming zero overfitting when attenuation is absent. On attenuated M-B (Q = 70 below 1500 ms), classical sparse deconvolution without the U-Net prior stalls at r = 0.3241 (60-95 Hz coherence -0.235). The frozen U-Net jumps to 0.6146, stationary PG lifts this to 0.6448, and Hybrid-Q pushes it further to 0.6648 (broadband r = 0.8381 to 0.8673, SNR 5.24 to 5.91 dB). Even without knowing the true wavelet (BlindStat), Hybrid-Q retains nearly the same score (0.6647 vs 0.6370 stationary). In the companion deep thin-bed test (12 dB, Q = 70), deep ACF FWHM narrows from 11.38 ms (input) to 10.81 ms (stationary) and 9.91 ms (Hybrid-Q), while deep 12 ms same-polarity resolution rises from 0.0\% (input) and 12.5\% (U-Net) to 37.5\% (stationary) and 87.5\% (Hybrid-Q). Uniformly attenuated M-C (Q = 65) shows an even larger gap (0.4523 stationary to 0.4918 Hybrid-Q, and 0.5074 with two-sided E4).
+
+Track M2 tests real wave-equation artifacts beyond convolutional modeling. On UH SYNTHETIC\_\allowbreak{}time, a single pseudo-well LSQ wavelet aligns polarity and lag, moving correlation from -0.5123 (raw input) to 0.8900. On Kirchhoff\_\allowbreak{}PreSTM\_\allowbreak{}time, quiet flanks recover well (zero-lag r = 0.6753, best-lag 0.7243), while the heavily migrated fault core stays low (0.1899), showing the expected limit of 1D convolutional inversion inside steep-dip migration noise.
+
+\section{Seven-Configuration MAP Loss Ablation Study}
+Finally, we ran an isolated seven-configuration ablation (MAP\_\allowbreak{}ABLATION\_\allowbreak{}STUDY\_\allowbreak{}2026) on Marmousi2 M-B (12 dB, known stationary wavelet at 1150 ms) plus a secondary stability check on F3 IL 362. Every configuration shared the exact same input, wavelet, Stage 4C warm start, optimizer, seed, and evaluation masks, and the reference run A5 matched unmodified Stage 5 v2 bit-for-bit ($\max|\mathrm{diff}|$ = 0.0). Table \ref{tab:tab_7_11} and Figure \ref{fig:fig_ablation} display the results.
+
+\begin{table}[htbp]
+\centering
+\caption{Seven-configuration MAP loss ablation on Marmousi2 M-B (Full\_\allowbreak{}SubSeafloor, 12 dB, known stationary wavelet) with secondary F3 IL 362 stability check (collar RMS). Reference noise floor is 0.2418.}
+\label{tab:tab_7_11}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.182\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\raggedleft\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.173\textwidth}@{}}
+\toprule
+Config & Refl. r & MAE (dim) & NRMSE & Rec. NRMSE & Clean NRMSE & FP/\allowbreak{}tr & F3 Collar (top/\allowbreak{}bot) \\
+\midrule
+A1 Data-only & 0.5337 & 0.007112 & 0.8772 & 0.1322 & 0.2155 & 16.981 & 0.939 /\allowbreak{} 1.874 \\
+A2 Data + Prior & 0.6404 & 0.004351 & 0.7693 & 0.2283 & 0.2206 & 2.612 & 0.290 /\allowbreak{} 1.402 \\
+A3 + Cauchy & 0.6449 & 0.004179 & 0.7662 & 0.2315 & 0.2185 & 2.583 & 0.260 /\allowbreak{} 1.379 \\
+A4 + $\mathrm{TV}_x$ & 0.6448 & 0.004064 & 0.7669 & 0.2423 & 0.2123 & 2.356 & 0.252 /\allowbreak{} 1.361 \\
+A5 Full MAP (ref.) & 0.6448 & 0.004064 & 0.7669 & 0.2423 & 0.2123 & 2.356 & 0.235 /\allowbreak{} 1.261 \\
+B1 L1 sparsity & 0.6535 & 0.003725 & 0.7619 & 0.2551 & 0.2149 & 2.161 & 0.171 /\allowbreak{} 1.156 \\
+B2 L1 data & 0.6406 & 0.004249 & 0.7702 & 0.2442 & 0.2379 & 2.234 & 0.234 /\allowbreak{} 1.283 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth,height=0.72\textheight,keepaspectratio]{fig_ablation.jpg}
+\caption{Seven-configuration MAP loss ablation (A1-A5, B1, B2) on Marmousi2 M-B (12 dB) comparing reflectivity correlation, MAE, NRMSE, amplitude ratio, ACF FWHM, and false peaks per trace.}
+\label{fig:fig_ablation}
+\end{figure}
+Each term in the MAP objective displays a distinct, measurable effect. Removing the U-Net prior (A1 data-only) causes severe noise overfitting: reconstruction NRMSE falls to 0.1322, nearly half the Morozov noise floor of 0.2418, degrading reflectivity correlation from the 0.6146 warm start down to 0.5337 and inflating false peaks to 16.981 per trace (52.8\% false discovery rate). Adding the neural prior (A2) accounts for the largest single jump (+0.1067 correlation to 0.6404, 38.8\% lower MAE, and 84.6\% fewer false peaks). Adding Cauchy sparsity (A3) lifts correlation to 0.6449 and trims background MAE by 6.3\% without damping bright reflectors. Adding lateral TV (A4) trades a negligible -0.0001 correlation for higher lateral correlation (0.6595 to 0.6800), higher fault-core correlation (0.6295 to 0.6385), fewer false peaks (2.583 to 2.356), and the lowest clean-seismic NRMSE (0.2123). Tapered-edge temporal TV (A5) leaves all interior metrics identical to A4 while lowering bottom-ramp vertical oscillation $|\Delta_t R|$ by 26.5\% on M-B and reducing F3 collar RMS by 6.6\% (top) and 7.3\% (bottom).
+
+Two comparative controls give extra insight. Fixed-weight L1 sparsity (B1, lambda = 0.15) reaches the highest global correlation (0.6535), lowest MAE (0.003725), and fewest false peaks (2.161). However, at the same weight of 0.15, the L1 derivative is strictly larger than the Cauchy derivative everywhere (2.86x at R = 0.35, 122.5x at R = 30.0, and 166.7x near zero at R = 0.003), which suppresses more of the 92\% near-zero background while reducing strong-reflector amplitude ratio (0.4097 vs 0.4174) and dropping 253 true peaks. L1 data loss (B2) slightly trails L2 (r = 0.6406 vs 0.6448, clean NRMSE 0.2379 vs 0.2123), which agrees with L2 being optimal for Gaussian noise. Because no impulsive spikes were injected into M-B, B2's non-Gaussian robustness remains untested here.
+
+\chapter{Discussion}
+\section{Synthetic Ground Truth Versus Real Field Validation}
+Table \ref{tab:tab_8_1} brings synthetic and field evidence together while respecting the fundamental difference between them. Synthetic tracks compare directly against exact reflectivity spikes or noise-free seismic, whereas F3 validation can only compare against four uncertain well ties and structural self-consistency. Reading them side by side shows a very consistent trend: the largest gains over the frozen U-Net appear whenever there is a domain gap (Track B, Marmousi2 M-B) or a wavelet/\allowbreak{}attenuation mismatch (M-B and M-C with Hybrid-Q), while in-domain Track A shows smaller gains because the neural prior already captures most of the recoverable signal.
+
+\begin{table}[htbp]
+\centering
+\caption{Side-by-side comparison of synthetic ground-truth validation and real F3 validation. Synthetic tests compare against known true reflectivity or clean target seismic, whereas F3 tests rely on uncertain well ties.}
+\label{tab:tab_8_1}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedleft\arraybackslash}p{0.163\textwidth}>{\raggedleft\arraybackslash}p{0.173\textwidth}>{\raggedleft\arraybackslash}p{0.173\textwidth}>{\raggedleft\arraybackslash}p{0.202\textwidth}@{}}
+\toprule
+Dimension & Track A (In-Dom.) & Track B (Cross-Dom.) & Marmousi2 M-B & Real F3 IL 362 /\allowbreak{} 4 Wells \\
+\midrule
+Frozen U-Net r & 0.7116 (vs R) & 0.4708 (vs R) & 0.6146 (vs R) & 0.3616 (TDR-B) \\
+Stage 5 v2 r & 0.7155 /\allowbreak{} 0.7046 & 0.5376 /\allowbreak{} 0.5185 & 0.6448 (HQ: 0.6648) & 0.3948 (S1) /\allowbreak{} 0.3763 (S2) \\
+BB /\allowbreak{} Recon. NRMSE & 0.4727 /\allowbreak{} 0.2886 & 0.5385 /\allowbreak{} 0.1929 & 0.5470 /\allowbreak{} 0.2423 & 0.2946 (S1) /\allowbreak{} 0.1430 (S2) \\
+60-95 Hz coherence & 0.704 $\to$ 0.721 & 0.472 $\to$ 0.515 & 0.701 $\to$ 0.722 & 0.231 $\to$ 0.305 (S1) \\
+Thin-bed separation & 16 $\to$ 12 ms (S1) & improved F1 & 12 ms same: 37.5/\allowbreak{}87.5\% & 12 ms (S1) /\allowbreak{} 8 ms (S2) syn. \\
+Amp. preservation & 0.746 (vs clean) & 0.624 (vs clean) & 0.579 (RMS R) & 0.992 (>5 RMS bright) \\
+Ground-truth type & Exact R \& clean S & Exact R \& clean S & Exact elastic R & Uncertain well tie only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Why Correlation Near 0.64 on Marmousi2 Does Not Mean Failure}
+A natural question when looking at Table \ref{tab:tab_7_10} is why a raw reflectivity correlation of 0.6448 against true Marmousi2 spikes looks modest compared with seismic image correlations near 0.90. Computing a simple spectral ceiling on the exact same M-B Full\_\allowbreak{}SubSeafloor window answers this directly. If we take the true noiseless reflectivity series and apply a zero-phase 55 Hz low-pass filter (an oracle with zero noise and perfect knowledge of the subsurface below 55 Hz), its correlation against the full 250 Hz spike series is only 0.6185. A 75 Hz oracle reaches 0.7047, and even a 100 Hz oracle reaches 0.7856.
+
+Stage 5 v2 (r = 0.6448) therefore exceeds the noiseless 55 Hz oracle because it recovers coherent reflectivity information above 55 Hz. Band-by-band correlations confirm this: 0.9317 in 15-55 Hz, 0.7537 in 55-80 Hz, 0.6822 in 80-100 Hz, and 0.5756 in 100-150 Hz, dropping to 0.1145 only in the unobservable 150-240 Hz band where the seismic wavelet contains essentially no signal. Most of the remaining correlation gap reflects the physical missing-frequency null space of band-limited seismic, not a breakdown of the solver.
+
+\section{Why the U-Net Prior Dominates Over Purely Classical Inversion}
+Both the Marmousi2 benchmark (Classical r = 0.3241 vs A5 r = 0.6448) and the loss ablation (A1 data-only r = 0.5337 vs A2 data+prior r = 0.6404) highlight the same practical lesson. Without a strong learned structural prior, fitting a band-limited convolutional operator to noisy traces is severely underdetermined: the solver puts noise energy into missing high and low frequencies, generating false spikes across every trace. The frozen U-Net provides multi-scale lateral context across 128 x 128 patches that simple pointwise Cauchy or single-sample TV penalties cannot express, steering the MAP solver out of noisy local minima while the data term corrects wavelet mismatch and amplitude drift.
+
+\section{Why Stationary Stage 5 v2 Remains Default on F3 Over Hybrid-Q}
+At first glance, the strong Marmousi2 M-B gains from Hybrid-Q might suggest replacing stationary Stage 5 v2 on F3 immediately. Our field results caution against doing that prematurely. On Marmousi2, the shallow base wavelet matches the true source spectrum cleanly, so applying Q = 70 below 1500 ms moves the modeled wavelet straight toward the true deep spectrum. On F3, PG-Well already starts slightly low-frequency relative to the observed deep seismic centroid (38.1 Hz vs 36.1 Hz observed deep). Multiplying PG-Well by $Q_{\mathrm{eff}}$ = 85.2 pushes the deep model wavelet down to 27.2 Hz, creating an artificial mismatch that increases deep forward NRMSE and weakens broadband well ties. Fixing the base-wavelet spectral estimate should come before enabling full-strength Q compensation on F3.
+
+\chapter{Limitations and Future Work}
+\section{Verified Data and Methodological Limitations}
+An honest project report must state clearly what the current data and implementation cannot prove. The main verified limitations are:
+
+\begin{itemize}
+\item Provisional field polarity and phase: raw F3 SEG-Y polarity headers are unset (0), the water bottom is muted above roughly 52 ms, three of four wells lack caliper logs, no raw VSP waveforms exist, and F03-4 has an unresolved 4.1 m KB datum conflict.
+\item Dual TDR disagreement: OpendTect TDR (TDR-B) supports reversed polarity and consistent LOWO ties, while raw checkshot-drift TDR (TDR-A) contains large velocity jumps and weakens cross-well transfer.
+\item 1D normal-incidence modeling: pre-stack AVO effects, multiples, converted waves, and steep-dip migration noise are unmodeled, as reflected by the lower score inside the Kirchhoff PreSTM fault core (r = 0.1899).
+\item 2D inline processing: the 3D F3 sub-volume (IL 352-372) was processed inline by inline; although crossline continuity stayed strong, true 3D spatial regularization was not run across all 651 inlines.
+\item Fixed-weight sparsity comparison: in the loss ablation, L1 sparsity (B1) beat Cauchy (A5) on global correlation mainly because weight 0.15 penalizes L1 far more strongly than Cauchy; a matched-strength Pareto sweep has not yet been executed.
+\item Limited fault-stick and horizon truth on F3: no interpreted 3D horizon grids or fault sticks are stored in the project, so structural checks rely on quantitative dip, semblance, and edge-contrast attributes rather than manual interpreter picks.
+\end{itemize}
+\section{Practical Future Improvements}
+Five concrete extensions follow directly from the gaps found in this study, ordered by scientific priority:
+
+\begin{itemize}
+\item Matched-strength Cauchy vs L1 Pareto sweep and hybrid sparsity testing on Marmousi2 and F3 to check whether a re-weighted Cauchy penalty captures B1's background cleanup without losing bright-reflector peak recall.
+\item Joint spectral calibration of the base F3 wavelet and Q(t) profile so that Hybrid-Q does not over-attenuate the deep section past the observed 36.1 Hz deep centroid.
+\item Wavelet-conditioned neural priors using lightweight FiLM layers \cite{perez2018} trained across randomized phases, bandwidths, and polarities so the initial prior adapts directly to each scenario wavelet instead of relying only on post-hoc sign alignment.
+\item Full 3D volume execution and 3D anisotropic structure-oriented regularization (dip-guided TV) across the complete 651 x 951 F3 grid, paired with multi-GPU or chunked deployment once runtime is scaled up.
+\item Extension to pre-stack angle gathers or open multi-well datasets with verified VSPs and caliper logs, plus impulsive-noise testing to benchmark L1 versus Huber versus L2 data likelihoods fairly.
+\end{itemize}
+\chapter{Conclusion}
+\section{Summary of Findings}
+We designed, debugged, and rigorously validated a hybrid seismic resolution enhancement workflow that combines an offline synthetic-trained U-Net prior (UNetSmall, frozen read-only after epoch 22 with validation r = 0.6688 and held-out test r = 0.6272) with a self-supervised physics-guided MAP inversion solver on real F3 field data. By enforcing wavelet forward physics, propagating seven wavelet scenarios, removing edge-slicing and amplitude-clipping bugs, and keeping sparse reflectivity strictly separate from Nyquist-bounded enhanced seismic, the framework avoids common failure modes seen in purely synthetic deep-learning models.
+
+Across controlled and independent tests, the main conclusions hold consistently. First, on synthetic thin-bed benchmarks, minimum resolvable separation improves from 16 ms to 12 ms (PG-Well) and 12 ms to 8 ms (PG-Stat), with sharp false-peak reduction and cross-domain Track B reflectivity correlation rising from 0.4708 to 0.5376. Second, on real F3 data, PG-Well lifts four-well OpendTect-TDR correlation from 0.3758 to 0.3948 (0.3914 blind LOWO), raises 60-95 Hz coherence from 0.2436 to 0.3047, preserves bright anomalies above 5 times RMS at 0.992 amplitude ratio, improves 3D crossline continuity across IL 352-372, keeps zero energy above 125 Hz, and cleanly flags wrong polarity via 0.01\% mask coverage. Third, on the unseen elastic Marmousi2 Q = 70 benchmark, the framework clearly beats classical sparse deconvolution (0.6448 vs 0.3241), and the optional Hybrid-Q branch raises reflectivity correlation to 0.6648 and deep 12 ms same-polarity resolution to 87.5\%. Because Hybrid-Q increases deep misfit on F3 due to base-wavelet spectral mismatch, stationary Stage 5 v2 remains our recommended production model for F3.
+
+Finally, the seven-configuration MAP loss ablation confirms that the frozen U-Net prior supplies the largest stabilizing benefit, stopping the data-only solver from fitting noise below the Morozov floor while Cauchy sparsity, lateral TV, and tapered-edge temporal TV each perform their intended physical roles. Taken together, the results show that combining modest, frozen neural priors with honest wavelet physics and uncertainty quantification offers a practical and reproducible path for post-stack seismic resolution enhancement.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{widess1973} M. B. Widess, ``How thin is a thin bed?,'' \textit{Geophysics}, vol. 38, no. 6, pp. 1176-1180, 1973.
+\bibitem{kallweit1982} R. S. Kallweit and L. C. Wood, ``The limits of resolution of zero-phase wavelets,'' \textit{Geophysics}, vol. 47, no. 7, pp. 1035-1046, 1982.
+\bibitem{robinson1980} E. A. Robinson and S. Treitel, ``Geophysical Signal Analysis,'' \textit{Prentice-Hall}, Englewood Cliffs, NJ, 1980.
+\bibitem{sacchi1997} M. D. Sacchi, ``Reweighting strategies in seismic deconvolution,'' \textit{Geophysical Journal International}, vol. 129, no. 3, pp. 651-656, 1997.
+\bibitem{walden1998} A. T. Walden and R. E. White, ``Seismic wavelet estimation: a frequency domain solution to a geophysical noisy input-output problem,'' \textit{IEEE Transactions on Geoscience and Remote Sensing}, vol. 36, no. 1, pp. 287-297, 1998.
+\bibitem{white2003} R. E. White and R. Simm, ``Tutorial: Good practice in well ties,'' \textit{First Break}, vol. 21, no. 10, pp. 75-83, 2003.
+\bibitem{kolsky1956} H. Kolsky, ``The propagation of stress pulses in viscoelastic solids,'' \textit{Philosophical Magazine}, vol. 1, no. 8, pp. 693-710, 1956.
+\bibitem{futterman1962} W. I. Futterman, ``Dispersive body waves,'' \textit{Journal of Geophysical Research}, vol. 67, no. 13, pp. 5279-5291, 1962.
+\bibitem{kjartansson1979} E. Kjartansson, ``Constant Q-wave propagation and attenuation,'' \textit{Journal of Geophysical Research: Solid Earth}, vol. 84, no. B9, pp. 4737-4748, 1979.
+\bibitem{wang2006} Y. Wang, ``Inverse Q-filter for seismic resolution enhancement,'' \textit{Geophysics}, vol. 71, no. 3, pp. V51-V60, 2006.
+\bibitem{velis2008} D. R. Velis, ``Stochastic sparse-spike deconvolution,'' \textit{Geophysics}, vol. 73, no. 1, pp. R1-R9, 2008.
+\bibitem{rudin1992} L. I. Rudin, S. Osher, and E. Fatemi, ``Nonlinear total variation based noise removal algorithms,'' \textit{Physica D: Nonlinear Phenomena}, vol. 60, no. 1-4, pp. 259-268, 1992.
+\bibitem{venkatakrishnan2013} S. V. Venkatakrishnan, C. A. Bouman, and B. Wohlberg, ``Plug-and-Play priors for model based reconstruction,'' \textit{in Proc. IEEE GlobalSIP}, pp. 945-948, 2013.
+\bibitem{romano2017} Y. Romano, M. Elad, and P. Milanfar, ``The little engine that could: Regularization by Denoising (RED),'' \textit{SIAM Journal on Imaging Sciences}, vol. 10, no. 4, pp. 1804-1844, 2017.
+\bibitem{ronneberger2015} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' \textit{in Proc. MICCAI}, pp. 234-241, 2015.
+\bibitem{perez2018} E. Perez, F. Strub, H. de Vries, V. Dumoulin, and A. Courville, ``FiLM: Visual reasoning with a general conditioning layer,'' \textit{in Proc. AAAI}, pp. 3942-3951, 2018.
+\bibitem{wu2019} X. Wu, L. Liang, Y. Shi, and S. Fomel, ``FaultSeg3D: Using synthetic data sets to train an end-to-end convolutional neural network for 3D seismic fault segmentation,'' \textit{Geophysics}, vol. 84, no. 3, pp. IM35-IM45, 2019.
+\bibitem{wu2020} X. Wu, Z. Geng, Y. Shi, N. Pham, S. Fomel, and G. Caumon, ``Building realistic structure models to train convolutional neural networks for seismic structural interpretation,'' \textit{Geophysics}, vol. 85, no. 4, pp. WA27-WA39, 2020.
+\bibitem{martin2006} G. S. Martin, R. Wiley, and K. J. Marfurt, ``Marmousi2: An elastic upgrade for Marmousi,'' \textit{The Leading Edge}, vol. 25, no. 2, pp. 156-166, 2006. (CC BY 4.0 dataset).
+\bibitem{f3dataset} dGB Earth Sciences, ``Netherlands Offshore F3 Block -- Open Seismic Repository,'' \textit{https://terranubis.com/datainfo/F3-Demo-2020}, 2020/2023.
+\end{thebibliography}
+\appendix
+\chapter{Reproducibility, Data Paths, and Integrity Checks}
+\section{Software Environment and Execution Determinism}
+All core seismic processing, neural inference, and MAP optimization experiments run deterministically (random seed 42) inside the repository Python environment (Python 3.11.16, NumPy 2.4.6, SciPy 1.17.1, PyTorch 2.14.1+cpu, segyio 1.9.14, Matplotlib 3.11.2, and Pandas 3.0.6) on Linux. Because no CUDA GPU is required, every evaluation figure and table can be reproduced on a standard workstation CPU. Twenty protected raw datasets, checkpoints, and validated stage scripts are tracked by SHA-256 digests in notebooks/\allowbreak{}stage6\_\allowbreak{}synthetic\_\allowbreak{}validation/\allowbreak{}manifests/\allowbreak{}protected\_\allowbreak{}files\_\allowbreak{}sha256\_\allowbreak{}before.json and remained unmodified (20/\allowbreak{}20 intact) across all post-Stage-5 experiments.
+
+\section{Authoritative Repository Layout}
+Table \ref{tab:tab_a_1} lists the main folders, scripts, checkpoints, and frozen archives referenced throughout this report. Earlier exploratory notebooks are preserved in archive folders rather than deleted, and the original December 13, 2026 report remains untouched inside reports/\allowbreak{}Final\_\allowbreak{}Project\_\allowbreak{}Report/\allowbreak{}.
+
+\begin{table}[htbp]
+\centering
+\caption{Authoritative repository paths and integrity status for the frozen checkpoints, datasets, scripts, and experiment folders referenced in this report.}
+\label{tab:tab_a_1}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.211\textwidth}>{\raggedright\arraybackslash}p{0.422\textwidth}>{\raggedright\arraybackslash}p{0.326\textwidth}@{}}
+\toprule
+Asset /\allowbreak{} Stage & Repository Path & Verification /\allowbreak{} Notes \\
+\midrule
+Raw F3 SEG-Y & data/\allowbreak{}f3/\allowbreak{}raw/\allowbreak{}Seismic\_\allowbreak{}data.sgy & Read-only; 666.62 MB; format code 3 (int16) \\
+Synthetic generator & notebooks/\allowbreak{}stage-1-synthetic-data/\allowbreak{}seismic\_\allowbreak{}synth.py & RGT + Q forward model; deterministic seeds \\
+Frozen UNetSmall & notebooks/\allowbreak{}outputs/\allowbreak{}stage4c/\allowbreak{}unet\_\allowbreak{}4c\_\allowbreak{}best.pt & SHA-256 a69f2d108ffb29bb...; 483,153 params \\
+Wavelet calibration & notebooks/\allowbreak{}audit/\allowbreak{}wavelet\_\allowbreak{}calibration/\allowbreak{} & 4-well audit, LOWO LSQ and ACF wavelets \\
+Stage 5 v2 solver & notebooks/\allowbreak{}stage5/\allowbreak{}corrected\_\allowbreak{}validation/\allowbreak{}scripts/\allowbreak{}physics\_\allowbreak{}guided\_\allowbreak{}model\_\allowbreak{}v2.py & Full-domain reg., edge $\mathrm{TV}_t$, no\_\allowbreak{}clip \\
+Hybrid-Q module & notebooks/\allowbreak{}stage5\_\allowbreak{}nonstationary/\allowbreak{} & E4-OneSided; 10/\allowbreak{}10 unit tests passed \\
+F3 Stage 6 suite & notebooks/\allowbreak{}stage6\_\allowbreak{}final/\allowbreak{} & 32-IL cube, 12 figures, 24-test falsification \\
+Synthetic validation & notebooks/\allowbreak{}stage6\_\allowbreak{}synthetic\_\allowbreak{}validation/\allowbreak{} & 90 models + 1,120 thin-bed tests, 6 figures \\
+Marmousi2 study & notebooks/\allowbreak{}stage6\_\allowbreak{}marmousi\_\allowbreak{}benchmark/\allowbreak{} \& \_\allowbreak{}resolution\_\allowbreak{}study/\allowbreak{} & Track M1 (12/\allowbreak{}15/\allowbreak{}6 dB) and Track M2 UH volumes \\
+MAP ablation study & MAP\_\allowbreak{}ABLATION\_\allowbreak{}STUDY\_\allowbreak{}2026/\allowbreak{} & 7 configs (A1-A5, B1, B2); 20/\allowbreak{}20 SHA-256 intact \\
+Original report (frozen) & reports/\allowbreak{}Final\_\allowbreak{}Project\_\allowbreak{}Report/\allowbreak{} & Dec 13, 2026 draft preserved unmodified \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Key Stage 5 v2 Default Parameters}
+For quick verification, the locked production defaults in physics\_\allowbreak{}guided\_\allowbreak{}model\_\allowbreak{}v2.py are: patch size 128 x 128 with stride 64 and Hann floor 0.05; global F3 survey RMS constant 2482.72 with unclipped input scaling (no\_\allowbreak{}clip); wavelet length 61 samples (c = 30, 2 ms grid, unit mean amplitude over 15-55 Hz); target broadband Ormsby wavelet 6-12-78-96 Hz; Adam optimizer (lr = 0.04, betas = (0.9, 0.999), 110 iterations, warm start R = $R_p$); loss weights $\lambda_{\mathrm{data}}$ = 1.0, $\lambda_{\mathrm{prior}}$ = 0.35, $\lambda_{\mathrm{sparse}}$ = 0.15 (Cauchy $\sigma_s$ = 0.35), $\lambda_{\mathrm{TV}_x}$ = 0.08, $\lambda_{\mathrm{TV}_t}$ = 0.25 (edge-only, $\varepsilon_{\mathrm{tv}}$ = 1e-4); and data cosine taper ramp = 16 samples.
+
+\end{document}

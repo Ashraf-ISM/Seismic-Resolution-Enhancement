@@ -1,0 +1,22 @@
+{
+  "evaluation": "exact trace-wise thin-bed interface geometry",
+  "prediction_source": "previously saved full-section predictions; no retraining",
+  "search_radius_samples": 2,
+  "success_tolerance_samples": 1.0,
+  "thin_bed_sections": 24,
+  "thin_bed_spacings_samples": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "trace_records": 12288,
+  "outputs": [
+    "exact_geometry_trace_metrics.csv",
+    "exact_geometry_section_metrics.csv",
+    "exact_geometry_spacing_summary.csv"
+  ],
+  "interpretation_limit": "Synthetic benchmark only. Local event picking within a fixed window is a diagnostic and does not establish field-seismic or blind-well performance."
+}

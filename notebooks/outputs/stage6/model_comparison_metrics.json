@@ -1,0 +1,26 @@
+{
+  "Stage 4 supervised U-Net": {
+    "MAE_normalized": 0.00972014939976963,
+    "RMSE_normalized": 0.1039504210640774,
+    "RMSE_to_MAE_ratio": 10.694323388336095,
+    "Correlation": 0.6450980899943498,
+    "MAE_original_reflectivity_scale": 0.0005881558317762351,
+    "RMSE_original_reflectivity_scale": 0.00628992866775086,
+    "Error_abs_p95": 0.0006343627872411157,
+    "Error_abs_p99": 0.1942918248402569,
+    "Error_abs_max": 3.5883994102478027,
+    "SSIM_mean_patch": 0.8467001896167963
+  },
+  "Stage 5 physics-guided U-Net": {
+    "MAE_normalized": 0.008803235568078334,
+    "RMSE_normalized": 0.10116218045402348,
+    "RMSE_to_MAE_ratio": 11.491477158790408,
+    "Correlation": 0.6688525524035995,
+    "MAE_original_reflectivity_scale": 0.0005326743576583259,
+    "RMSE_original_reflectivity_scale": 0.006121215214104005,
+    "Error_abs_p95": 0.0002667185035534203,
+    "Error_abs_p99": 0.1449618501529041,
+    "Error_abs_max": 3.4261887073516846,
+    "SSIM_mean_patch": 0.8567453143269648
+  }
+}

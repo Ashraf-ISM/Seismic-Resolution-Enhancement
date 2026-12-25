@@ -1,0 +1,40 @@
+{
+  "research_question": "Does section-wavelet physics guidance improve reflectivity recovery and thin-bed resolution?",
+  "dataset": "Corrected Stage 6.4.1 synthetic dataset",
+  "train_sections": 72,
+  "validation_sections": 18,
+  "ordinary_test_sections": 6,
+  "thin_bed_test_sections": 24,
+  "thin_bed_spacings_samples": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "normalization_fit": "training sections only",
+  "physics_operator": "section-specific wavelet convolution; central patch samples only",
+  "ordinary_test_patch_metrics": [
+    {
+      "model": "supervised",
+      "MAE_norm": 0.01591498963534832,
+      "RMSE_norm": 0.07826156169176102,
+      "Correlation": 0.8306616844067551,
+      "Amplitude_ratio_P99": 0.9720545411109924,
+      "Pred_abs_P99": 0.7876499891281128,
+      "Target_abs_P99": 0.8102940320968628
+    },
+    {
+      "model": "physics_guided",
+      "MAE_norm": 0.017116473987698555,
+      "RMSE_norm": 0.08193095028400421,
+      "Correlation": 0.8068001513821718,
+      "Amplitude_ratio_P99": 0.9166049361228943,
+      "Pred_abs_P99": 0.7427195310592651,
+      "Target_abs_P99": 0.8102940320968628
+    }
+  ],
+  "thin_bed_section_metrics_csv": "thin_bed_section_metrics.csv",
+  "scientific_limit": "Synthetic benchmark only; field seismic and blind-well validation remain necessary."
+}

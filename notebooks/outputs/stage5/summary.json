@@ -1,0 +1,13 @@
+{
+  "stage": 5,
+  "model": "U-Net + stationary forward operator",
+  "best_validation_total_loss": 0.014355670325655155,
+  "test_metrics": {
+    "reflectivity_mae_normalized": 0.008803235582678415,
+    "reflectivity_rmse_normalized": 0.10116217717553722,
+    "data_consistency_mae_normalized": 0.07542201616461315,
+    "reflectivity_mae_original_scale": 0.0005326743585417612,
+    "reflectivity_rmse_original_scale": 0.006121215015726312
+  },
+  "important_limitation": "Nominal fixed wavelet is mismatched to some Stage 3 sections; preliminary experiment only."
+}

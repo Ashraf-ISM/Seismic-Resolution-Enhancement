@@ -1,0 +1,44 @@
+{
+  "stage": "6.3",
+  "n_sections": 240,
+  "section_shape": [
+    512,
+    256
+  ],
+  "dt_seconds": 0.002,
+  "candidate_test_sections": [
+    233,
+    115,
+    61,
+    82,
+    147,
+    75
+  ],
+  "focused_error_sections": [
+    233,
+    115,
+    61,
+    82,
+    40,
+    207,
+    186,
+    38
+  ],
+  "reflectivity_formula_max_difference": 0.0,
+  "forward_model_max_difference": 0.0,
+  "noise_snr_max_abs_difference_db": 0.04722100992470146,
+  "stage3_generator_characteristics": {
+    "impedance_interfaces_rounded_to_integer_samples": true,
+    "reflectivity_formula": "(Z[i+1]-Z[i])/(Z[i+1]+Z[i])",
+    "section_specific_wavelets_saved": true,
+    "stationary_convolution": true,
+    "noise": "additive Gaussian; SNR stored per section"
+  },
+  "cautions": [
+    "The generator uses simplified piecewise-constant impedance and normal-incidence reflectivity.",
+    "Interface positions are rounded to integer time samples in the Stage 3 generator.",
+    "The forward model is stationary convolution within each section.",
+    "This audit validates internal synthetic consistency, not realism relative to field seismic.",
+    "Do not use the held-out test set to tune model hyperparameters."
+  ]
+}

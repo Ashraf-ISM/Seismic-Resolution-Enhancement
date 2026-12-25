@@ -1,0 +1,155 @@
+{
+  "experiment": "Direct pretrained Stage 4 U-Net F3 field inference (no field fine-tuning)",
+  "created_utc": "2026-11-20T17:03:31+00:00",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "pytorch": "2.14.1+cpu",
+    "cuda_available": false,
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "segyio": "unknown"
+  },
+  "model": {
+    "class_name": "UNetSmall",
+    "source_notebook": "notebooks/Stage_4_Train_UNet_Reflectivity_Prediction.ipynb",
+    "in_channels": 1,
+    "out_channels": 1,
+    "base_channels": 16,
+    "parameter_count": 483153,
+    "output_activation": null,
+    "checkpoint_path": "notebooks/outputs/stage4/unet_synthetic_best.pt",
+    "checkpoint_sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+    "checkpoint_best_val_l1": 0.00818099200395404,
+    "checkpoint_training_config": {
+      "batch_size": 8,
+      "learning_rate": 0.001,
+      "epochs_requested": 5,
+      "seed": 42
+    }
+  },
+  "input_segy": {
+    "path": "/media/ashraf/\ud835\udcd0\ud835\udce2\ud835\udcd7\ud835\udce1\ud835\udcd0\ud835\udcd51/Seismic-data/F3_Demo_2023/Rawdata/Seismic_data.sgy",
+    "size_mb": 666.62,
+    "trace_count": 600515,
+    "samples_per_trace": 462,
+    "dt_ms_binary": 4.0,
+    "dt_ms_samples": 4.0,
+    "time_start_ms": 4.0,
+    "time_end_ms": 1848.0,
+    "format_code": 3,
+    "trace_dt_us_unique": [
+      4000
+    ],
+    "trace_ns_unique": [
+      462
+    ],
+    "delay_ms_unique": [
+      4
+    ],
+    "inline_min": 100,
+    "inline_max": 750,
+    "unique_inlines": 651,
+    "crossline_min": 300,
+    "crossline_max": 1250,
+    "unique_crosslines": 951,
+    "expected_rectangular_traces": 619101,
+    "missing_traces": 18586,
+    "is_regular_rectangular_grid": false,
+    "full_inlines_count": 601,
+    "partial_inlines_count": 50
+  },
+  "selected_inline": 362,
+  "crossline_range": [
+    300,
+    1250
+  ],
+  "sampling": {
+    "f3_original_dt_s": 0.004,
+    "model_dt_s": 0.002,
+    "upsampled": true,
+    "method": "scipy.signal.resample_poly(up=2, down=1, padtype='line')",
+    "even_sample_rel_l2_diff": 0.0005174704128876328,
+    "cross_corr_peak_lag_samples": 0,
+    "frac_power_above_125hz": 2.6930970875582716e-07
+  },
+  "preprocessing": {
+    "normalization_mode": "f3_survey_abs_p99_5",
+    "stage3_saved_input_scale": 0.09299694001674652,
+    "stage3_saved_target_scale": 0.06050892919301987,
+    "used_input_scale": 9717.0,
+    "f3_survey_stats_strided": {
+      "n_sampled_traces": 6006,
+      "min": -28918.0,
+      "max": 31500.0,
+      "mean": -2.2029526233673096,
+      "std": 2483.514892578125,
+      "abs_p50": 1283.0,
+      "abs_p95": 5005.0,
+      "abs_p99": 7992.0,
+      "abs_p99_5": 9717.0,
+      "abs_p99_9": 14984.228515625
+    },
+    "clip_range": [
+      -3.0,
+      3.0
+    ],
+    "literal_stage3_scale_active_clip_fraction": 1.0,
+    "used_scale_clip_fraction": 0.0
+  },
+  "tiling": {
+    "patch_size": 128,
+    "stride": 64,
+    "overlap_fraction": 0.5,
+    "n_tiles": 196,
+    "t_origins": [
+      0,
+      64,
+      128,
+      192,
+      256,
+      320,
+      384,
+      448,
+      512,
+      576,
+      640,
+      704,
+      768,
+      795
+    ],
+    "x_origins": [
+      0,
+      64,
+      128,
+      192,
+      256,
+      320,
+      384,
+      448,
+      512,
+      576,
+      640,
+      704,
+      768,
+      823
+    ],
+    "blend_mode": "hann_tapered",
+    "taper_floor": 0.05,
+    "min_weight": 0.0024999999441206455,
+    "max_weight": 2.1577136516571045,
+    "hann_vs_uniform_rmse": 0.014964123256504536,
+    "hann_vs_uniform_max_abs": 0.7608311176300049,
+    "inference_seconds": 7.25
+  },
+  "output_files": {
+    "predicted_reflectivity_norm_npy": "f3_il362_predicted_reflectivity_norm.npy",
+    "predicted_reflectivity_stage3_scale_npy": "f3_il362_predicted_reflectivity_stage3_scale.npy",
+    "seismic_npz": "f3_il362_seismic.npz",
+    "per_trace_qc_csv": "f3_il362_per_trace_qc.csv",
+    "qc_statistics_json": "qc_statistics.json"
+  }
+}

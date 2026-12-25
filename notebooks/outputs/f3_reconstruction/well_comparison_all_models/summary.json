@@ -1,0 +1,41 @@
+{
+ "pooled": {
+  "4B best_signed": {
+   "mean_corr_band": -0.0321,
+   "min_corr_band": -0.1551,
+   "max_corr_band": 0.0397,
+   "n_wells_p_lt_0p05": 0,
+   "mean_hit_rate": 0.5245,
+   "mean_hit_null": 0.4941,
+   "mean_in_sample_corr": 0.7668
+  },
+  "4C (F3-like synthetic)": {
+   "mean_corr_band": -0.0535,
+   "min_corr_band": -0.2432,
+   "max_corr_band": 0.0564,
+   "n_wells_p_lt_0p05": 0,
+   "mean_hit_rate": 0.3811,
+   "mean_hit_null": 0.3001,
+   "mean_in_sample_corr": 0.9066
+  },
+  "6.4.1 (40 ep)": {
+   "mean_corr_band": -0.0268,
+   "min_corr_band": -0.1706,
+   "max_corr_band": 0.0575,
+   "n_wells_p_lt_0p05": 0,
+   "mean_hit_rate": 0.562,
+   "mean_hit_null": 0.4964,
+   "mean_in_sample_corr": 0.7671
+  },
+  "Stage 4 (collapsed)": {
+   "mean_corr_band": 0.004,
+   "min_corr_band": -0.0587,
+   "max_corr_band": 0.115,
+   "n_wells_p_lt_0p05": 0,
+   "mean_hit_rate": 0.6106,
+   "mean_hit_null": 0.531,
+   "mean_in_sample_corr": 0.6382
+  }
+ },
+ "note": "provisional wavelet, polarity unresolved, no well passes the calibration gate"
+}

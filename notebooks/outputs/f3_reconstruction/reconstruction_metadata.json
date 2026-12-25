@@ -1,0 +1,406 @@
+{
+  "created": "2026-12-12T14:00:49",
+  "notebook": "notebooks/unet-on-f3/F3_Before_After_Seismic_Reconstruction_and_Validation.ipynb",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "segyio": "unknown",
+    "pytorch": "2.14.1+cpu",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "seed": 42,
+  "inline": 362,
+  "crossline_range": [
+    300,
+    1250
+  ],
+  "segy": {
+    "path": "/home/ashraf/Desktop/seismic_resolution_enhance/data/f3/raw/Seismic_data.sgy",
+    "size_mb": 666.62,
+    "trace_count": 600515,
+    "samples_per_trace": 462,
+    "dt_ms_binary": 4.0,
+    "dt_ms_samples": 4.0,
+    "time_start_ms": 4.0,
+    "time_end_ms": 1848.0,
+    "delay_ms_unique": [
+      4
+    ],
+    "format_code": 3,
+    "inline_range": [
+      100,
+      750
+    ],
+    "crossline_range": [
+      300,
+      1250
+    ],
+    "unique_inlines": 651,
+    "unique_crosslines": 951,
+    "expected_rectangular_traces": 619101,
+    "missing_traces": 18586,
+    "is_regular_grid": false
+  },
+  "sampling": {
+    "original_dt_ms": 4.0,
+    "model_dt_ms": 2.0,
+    "method": "scipy.signal.resample_poly(up=2, down=1, padtype='line')",
+    "rel_even_l2_diff": 0.0005174704128876328,
+    "power_fraction_above_125hz": 2.6930968033411773e-07,
+    "nyquist_original_hz": 125.0
+  },
+  "normalization": {
+    "rule": "x_norm = clip(S_2ms / survey_scale, -3, 3); one global constant; no per-trace/per-patch normalization",
+    "survey_scale": 9717.0,
+    "stage3_input_scale": 0.09299694001674652,
+    "stage3_target_scale": 0.06050892919301987
+  },
+  "checkpoints": {
+    "stage4": {
+      "label": "Stage 4 baseline",
+      "role": "BASELINE (known negative-reflector suppression)",
+      "checkpoint": "notebooks/outputs/stage4/unet_synthetic_best.pt",
+      "sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+      "params": 483153,
+      "base_channels": 16,
+      "input_scale": 0.09299694001674652,
+      "target_scale": 0.06050892919301987,
+      "clip": [
+        -3.0,
+        3.0
+      ],
+      "dataset": "Stage 3 (outputs/stage3)",
+      "dataset_norm_json": "notebooks/outputs/stage3/normalization.json",
+      "best_val_l1": 0.00818099200395404,
+      "training_config": {
+        "batch_size": 8,
+        "learning_rate": 0.001,
+        "epochs_requested": 5,
+        "seed": 42
+      },
+      "ckpt_keys": [
+        "base_channels",
+        "best_validation_l1",
+        "normalization",
+        "training_config"
+      ],
+      "max_diff_vs_saved_synthetic_predictions": 0.0,
+      "output_activation": null
+    },
+    "s641": {
+      "label": "6.4.1 (40 ep) comparison",
+      "role": "ALTERNATIVE for comparison only (provenance audited; not validated on F3)",
+      "checkpoint": "notebooks/outputs/stage4_upgraded/unet_stage6_4_1_best.pt",
+      "sha256": "60260f6999038b045df4d5b2333a873d5f6b5b520056e81b7973b55978c06083",
+      "params": 483153,
+      "base_channels": 16,
+      "input_scale": 0.08647077530622482,
+      "target_scale": 0.05210491642355919,
+      "clip": [
+        -3.0,
+        3.0
+      ],
+      "dataset": "Stage 6.4.1 corrected dataset",
+      "dataset_norm_json": "notebooks/outputs/stage6_4_1/corrected_dataset/normalization.json",
+      "best_val_l1": 0.016993144467946083,
+      "training_config": {
+        "batch_size": 8,
+        "learning_rate": 0.0005,
+        "epochs_requested": 40,
+        "patience": 8,
+        "weight_decay": 1e-05,
+        "loss": "L1",
+        "seed": 42
+      },
+      "ckpt_keys": [
+        "base_channels",
+        "input_channels",
+        "output_channels",
+        "best_validation_l1",
+        "best_epoch",
+        "normalization",
+        "training_config"
+      ],
+      "max_diff_vs_saved_synthetic_predictions": 0.0,
+      "output_activation": null
+    }
+  },
+  "inference": {
+    "target_inline": 362,
+    "patch_size": 128,
+    "stride": 64,
+    "blend_mode": "hann_tapered",
+    "taper_floor": 0.05,
+    "model_dt_s": 0.002,
+    "f3_expected_dt_s": 0.004,
+    "resample_padtype": "line",
+    "survey_scale_trace_stride": 100,
+    "clip_lo": -3.0,
+    "clip_hi": 3.0,
+    "batch_size": 16,
+    "zoom_time_ms": [
+      700.0,
+      1300.0
+    ],
+    "zoom_xl": [
+      310,
+      560
+    ],
+    "f02_1_xl": 336,
+    "n_tiles": 196,
+    "weight_map_min": 0.0024999999441206455,
+    "weight_map_max": 2.1577136516571045,
+    "seam_rmse": 0.014964123256504536,
+    "baseline_reproduction_max_abs_diff": 0.0
+  },
+  "wavelet": {
+    "source": "wavelets/wavelet_statistical_F3.npz (survey-wide statistical zero-phase), band-limited interpolation 4 ms -> 2 ms",
+    "calibration_status": "B - PROVISIONAL statistical zero-phase wavelet; NOT calibrated; phase assumed; polarity not established",
+    "calibrated": false,
+    "metrics_2ms": {
+      "peak_freq_hz": 58.349609375,
+      "centroid_freq_hz": 45.337111578822025,
+      "rms_bandwidth_hz": 17.58773560167483,
+      "band_lo_m6dB": 12.5732421875,
+      "band_hi_m6dB": 73.486328125,
+      "bandwidth_m6dB": 60.9130859375,
+      "band_lo_m10dB": 5.615234375,
+      "band_hi_m10dB": 78.7353515625,
+      "bandwidth_m10dB": 73.1201171875,
+      "mean_phase_in_m10dB_band_deg": -8.634855012841036e-16,
+      "centre_sample_sign": 1.0
+    },
+    "candidates_found": [
+      "B1 statistical, survey-wide (SELECTED, provisional)",
+      "B2 statistical at F02-1 (audited tie window)",
+      "A well-tied LS, F02-1 (cv r=0.03, UNUSABLE)",
+      "C OpenDTect stat_120 (comparison only)"
+    ],
+    "polarity_evidence": {
+      "F02-1": {
+        "r00": -0.308757252408687,
+        "p00": 0.037037037037037,
+        "best_abs_r": 0.308757252408687,
+        "polarity": "REVERSED (AI increase -> trough)",
+        "caliper": true,
+        "verdict": "NOT CALIBRATED - 5 check(s) failed, 1 unknown"
+      },
+      "F03-2": {
+        "r00": -0.0546333616492035,
+        "p00": 0.3854545454545454,
+        "best_abs_r": 0.2671349785206313,
+        "polarity": "INCONCLUSIVE (zero-phase tie not significant)",
+        "caliper": false,
+        "verdict": "NOT CALIBRATED - 11 check(s) failed, 1 unknown"
+      },
+      "F03-4": {
+        "r00": 0.004759824963787,
+        "p00": 0.9776536312849162,
+        "best_abs_r": 0.3622753754892557,
+        "polarity": "INCONCLUSIVE (zero-phase tie not significant)",
+        "caliper": false,
+        "verdict": "NOT CALIBRATED - 10 check(s) failed, 1 unknown"
+      },
+      "F06-1": {
+        "r00": 0.0528301079869825,
+        "p00": 0.5121951219512195,
+        "best_abs_r": 0.4817127111509689,
+        "polarity": "INCONCLUSIVE (zero-phase tie not significant)",
+        "caliper": false,
+        "verdict": "NOT CALIBRATED - 12 check(s) failed, 1 unknown"
+      }
+    },
+    "note": "no calibrated well-tied wavelet exists; phase assumed zero; sign not established"
+  },
+  "gains": {
+    "stage4_fitted_global": 0.8569289499382166,
+    "stage4_G_train": 0.6506550557698313,
+    "note": "fitted gain is a display/fit gain, not a validated physical calibration"
+  },
+  "qc_by_checkpoint": {
+    "stage4": {
+      "fit": {
+        "corr_global": 0.6087252196225268,
+        "corr_trace_median": 0.6119783414588971,
+        "corr_trace_p10": 0.5493050475642814,
+        "rmse": 0.20744929231054354,
+        "nrmse_over_std": 0.7957266589540497,
+        "amp_ratio_rms": 0.6056560298377132,
+        "residual_energy_fraction": 0.6331807734993616,
+        "explained_variance": 0.3705083187213024
+      },
+      "fixed": {
+        "corr_global": 0.6087252196555321,
+        "corr_trace_median": 0.6119783399186649,
+        "corr_trace_p10": 0.5493050476163395,
+        "rmse": 0.21090236481532706,
+        "nrmse_over_std": 0.8089718323492151,
+        "amp_ratio_rms": 0.4598667812226152,
+        "residual_energy_fraction": 0.6544352784879112,
+        "explained_variance": 0.34768096884200306
+      },
+      "sparsity": {
+        "frac_pos": 0.05485596060985996,
+        "frac_neg": 0.0,
+        "frac_abs_gt_0p05": 0.04536177689399339,
+        "frac_abs_lt_0p01": 0.94514403939014,
+        "l1_over_l2": 0.17169901440081364,
+        "mean": 0.016673458740115166,
+        "std": 0.09569540619850159
+      },
+      "consistency": {
+        "corr_train_cols_ls": 0.6267081839912666,
+        "corr_heldout_cols_ls": 0.6368378713334257,
+        "corr_heldout_cols_provisional_W": 0.6165789082845525,
+        "ls_wavelet_centre_sign": 1.0,
+        "ls_vs_provisional_shape_corr": 0.9632616836418778,
+        "ls_peak_freq_hz": 59.5703125
+      }
+    },
+    "s641": {
+      "fit": {
+        "corr_global": 0.7503492811767947,
+        "corr_trace_median": 0.7593275528953708,
+        "corr_trace_p10": 0.672491251203761,
+        "rmse": 0.17233806914541533,
+        "nrmse_over_std": 0.6610482708535302,
+        "amp_ratio_rms": 0.7503434425545095,
+        "residual_energy_fraction": 0.4369847182113625,
+        "explained_variance": 0.5630240435751566
+      },
+      "fixed": {
+        "corr_global": 0.7503492811878532,
+        "corr_trace_median": 0.7593275534010414,
+        "corr_trace_p10": 0.6724912512985382,
+        "rmse": 0.17259900649429552,
+        "nrmse_over_std": 0.662049165108257,
+        "amp_ratio_rms": 0.7139527797369128,
+        "residual_energy_fraction": 0.4383089985359049,
+        "explained_variance": 0.5616987947066269
+      },
+      "sparsity": {
+        "frac_pos": 0.0819848107681979,
+        "frac_neg": 0.08155347849979225,
+        "frac_abs_gt_0p05": 0.12439915049475274,
+        "frac_abs_lt_0p01": 0.8364617107320098,
+        "l1_over_l2": 0.2919990623999585,
+        "mean": 0.0012567236553877592,
+        "std": 0.13012376427650452
+      },
+      "consistency": {
+        "corr_train_cols_ls": 0.7756065186664239,
+        "corr_heldout_cols_ls": 0.7801605177510265,
+        "corr_heldout_cols_provisional_W": 0.7510388149990254,
+        "ls_wavelet_centre_sign": 1.0,
+        "ls_vs_provisional_shape_corr": 0.9682653961492516,
+        "ls_peak_freq_hz": 41.8701171875
+      }
+    }
+  },
+  "conclusions": {
+    "stage4": {
+      "category": "Exploratory reconstruction only",
+      "criteria": {
+        "both_polarities_ratio": 0.0,
+        "polarity_ok": false,
+        "recon_corr": 0.6087252196225268,
+        "corr_ok": true,
+        "calibrated_wavelet": false,
+        "wells_passing_gate": []
+      }
+    },
+    "s641": {
+      "category": "Physically consistent reconstruction with pending independent resolution validation",
+      "criteria": {
+        "both_polarities_ratio": 0.9947388758434146,
+        "polarity_ok": true,
+        "recon_corr": 0.7503492811767947,
+        "corr_ok": true,
+        "calibrated_wavelet": false,
+        "wells_passing_gate": []
+      }
+    }
+  },
+  "files": {
+    "arrays": {
+      "il362_stage4_predicted_reflectivity_norm.npy": [
+        923,
+        951
+      ],
+      "il362_stage4_reconstructed_seismic_fitted_gain.npy": [
+        923,
+        951
+      ],
+      "il362_stage4_reconstructed_seismic_fixed_training_gain.npy": [
+        923,
+        951
+      ],
+      "il362_stage4_residual_seismic.npy": [
+        923,
+        951
+      ],
+      "il362_selected_wavelet_2ms.npy": [
+        61
+      ],
+      "il362_selected_wavelet_4ms_source.npy": [
+        31
+      ],
+      "il362_s641_predicted_reflectivity_norm.npy": [
+        923,
+        951
+      ],
+      "il362_s641_reconstructed_seismic_fitted_gain.npy": [
+        923,
+        951
+      ],
+      "il362_s641_residual_seismic.npy": [
+        923,
+        951
+      ]
+    },
+    "figures": [
+      "01_original_f3_seismic.png",
+      "01b_amplitude_histograms.png",
+      "02_predicted_reflectivity.png",
+      "03_f3_wavelet_analysis.png",
+      "04_f3_before_after_four_panel.png",
+      "05_f3_zoomed_comparison.png",
+      "06_single_trace_comparison.png",
+      "07_frequency_spectrum_comparison.png",
+      "08_thin_bed_wedge_test.png",
+      "09_well_validation.png",
+      "04b_f3_before_after_four_panel_s641.png"
+    ]
+  },
+  "optional_inputs_missing": {},
+  "wells_status": [
+    {
+      "well": "F02-1",
+      "status": "analysed"
+    },
+    {
+      "well": "F03-2",
+      "status": "analysed"
+    },
+    {
+      "well": "F03-4",
+      "status": "analysed"
+    },
+    {
+      "well": "F06-1",
+      "status": "analysed"
+    }
+  ],
+  "lateral_continuity": {
+    "original seismic": 0.9284136295318604,
+    "reconstruction (Stage 4)": 0.9205710291862488,
+    "predicted R (Stage 4)": 0.7793576717376709,
+    "reconstruction (6.4.1)": 0.9839886708652456,
+    "predicted R (6.4.1)": 0.950153112411499
+  }
+}

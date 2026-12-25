@@ -1,0 +1,57 @@
+checkpoint,metric,value,level
+stage4,corr_global (fitted global gain),0.6087252196225268,in-sample reconstruction
+stage4,corr_trace_median (fitted global gain),0.6119783414588971,in-sample reconstruction
+stage4,corr_trace_p10 (fitted global gain),0.5493050475642814,in-sample reconstruction
+stage4,rmse (fitted global gain),0.20744929231054354,in-sample reconstruction
+stage4,nrmse_over_std (fitted global gain),0.7957266589540497,in-sample reconstruction
+stage4,amp_ratio_rms (fitted global gain),0.6056560298377132,in-sample reconstruction
+stage4,residual_energy_fraction (fitted global gain),0.6331807734993616,in-sample reconstruction
+stage4,explained_variance (fitted global gain),0.3705083187213024,in-sample reconstruction
+stage4,"rmse (fixed training gain, no fitting)",0.21090236481532706,in-sample reconstruction
+stage4,"nrmse_over_std (fixed training gain, no fitting)",0.8089718323492151,in-sample reconstruction
+stage4,"amp_ratio_rms (fixed training gain, no fitting)",0.4598667812226152,in-sample reconstruction
+stage4,"residual_energy_fraction (fixed training gain, no fitting)",0.6544352784879112,in-sample reconstruction
+stage4,"corr_global (fixed training gain, no fitting)",0.6087252196555321,in-sample reconstruction
+stage4,reflectivity frac_pos,0.05485596060985996,prediction statistics
+stage4,reflectivity frac_neg,0.0,prediction statistics
+stage4,reflectivity frac_abs_gt_0p05,0.04536177689399339,prediction statistics
+stage4,reflectivity frac_abs_lt_0p01,0.94514403939014,prediction statistics
+stage4,reflectivity l1_over_l2,0.17169901440081364,prediction statistics
+stage4,reflectivity mean,0.016673458740115166,prediction statistics
+stage4,reflectivity std,0.09569540619850159,prediction statistics
+stage4,wavelet consistency: corr_train_cols_ls,0.6267081839912666,wavelet consistency (held-out traces)
+stage4,wavelet consistency: corr_heldout_cols_ls,0.6368378713334257,wavelet consistency (held-out traces)
+stage4,wavelet consistency: corr_heldout_cols_provisional_W,0.6165789082845525,wavelet consistency (held-out traces)
+stage4,wavelet consistency: ls_wavelet_centre_sign,1.0,wavelet consistency (held-out traces)
+stage4,wavelet consistency: ls_vs_provisional_shape_corr,0.9632616836418778,wavelet consistency (held-out traces)
+stage4,wavelet consistency: ls_peak_freq_hz,59.5703125,wavelet consistency (held-out traces)
+stage4,fitted_global_gain,0.8569289499382166,gain
+stage4,G_train=target_scale/input_scale,0.6506550557698313,gain
+s641,corr_global (fitted global gain),0.7503492811767947,in-sample reconstruction
+s641,corr_trace_median (fitted global gain),0.7593275528953708,in-sample reconstruction
+s641,corr_trace_p10 (fitted global gain),0.672491251203761,in-sample reconstruction
+s641,rmse (fitted global gain),0.17233806914541533,in-sample reconstruction
+s641,nrmse_over_std (fitted global gain),0.6610482708535302,in-sample reconstruction
+s641,amp_ratio_rms (fitted global gain),0.7503434425545095,in-sample reconstruction
+s641,residual_energy_fraction (fitted global gain),0.4369847182113625,in-sample reconstruction
+s641,explained_variance (fitted global gain),0.5630240435751566,in-sample reconstruction
+s641,"rmse (fixed training gain, no fitting)",0.17259900649429552,in-sample reconstruction
+s641,"nrmse_over_std (fixed training gain, no fitting)",0.662049165108257,in-sample reconstruction
+s641,"amp_ratio_rms (fixed training gain, no fitting)",0.7139527797369128,in-sample reconstruction
+s641,"residual_energy_fraction (fixed training gain, no fitting)",0.4383089985359049,in-sample reconstruction
+s641,"corr_global (fixed training gain, no fitting)",0.7503492811878532,in-sample reconstruction
+s641,reflectivity frac_pos,0.0819848107681979,prediction statistics
+s641,reflectivity frac_neg,0.08155347849979225,prediction statistics
+s641,reflectivity frac_abs_gt_0p05,0.12439915049475274,prediction statistics
+s641,reflectivity frac_abs_lt_0p01,0.8364617107320098,prediction statistics
+s641,reflectivity l1_over_l2,0.2919990623999585,prediction statistics
+s641,reflectivity mean,0.0012567236553877592,prediction statistics
+s641,reflectivity std,0.13012376427650452,prediction statistics
+s641,wavelet consistency: corr_train_cols_ls,0.7756065186664239,wavelet consistency (held-out traces)
+s641,wavelet consistency: corr_heldout_cols_ls,0.7801605177510265,wavelet consistency (held-out traces)
+s641,wavelet consistency: corr_heldout_cols_provisional_W,0.7510388149990254,wavelet consistency (held-out traces)
+s641,wavelet consistency: ls_wavelet_centre_sign,1.0,wavelet consistency (held-out traces)
+s641,wavelet consistency: ls_vs_provisional_shape_corr,0.9682653961492516,wavelet consistency (held-out traces)
+s641,wavelet consistency: ls_peak_freq_hz,41.8701171875,wavelet consistency (held-out traces)
+s641,fitted_global_gain,0.6332860964354128,gain
+s641,G_train=target_scale/input_scale,0.6025725597930227,gain

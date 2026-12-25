@@ -1,0 +1,31 @@
+{
+ "test": {
+  "L1": 0.2200927734375,
+  "RMSE": 0.4278748035430908,
+  "corr": 0.6271849558757788,
+  "R2": 0.39202582836151123,
+  "pos_recall_tol1": 0.7555678441532729,
+  "neg_recall_tol1": 0.7368974794287584,
+  "sign_agreement": 0.8999236258264509,
+  "mean_pred_at_pos": 0.447200208902359,
+  "mean_pred_at_neg": -0.4189911186695099,
+  "frac_pred_neg": 0.35562479654947915,
+  "frac_pred_pos": 0.3700169881184896,
+  "antisymmetry_corr(pred(-x), -pred(x))": 0.9593223557570468,
+  "patch_corr_median": 0.7177373184985967,
+  "patch_corr_p10": 0.5683238969106708
+ },
+ "cross_domain": {
+  "4B best_signed on the F3-like test set": {
+   "corr": 0.2325829394172425,
+   "sign_agreement": 0.5930641767687734,
+   "frac_pred_nonzero_gt_0p05": 0.0763818359375
+  },
+  "4C on the F3-like test set": {
+   "corr": 0.6271849558757788,
+   "sign_agreement": 0.8999236258264509,
+   "frac_pred_nonzero_gt_0p05": 0.7256417846679688
+  }
+ },
+ "selected_epoch": 22
+}

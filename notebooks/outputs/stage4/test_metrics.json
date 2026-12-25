@@ -1,0 +1,6 @@
+{
+  "test_mae_normalized": 0.00972014943645311,
+  "test_rmse_normalized": 0.10395041913581665,
+  "test_mae_reflectivity_scale": 0.0005881558339959133,
+  "test_rmse_reflectivity_scale": 0.006289928551073867
+}

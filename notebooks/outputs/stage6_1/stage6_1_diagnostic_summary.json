@@ -1,0 +1,31 @@
+{
+  "purpose": "Stage 6.1 outlier investigation",
+  "n_test_patches": 756,
+  "n_test_sections": 36,
+  "focus_sections": [
+    61,
+    115,
+    82,
+    40,
+    207
+  ],
+  "worst_patch_index_stage5": 80,
+  "worst_patch_section_id": 115,
+  "stage5_global_mae": 0.008803235568078334,
+  "stage5_global_rmse": 0.10116218045402348,
+  "edge_band_samples": 8,
+  "edge_mae": 0.008712134241619695,
+  "interior_mae": 0.008831123729239153,
+  "edge_rmse": 0.10033266619969725,
+  "interior_rmse": 0.10141475697357923,
+  "normalization_metadata": {
+    "input_scale_train_abs_percentile_99_5": 0.09299694001674652,
+    "target_scale_train_abs_percentile_99_5": 0.06050892919301987,
+    "input_clip_range": [
+      -3.0,
+      3.0
+    ],
+    "normalization_fit_split": "train only"
+  },
+  "interpretation": "Diagnostic only. No samples or patches were removed from the primary test metrics."
+}

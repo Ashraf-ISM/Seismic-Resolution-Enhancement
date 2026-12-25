@@ -1,0 +1,22 @@
+{
+ "best_signed_val": {
+  "val_L1": 0.016454866155982018,
+  "val_RMSE": 0.08301404863595963,
+  "val_corr": 0.8134920908431438,
+  "val_R2": 0.6509259939193726,
+  "pos_recall": 0.835584006977867,
+  "neg_recall": 0.7953806928960656,
+  "pos_recall_tol1": 0.9469027927043907,
+  "neg_recall_tol1": 0.9164750287456881,
+  "mean_pred_at_pos": 0.5911056995391846,
+  "mean_pred_at_neg": -0.6280642747879028,
+  "frac_pred_below_m0p01": 0.029235193969080687,
+  "S": 1.729967119588832
+ },
+ "ablation_condition": {
+  "h1_supported": false,
+  "val_neg_over_pos_recall_tol1": 0.9678660109642303,
+  "neg_clearly_worse": false,
+  "run_ablation_2_4": false
+ }
+}

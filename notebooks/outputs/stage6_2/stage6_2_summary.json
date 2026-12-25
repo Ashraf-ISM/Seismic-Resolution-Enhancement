@@ -1,0 +1,34 @@
+{
+  "stage": "6.2",
+  "patch_size": 128,
+  "stride": 64,
+  "time_origins": [
+    0,
+    64,
+    128,
+    192,
+    256,
+    320,
+    384
+  ],
+  "trace_origins": [
+    0,
+    64,
+    128
+  ],
+  "patches_per_section": 21,
+  "n_test_sections": 36,
+  "patch_coordinate_verification_max_input_difference": 0.0,
+  "patch_coordinate_verification_max_target_difference": 0.0,
+  "focus_sections": [
+    233,
+    115,
+    61,
+    82
+  ],
+  "stitching_methods": [
+    "uniform overlap average",
+    "Hann-tapered weighted average"
+  ],
+  "note": "Stage 3 did not save patch origins; origins were reconstructed from the exact Stage 3 extraction loops and verified against Stage 6 input/target patches."
+}

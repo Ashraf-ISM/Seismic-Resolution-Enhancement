@@ -1,0 +1,48 @@
+{
+ "provenance": {
+  "git_commit": "not a git repository (file hashes recorded instead)",
+  "dataset_sha256": {
+   "train_patches.npz": "824e527cec3a4eba5176ac1bef268b086a83bcc3836053b8bd86e8ac1c121082",
+   "validation_patches.npz": "dc2c3045267619f508397d962e3e4ed62e9a06c849ede206e3ed4ceeb123327f",
+   "ordinary_test_patches.npz": "33ca25524216e8e0b91b97da10909420afed2c0aa77fb0237f6d0f83861c6896",
+   "thin_bed_test_patches.npz": "ee1b3ca1aa37220b0c3a848b55bbeb8f6293f27a169bcff404dc9e62996bd6ec",
+   "normalization.json": "bc9ec1b016f876459fb3175a3a5471338755756599b9f9ea95b987128626b23a",
+   "splits.json": "c9d5d95e83504c50063b5d0198a1302004e7112274c5e73d9ee20849de388b6c"
+  },
+  "source_checkpoint_sha256": {
+   "last": "589f6a481a2ba2a121da3803fcebfd885aa5bb7c771709ce0da2e092d4adc868",
+   "best": "60260f6999038b045df4d5b2333a873d5f6b5b520056e81b7973b55978c06083"
+  },
+  "notebook_sha256_at_start": "718e4b509f5a962e288aecf7f770a8a5ba1f0dbcbd77a3331dbf5f4def40c256",
+  "env": {
+   "python": "3.11.16",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pandas": "3.0.6",
+   "torch": "2.14.1+cpu",
+   "threads": 4
+  },
+  "seed": 42
+ },
+ "selection": {
+  "best_epoch_S": 19,
+  "best_epoch_L1": 19,
+  "best_epoch_corr": 19,
+  "S_start": 1.6784965402710146,
+  "S_best": 1.729967119588832,
+  "corr_start": 0.7994284004919814,
+  "corr_best": 0.8134920908431438,
+  "L1_start": 0.016993144527077675,
+  "L1_best": 0.016454866155982018,
+  "spearman_valL1_vs_S": -0.7182266009852215,
+  "spearman_valL1_vs_corr": -0.8522167487684728,
+  "epochs_run": 29,
+  "S_improved_in_last_5_epochs": false
+ },
+ "ablation_condition": {
+  "h1_supported": false,
+  "val_neg_over_pos_recall_tol1": 0.9678660109642303,
+  "neg_clearly_worse": false,
+  "run_ablation_2_4": false
+ }
+}

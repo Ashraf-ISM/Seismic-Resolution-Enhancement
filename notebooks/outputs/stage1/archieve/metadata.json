@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "sample_interval_ms": 2.0,
+  "n_time_samples": 512,
+  "n_traces": 256,
+  "low_wavelet_peak_frequency_hz": 20.0,
+  "high_wavelet_peak_frequency_hz": 35.0,
+  "noise_model": "independent Gaussian white noise",
+  "requested_input_snr_db": 10,
+  "forward_model": "stationary convolution",
+  "warning": "Synthetic data for methodology development; not field ground truth."
+}

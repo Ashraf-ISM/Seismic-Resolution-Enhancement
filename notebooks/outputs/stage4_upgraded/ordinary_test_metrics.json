@@ -1,0 +1,9 @@
+{
+  "mae_normalized": 0.015600897238722869,
+  "rmse_normalized": 0.07970490022914396,
+  "correlation": 0.81343403951922,
+  "r2": 0.6584710662371699,
+  "mae_reflectivity_scale": 0.0008128834467561903,
+  "rmse_reflectivity_scale": 0.0041530171649876695,
+  "number_of_values": 2064384
+}

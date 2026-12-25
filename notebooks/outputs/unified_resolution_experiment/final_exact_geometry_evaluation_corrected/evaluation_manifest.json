@@ -1,0 +1,24 @@
+{
+  "evaluation": "corrected non-overlapping top/base interface windows",
+  "model_predictions": "existing saved predictions; no retraining",
+  "outer_search_radius_samples": 2.0,
+  "pair_success_tolerance_relative_to_ground_truth_pick_samples": 1.0,
+  "thin_bed_sections": 24,
+  "spacings_samples": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "trace_model_rows": 12288,
+  "independent_replicate_unit": "section",
+  "outputs": [
+    "corrected_disjoint_window_trace_metrics.csv",
+    "corrected_disjoint_window_section_metrics.csv",
+    "corrected_disjoint_window_spacing_summary.csv",
+    "disjoint_window_audit.csv"
+  ],
+  "caveat": "Disjoint local-window picking avoids top/base sample reuse, but the strongest event in a window is not guaranteed to be uniquely attributable to the inserted interface. Synthetic results require visual and geological QC before publication."
+}

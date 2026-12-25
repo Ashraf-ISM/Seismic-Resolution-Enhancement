@@ -1,0 +1,15 @@
+{
+ "best_epoch_S": 19,
+ "best_epoch_L1": 19,
+ "best_epoch_corr": 19,
+ "S_start": 1.6784965402710146,
+ "S_best": 1.729967119588832,
+ "corr_start": 0.7994284004919814,
+ "corr_best": 0.8134920908431438,
+ "L1_start": 0.016993144527077675,
+ "L1_best": 0.016454866155982018,
+ "spearman_valL1_vs_S": -0.7182266009852215,
+ "spearman_valL1_vs_corr": -0.8522167487684728,
+ "epochs_run": 29,
+ "S_improved_in_last_5_epochs": false
+}

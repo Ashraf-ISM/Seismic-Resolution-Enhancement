@@ -1,0 +1,90 @@
+{
+ "detection": [
+  {
+   "model": "Stage 4 (baseline)",
+   "seismic_event": "peak",
+   "n": 11856,
+   "detected": 0.513917004048583,
+   "detected_with_implied_sign": 0.513917004048583
+  },
+  {
+   "model": "Stage 4 (baseline)",
+   "seismic_event": "trough",
+   "n": 11893,
+   "detected": 0.02135710081560582,
+   "detected_with_implied_sign": 0.0
+  },
+  {
+   "model": "6.4.1 (40 ep)",
+   "seismic_event": "peak",
+   "n": 11856,
+   "detected": 0.55777665317139,
+   "detected_with_implied_sign": 0.5113866396761133
+  },
+  {
+   "model": "6.4.1 (40 ep)",
+   "seismic_event": "trough",
+   "n": 11893,
+   "detected": 0.5153451610190869,
+   "detected_with_implied_sign": 0.41806104431178004
+  },
+  {
+   "model": "4B best_signed",
+   "seismic_event": "peak",
+   "n": 11856,
+   "detected": 0.5671390013495277,
+   "detected_with_implied_sign": 0.5037112010796221
+  },
+  {
+   "model": "4B best_signed",
+   "seismic_event": "trough",
+   "n": 11893,
+   "detected": 0.5890860169847809,
+   "detected_with_implied_sign": 0.4968468847221054
+  }
+ ],
+ "reconstruction": [
+  {
+   "model": "Stage 4 (baseline)",
+   "recon": "R(+S) only",
+   "gain": 0.8569288911637878,
+   "corr": 0.6087252205587484,
+   "residual_energy": 0.633180771987564
+  },
+  {
+   "model": "Stage 4 (baseline)",
+   "recon": "0.5*(R(+S) - R(-S))  [diagnostic only]",
+   "gain": 1.456249976844921,
+   "corr": 0.8121932632797905,
+   "residual_energy": 0.3403439001908986
+  },
+  {
+   "model": "6.4.1 (40 ep)",
+   "recon": "R(+S) only",
+   "gain": 0.6332860541860602,
+   "corr": 0.7503492825360082,
+   "residual_energy": 0.43698471617105905
+  },
+  {
+   "model": "6.4.1 (40 ep)",
+   "recon": "0.5*(R(+S) - R(-S))  [diagnostic only]",
+   "gain": 0.6716124773742799,
+   "corr": 0.771523058418282,
+   "residual_energy": 0.40475228612382214
+  },
+  {
+   "model": "4B best_signed",
+   "recon": "R(+S) only",
+   "gain": 0.5607053363851269,
+   "corr": 0.756142337290289,
+   "residual_energy": 0.4282822641944689
+  },
+  {
+   "model": "4B best_signed",
+   "recon": "0.5*(R(+S) - R(-S))  [diagnostic only]",
+   "gain": 0.5950618339592033,
+   "corr": 0.7767950399805734,
+   "residual_energy": 0.3965895095083146
+  }
+ ]
+}

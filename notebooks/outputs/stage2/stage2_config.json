@@ -1,0 +1,25 @@
+{
+  "source_mode": "npy",
+  "input_layout": "(batch, time, traces)",
+  "tensor_layout": "(batch, channel, time, traces)",
+  "num_sections": 120,
+  "nt": 512,
+  "nx": 256,
+  "dt_s": 0.002,
+  "f0_hz": 30.0,
+  "wavelet_length_s": 0.128,
+  "wavelet_samples": 65,
+  "wavelet_normalization": "peak",
+  "padding_mode": "constant",
+  "scipy_parity": {
+    "max_abs_diff": 2.2351741790771484e-08,
+    "mean_abs_diff": 2.491895578771164e-10,
+    "rmse": 9.302235093322508e-10,
+    "rtol": 0.0002,
+    "atol": 2e-05
+  },
+  "artifacts": {
+    "wavelet": "/home/ashraf/Desktop/seismic_resolution_enhance/notebooks/outputs/stage2/stage2_wavelet.npy",
+    "synth_torch": "/home/ashraf/Desktop/seismic_resolution_enhance/notebooks/outputs/stage2/stage2_synth_torch.npy"
+  }
+}

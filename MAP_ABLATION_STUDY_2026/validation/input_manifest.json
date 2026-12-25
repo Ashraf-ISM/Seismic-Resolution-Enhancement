@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-18T20:57:10",
+  "dataset": "Marmousi2_MB_Piecewise_Q70_GainBal_12dB_KnownW",
+  "dry_run": false,
+  "watched_file_sha256_pre": {
+    "notebooks/outputs/stage4c/unet_4c_best.pt": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+    "notebooks/stage6_marmousi_benchmark/outputs/marmousi2_track_m1_primary_12db.npz": "adffc7f8c3bd460b925a2eaa91c6cd5f5737231c8d1142e3373a159807b81328",
+    "data/marmousi2/processed/marmousi2_twt_2ms_dx25m.npz": "8e0cf5118aedab96746a9c7275eb8cd4317c564ca7d34decbb8b81a8c6163122",
+    "notebooks/stage6_marmousi_benchmark/config/marmousi2_benchmark_config.yaml": "6faa1a8db646110dd64360d76f923d835b31be58d1ea57f40ad54c55bcbf4f0e",
+    "notebooks/stage6_marmousi_resolution_study/outputs/scale_factors.json": "fb260f6781a7f1a60454e1ba687187bdfd4f2000fc1e59e8db50c4cd37913aae",
+    "notebooks/stage5/corrected_validation/scripts/physics_guided_model_v2.py": "aa60c5f3f02c6868239c23b8880db78fb4c7a0f71e7255073d8cd37c88ea8b27",
+    "notebooks/stage5/scripts/physics_guided_model.py": "5816d618d15bfc92eba1f4843e8daea2c1275a69787ee08df9faa72cac58c70a",
+    "notebooks/stage5/config/stage5_config.yaml": "2691a90266c3e88c2cbba83183257bdaa9d578f8c9ee8d385a4504d482b3cde1",
+    "notebooks/outputs/f3_reconstruction/il362_original_seismic.npz": "608cb7c8c21f3e658947945ae630c7e30cf068115389b156b3ba78ac3e88cb88",
+    "notebooks/audit/wavelet_calibration/wavelets/well_lsq_joint_opendtect_wlt_600_1300ms_2ms.npy": "69aa15598fa9bbccd44ff714b325ac154edac1fa8ca222ef734ab5d3298c214c"
+  },
+  "array_sha256": {
+    "S_obs": "818f48150a2392ebe9687510d888ed8778a25aa581380eed47e599acd40c5da1",
+    "R_phys": "f31d6367d1c9ea0d65dcd1f5f1a6cf04ff8e8aa9833cba8c1928585d91d823ce",
+    "w_known_stationary_2ms": "a03b9ead8bc28929aded78ff00ed1c2cea63ddcbac1694502b524478117d5d12",
+    "w_target_ormsby_2ms": "d08368726d30b3b986266ae874247b8749e2441a7938f0a320b34d371d5ec713",
+    "R4c_raw": "2e3dc5d15acacb5d6d7855fc49a32c2051ad35c6b9061f5ec451c65eb098e908",
+    "R_e0_saved_reference": "f4f80771073ba260c02d2b119cdc20e434d91c8f7c2c3541713058ec53302b8d"
+  },
+  "alpha_4c": 3.9996275901794434,
+  "scale_factor_Rphys_over_Rdim": 132.23898315429688,
+  "wavelet_ref_twt_ms": 1150.0,
+  "wavelet_ref_index": 295,
+  "wavelet_length_samples": 61,
+  "R4c_max_abs_diff_vs_saved": 0.0,
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "torch_num_threads": 4
+  }
+}

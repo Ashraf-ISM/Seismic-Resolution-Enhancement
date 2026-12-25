@@ -1,0 +1,30 @@
+{
+  "start_time": "2026-12-18T20:57:10",
+  "end_time": "2026-12-18T20:58:33",
+  "total_elapsed_s": 83.1,
+  "status": "PASS",
+  "protected_manifest_sha256": "20/20",
+  "watched_files_unchanged": "10/10",
+  "unet_in_memory_params_unchanged": true,
+  "unet_param_sha256": "5dbf2062611fd1e2cf33f3d846e92eab4fb868ae493321062f96831d5b7f2616",
+  "guard_directories_file_count_unchanged": true,
+  "guard_directory_counts": {
+    "notebooks/stage5": 267,
+    "notebooks/stage5_nonstationary": 39,
+    "notebooks/stage6_final": 57,
+    "notebooks/stage6_synthetic_validation": 36,
+    "notebooks/stage6_marmousi_benchmark": 24,
+    "notebooks/stage6_marmousi_resolution_study": 68,
+    "notebooks/outputs": 247,
+    "data": 112
+  },
+  "a5_parity_vs_original_v2_max_abs_diff": 0.0,
+  "a5_parity_vs_saved_mb_Re0_max_abs_diff": 3.9577484130859375e-05,
+  "a5_parity_vs_saved_mb_Re0_rmse": 1.2650271230540966e-07,
+  "a4_vs_a5_interior_max_abs_diff": 0.023881971836090088,
+  "a4_vs_a5_top_collar_max_abs_diff": 0.7197122573852539,
+  "a4_vs_a5_bot_collar_max_abs_diff": 0.7227180004119873,
+  "a1_vs_a2_interior_rmse": 0.696230411529541,
+  "all_outputs_finite": true,
+  "output_directory": "MAP_ABLATION_STUDY_2026"
+}

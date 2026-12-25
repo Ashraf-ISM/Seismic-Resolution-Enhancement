@@ -1,0 +1,5 @@
+ablation,zone,refl_corr,bb_corr,bb_snr_db
+steep_dip_lam_tvx_0.02,Full_SubSeafloor,0.7213,0.9139,7.62
+steep_dip_lam_tvx_0.02,Steep_Fault_Core,0.6738,0.887,6.4
+steep_dip_lam_tvx_0.02,Deep_Reservoir,0.6979,0.9081,6.92
+"polarity_flip_symmetry_4C (pos=0.426,neg=0.410)",Full_SubSeafloor,0.9318,,

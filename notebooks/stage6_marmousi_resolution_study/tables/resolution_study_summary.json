@@ -1,0 +1,26 @@
+{
+  "elapsed_s": 8.0,
+  "protected_sha256": "20/20",
+  "benchmark_files_unchanged": "7/7",
+  "benchmark_npz_sha256": "adffc7f8c3bd460b925a2eaa91c6cd5f5737231c8d1142e3373a159807b81328",
+  "scale_factors_Rphys_over_Rdim": {
+    "MA_Stationary_Qinf": 131.73529052734375,
+    "MB_Piecewise_Q70_GainBal": 132.23898315429688
+  },
+  "wavelet_reference_metrics": {
+    "ricker_32hz_fwhm_ms": 9.435,
+    "ricker_32hz_q70_2150ms_fwhm_ms": 11.576,
+    "ormsby_target_fwhm_ms": 6.464,
+    "discrete_impulse_grid_floor_ms": 1.99,
+    "ricker_32hz_rayleigh_same_pol_ms": 12.0,
+    "ricker_32hz_rayleigh_opp_pol_ms": 6.0,
+    "ormsby_target_rayleigh_same_pol_ms": 10.0,
+    "ormsby_target_rayleigh_opp_pol_ms": 2.0
+  },
+  "thinbed_doublet_norm_peak_range": [
+    2.9,
+    7.9
+  ],
+  "npy_count": 21,
+  "segy_count": 13
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "id": "A4",
+    "slug": "data_prior_cauchy_tvx",
+    "label": "A4 + TVx",
+    "purpose": "Add anisotropic lateral total variation (Charbonnier, eps_tv=1e-4) for trace-to-trace geological continuity without vertical smearing.",
+    "data_loss": "l2",
+    "sparsity_loss": "cauchy",
+    "lam_data": 1.0,
+    "lam_prior": 0.35,
+    "lam_sparse": 0.15,
+    "lam_tvx": 0.08,
+    "lam_tvt": 0.0
+  },
+  "invariants": {
+    "optimizer": "Adam",
+    "lr": 0.04,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps_adam": 1e-08,
+    "weight_decay": 0.0,
+    "n_iters": 110,
+    "sigma_s": 0.35,
+    "eps_tv": 0.0001,
+    "data_ramp": 16,
+    "boundary_mode": "full_reg_tapered_edge_tvt",
+    "initialization": "alpha_4c * R_prior_raw (identical across all 7 experiments, matching run_physics_guided_scenario_v2 line 292)",
+    "seed": 42,
+    "passband_norm_hz": [
+      15.0,
+      55.0
+    ],
+    "target_wavelet": "Ormsby zero-phase 6-12-78-96 Hz, L=61, dt=2 ms"
+  },
+  "elapsed_s": 4.115,
+  "max_grad_norm": 0.0011319415643811226,
+  "conv_parity_err": 3.814697265625e-06
+}

@@ -1,0 +1,297 @@
+{
+  "protected_files_verified": "20/20",
+  "elapsed_total_s": 628.5,
+  "elapsed_this_run_s": 61.1,
+  "track_m1_full_subseafloor_12db": [
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "None",
+      "method": "Noisy_Input",
+      "refl_corr": NaN,
+      "bb_corr": 0.8239,
+      "bb_snr_db": 4.93,
+      "coh_60_95": 0.4902
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "None",
+      "method": "Frozen_UNet",
+      "refl_corr": 0.6732,
+      "bb_corr": 0.8388,
+      "bb_snr_db": 5.28,
+      "coh_60_95": 0.7998
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "KnownW",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.7218,
+      "bb_corr": 0.9166,
+      "bb_snr_db": 7.69,
+      "coh_60_95": 0.8336
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.722,
+      "bb_corr": 0.9167,
+      "bb_snr_db": 7.7,
+      "coh_60_95": 0.8332
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.7219,
+      "bb_corr": 0.9166,
+      "bb_snr_db": 7.69,
+      "coh_60_95": 0.8328
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "KnownW",
+      "method": "Classical_Sparse_NoPrior",
+      "refl_corr": 0.3498,
+      "bb_corr": 0.7688,
+      "bb_snr_db": 3.86,
+      "coh_60_95": 0.0627
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "BlindStat",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.7131,
+      "bb_corr": 0.9086,
+      "bb_snr_db": 7.34,
+      "coh_60_95": 0.8182
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.7144,
+      "bb_corr": 0.9103,
+      "bb_snr_db": 7.39,
+      "coh_60_95": 0.8212
+    },
+    {
+      "regime": "MA_Stationary_Qinf",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.7147,
+      "bb_corr": 0.9107,
+      "bb_snr_db": 7.41,
+      "coh_60_95": 0.8221
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "None",
+      "method": "Noisy_Input",
+      "refl_corr": NaN,
+      "bb_corr": 0.7508,
+      "bb_snr_db": 3.54,
+      "coh_60_95": 0.2395
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "None",
+      "method": "Frozen_UNet",
+      "refl_corr": 0.6146,
+      "bb_corr": 0.7893,
+      "bb_snr_db": 4.22,
+      "coh_60_95": 0.7013
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "KnownW",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.6448,
+      "bb_corr": 0.8381,
+      "bb_snr_db": 5.24,
+      "coh_60_95": 0.722
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.6648,
+      "bb_corr": 0.8673,
+      "bb_snr_db": 5.91,
+      "coh_60_95": 0.7333
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.6677,
+      "bb_corr": 0.8713,
+      "bb_snr_db": 6.01,
+      "coh_60_95": 0.7353
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "KnownW",
+      "method": "Classical_Sparse_NoPrior",
+      "refl_corr": 0.3241,
+      "bb_corr": 0.668,
+      "bb_snr_db": 2.52,
+      "coh_60_95": -0.2353
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "BlindStat",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.637,
+      "bb_corr": 0.8303,
+      "bb_snr_db": 5.06,
+      "coh_60_95": 0.6786
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.6647,
+      "bb_corr": 0.8662,
+      "bb_snr_db": 5.83,
+      "coh_60_95": 0.7173
+    },
+    {
+      "regime": "MB_Piecewise_Q70_GainBal",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.6688,
+      "bb_corr": 0.871,
+      "bb_snr_db": 5.95,
+      "coh_60_95": 0.7247
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "None",
+      "method": "Noisy_Input",
+      "refl_corr": NaN,
+      "bb_corr": 0.5104,
+      "bb_snr_db": 1.31,
+      "coh_60_95": 0.0863
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "None",
+      "method": "Frozen_UNet",
+      "refl_corr": 0.4476,
+      "bb_corr": 0.5992,
+      "bb_snr_db": 1.87,
+      "coh_60_95": 0.2186
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "KnownW",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.4523,
+      "bb_corr": 0.5954,
+      "bb_snr_db": 1.75,
+      "coh_60_95": 0.2342
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.4918,
+      "bb_corr": 0.6606,
+      "bb_snr_db": 2.31,
+      "coh_60_95": 0.2455
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "KnownW",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.5074,
+      "bb_corr": 0.6846,
+      "bb_snr_db": 2.48,
+      "coh_60_95": 0.249
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "BlindStat",
+      "method": "Stationary_PG_E0",
+      "refl_corr": 0.4359,
+      "bb_corr": 0.5734,
+      "bb_snr_db": 1.63,
+      "coh_60_95": 0.2269
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_OneSided",
+      "refl_corr": 0.4783,
+      "bb_corr": 0.6421,
+      "bb_snr_db": 2.19,
+      "coh_60_95": 0.2281
+    },
+    {
+      "regime": "MC_Uniform_Q65_TrueAmp",
+      "wavelet_mode": "BlindStat",
+      "method": "NonStat_PG_E4_TwoSided",
+      "refl_corr": 0.4949,
+      "bb_corr": 0.6671,
+      "bb_snr_db": 2.38,
+      "coh_60_95": 0.2324
+    }
+  ],
+  "track_m2_uh_prestm_full_live": [
+    {
+      "method": "UH_Input_Seismic",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": -0.1503,
+      "corr_best_lag_vs_target": 0.2648,
+      "best_lag_ms": 12,
+      "rec_nrmse": NaN,
+      "f_centroid_hz": 46.09
+    },
+    {
+      "method": "Frozen_UNet",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": -0.1411,
+      "corr_best_lag_vs_target": 0.3026,
+      "best_lag_ms": 12,
+      "rec_nrmse": NaN,
+      "f_centroid_hz": 46.98
+    },
+    {
+      "method": "Stationary_PG_E0_PseudoWellLSQ",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": 0.3071,
+      "corr_best_lag_vs_target": 0.3071,
+      "best_lag_ms": 0,
+      "rec_nrmse": 0.1444,
+      "f_centroid_hz": 44.99
+    },
+    {
+      "method": "NonStat_PG_E4_1S_PseudoWellLSQ",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": 0.3076,
+      "corr_best_lag_vs_target": 0.3076,
+      "best_lag_ms": 0,
+      "rec_nrmse": 0.1474,
+      "f_centroid_hz": 44.99
+    },
+    {
+      "method": "Stationary_PG_E0_PseudoWellLSQ_UnalignedPrior",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": 0.097,
+      "corr_best_lag_vs_target": -0.2169,
+      "best_lag_ms": -10,
+      "rec_nrmse": 0.6601,
+      "f_centroid_hz": 47.58
+    },
+    {
+      "method": "Stationary_PG_E0_BlindStat",
+      "pw_lag_ms": 14,
+      "corr_zero_lag_vs_target": -0.1298,
+      "corr_best_lag_vs_target": 0.3098,
+      "best_lag_ms": 12,
+      "rec_nrmse": 0.1114,
+      "f_centroid_hz": 46.57
+    }
+  ]
+}

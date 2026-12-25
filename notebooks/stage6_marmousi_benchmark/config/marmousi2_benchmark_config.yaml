@@ -1,0 +1,63 @@
+# Stage 6 External Benchmark: AGL Elastic Marmousi2 (Zero-Shot Blind Validation)
+# Strictly isolated under notebooks/stage6_marmousi_benchmark/.
+# NEVER modifies production Stage 4C checkpoint, Stage 4E wavelets, Stage 5 v1/v2, Stage 6, or Stage 3.
+
+experiment:
+  name: stage6_marmousi2_zero_shot_benchmark
+  description: >
+    Zero-shot external structural and viscoacoustic benchmark on the official AGL/SEG
+    Elastic Marmousi2 model (Martin et al., 2006). Uses exact frozen Stage 4C U-Net prior,
+    validated Stage 5 v2 stationary physics-guided solver (E0), and Stage 3 isolated
+    non-stationary Hybrid-Q solver (E4-OneSided & E4-TwoSided) with ZERO retraining or
+    hyperparameter tuning on Marmousi2.
+  seed: 42
+
+paths:
+  checkpoint_4c: notebooks/outputs/stage4c/unet_4c_best.pt
+  checkpoint_4c_expected_sha256: a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a
+  stage5_config: notebooks/stage5/config/stage5_config.yaml
+  protected_sha256_manifest: notebooks/stage6_synthetic_validation/manifests/protected_files_sha256_before.json
+  raw_archive: data/marmousi2/raw/elastic-marmousi-model.tar.gz
+  prepared_npz: data/marmousi2/processed/marmousi2_twt_2ms_dx25m.npz
+  output_root: notebooks/stage6_marmousi_benchmark
+
+model_preparation:
+  target_dx_m: 25.0          # Matches F3 25 m crossline spacing (~680 traces across 17 km)
+  target_dt_ms: 2.0          # Matches Stage 4C / Stage 5 v2 / Stage 3 internal 2 ms grid
+  native_dt_ms: 4.0          # Simulates F3 4 ms acquisition -> resample_poly to 2 ms
+  water_vp_thresh_mps: 1510.0  # Identify homogeneous water column (Vp ~ 1500 m/s)
+  trim_water_buffer_ms: 40.0   # Trim flat dead water zone above seafloor (keep 40 ms context)
+  max_twt_after_trim_ms: 2400.0  # Keep clean full-coverage TWT (all traces reach z_max = 3500 m!)
+
+forward_regimes:
+  ricker_fdom_hz: 32.0       # Realistic post-stack seismic dominant frequency (below F3 Nyquist)
+  wavelet_len_2ms: 61        # 120 ms support matching Stage 5 v2
+  t_ref_ms: 1150.0           # Center of stationary shallow/upper-mid reference zone (below 605 ms seafloor)
+  snr_levels_db: [15.0, 12.0, 6.0]
+  primary_snr_db: 12.0       # Primary detailed comparison (matches Stage 2/3 benchmarks)
+  piecewise_q:
+    Q_true: 70.0
+    t_onset_ms: 1500.0       # Stationary shallow (605-1500 ms), causal Q=70 below 1500 ms (~900 ms sub-seafloor)
+    gain_balanced: true      # F3-like post-stack RMS-balanced attenuation
+  uniform_q:
+    Q_true: 65.0
+    t_onset_ms: 605.0        # Causal Q=65 across entire sub-seafloor section (from seafloor 605 ms)
+    gain_balanced: false     # True-amplitude exponential attenuation
+  phase_perturbation_deg: [-30.0, 30.0]
+
+solver_invariants:
+  # Exact Stage 5 v2 parameters (NO tuning on Marmousi2!)
+  boundary_mode: full_reg_tapered_edge_tvt
+  clip_mode: no_clip
+  lam_tvt: 0.25
+  data_ramp: 16
+  lr: 0.04
+  n_iters: 110
+  lam_data: 1.0
+  lam_prior: 0.35
+  lam_sparse: 0.15
+  sigma_s: 0.35
+  lam_tvx: 0.08
+  eps_tv: 0.0001
+  # Separate diagnostic ablation for steep thrust faults (reported separately, NOT default)
+  steep_dip_ablation_lam_tvx: 0.02

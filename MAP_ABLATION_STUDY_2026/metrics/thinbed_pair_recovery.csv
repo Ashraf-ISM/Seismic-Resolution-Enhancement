@@ -1,0 +1,43 @@
+exp_id,label,pair_label,x_m,t1_true_ms,t2_true_ms,r1_true,r2_true,same_polarity,true_sep_ms,est_sep_ms,sep_err_ms,merged,amp1_ratio,amp2_ratio
+A1,A1 Data-only,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.465,0.488
+A1,A1 Data-only,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,22.0,6.0,False,0.421,0.769
+A1,A1 Data-only,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.68,0.346
+A1,A1 Data-only,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,6.0,6.0,False,0.464,0.764
+A1,A1 Data-only,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+A1,A1 Data-only,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,,,True,,
+A2,A2 Data + Prior,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.451,0.472
+A2,A2 Data + Prior,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.402,0.515
+A2,A2 Data + Prior,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.686,0.352
+A2,A2 Data + Prior,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,10.0,2.0,False,0.424,0.379
+A2,A2 Data + Prior,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+A2,A2 Data + Prior,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,14.0,0.0,False,0.298,0.161
+A3,A3 + Cauchy,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.452,0.472
+A3,A3 + Cauchy,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.403,0.51
+A3,A3 + Cauchy,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.686,0.352
+A3,A3 + Cauchy,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,10.0,2.0,False,0.419,0.379
+A3,A3 + Cauchy,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+A3,A3 + Cauchy,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,16.0,2.0,False,0.302,0.161
+A4,A4 + TVx,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.45,0.471
+A4,A4 + TVx,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.396,0.491
+A4,A4 + TVx,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.667,0.354
+A4,A4 + TVx,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,12.0,0.0,False,0.414,0.357
+A4,A4 + TVx,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+A4,A4 + TVx,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,16.0,2.0,False,0.298,0.155
+A5,A5 Full MAP,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.45,0.471
+A5,A5 Full MAP,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.396,0.491
+A5,A5 Full MAP,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.667,0.354
+A5,A5 Full MAP,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,12.0,0.0,False,0.414,0.357
+A5,A5 Full MAP,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+A5,A5 Full MAP,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,16.0,2.0,False,0.298,0.155
+B1,B1 L1 sparsity,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.451,0.47
+B1,B1 L1 sparsity,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.389,0.462
+B1,B1 L1 sparsity,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.66,0.35
+B1,B1 L1 sparsity,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,12.0,0.0,False,0.394,0.344
+B1,B1 L1 sparsity,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+B1,B1 L1 sparsity,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,16.0,2.0,False,0.299,0.154
+B2,B2 L1 data,GasSand_Pinchout_12ms,2600.0,1336.0,1348.0,-0.2096,0.3067,False,12.0,12.0,0.0,False,0.409,0.435
+B2,B2 L1 data,EastFlank_Shallow_16ms,12800.0,1048.0,1064.0,-0.0395,0.0238,False,16.0,20.0,4.0,False,0.417,0.528
+B2,B2 L1 data,SaltFlank_Deep_16ms,4200.0,2016.0,2032.0,-0.0662,0.1072,False,16.0,14.0,2.0,False,0.663,0.331
+B2,B2 L1 data,SaltFlank_Deep_12ms,4200.0,2282.0,2294.0,0.0249,-0.0258,False,12.0,12.0,0.0,False,0.408,0.385
+B2,B2 L1 data,SaltFlank_Deep_6ms_same,4200.0,2488.0,2494.0,-0.0227,-0.0291,True,6.0,,,True,,
+B2,B2 L1 data,DeepReservoir_14ms,10000.0,2014.0,2028.0,0.0358,-0.0391,False,14.0,14.0,0.0,False,0.358,0.214

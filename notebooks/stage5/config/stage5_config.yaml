@@ -1,0 +1,79 @@
+# Stage 5: Scenario-Based Physics-Guided Seismic Resolution Enhancement
+# Centralized configuration for complete reproducibility.
+
+seed: 42
+
+paths:
+  segy: data/f3/raw/Seismic_data.sgy
+  il362_npz: notebooks/outputs/f3_reconstruction/il362_original_seismic.npz
+  checkpoint_4c: notebooks/outputs/stage4c/unet_4c_best.pt
+  checkpoint_4c_expected_sha256: a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a
+  wavelet_cal_dir: notebooks/audit/wavelet_calibration
+  stage5_dir: notebooks/stage5
+
+seismic:
+  dt_orig_ms: 4.0
+  dt_model_ms: 2.0
+  nyquist_orig_hz: 125.0
+  clip_norm: 5.0
+  primary_inline: 362
+  well_inlines:
+    F02-1: {inline: 362, crossline: 336}
+    F03-2: {inline: 722, crossline: 848}
+    F03-4: {inline: 442, crossline: 1007}
+    F06-1: {inline: 244, crossline: 387}
+  zoom_intervals:
+    interval_1_clinoforms_F021:
+      title: "Interval 1: F02-1 Clinoform Foresets & Thin Beds (700-1250 ms, XL 310-560)"
+      t_min_ms: 700.0
+      t_max_ms: 1250.0
+      xl_min: 310
+      xl_max: 560
+      well_xl: 336
+    interval_2_eastern_package:
+      title: "Interval 2: Central-Eastern Bright Events & Prograding Clinoforms (500-1050 ms, XL 700-1050)"
+      t_min_ms: 500.0
+      t_max_ms: 1050.0
+      xl_min: 700
+      xl_max: 1050
+      well_xl: null
+
+inference_4c:
+  patch_size: 128
+  stride: 64
+  hann_floor: 0.05
+  batch_size: 16
+
+target_wavelet:
+  type: ormsby_zero_phase
+  dt_ms: 2.0
+  length_samples: 61
+  f1_hz: 6.0
+  f2_hz: 12.0
+  f3_hz: 78.0
+  f4_hz: 96.0
+  passband_norm_hz: [15.0, 55.0]
+
+physics_guided_solver:
+  # Variational objective initialized & anchored by frozen Stage 4C prior:
+  # J(R) = lam_data * ||W_k * R - S_obs||_2^2
+  #      + lam_prior * ||R - alpha_4c * R_prior^(k)||_2^2
+  #      + lam_sparse * mean(sigma_s^2 * log(1 + (R / sigma_s)^2))
+  #      + lam_tvx * mean(sqrt((d_x R)^2 + eps_tv))
+  optimizer: Adam
+  lr: 0.04
+  n_iters: 110
+  lam_data: 1.0
+  lam_prior: 0.35
+  lam_sparse: 0.15
+  sigma_s: 0.35
+  lam_tvx: 0.08
+  eps_tv: 1.0e-4
+
+validation:
+  analysis_t_min_ms: 200.0
+  analysis_t_max_ms: 1640.0
+  well_tie_t_min_ms: 600.0
+  well_tie_t_max_ms: 1300.0
+  n_perm_well: 2000
+  n_boot_well: 1000

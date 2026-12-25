@@ -1,0 +1,84 @@
+{
+  "checkpoint_path": "/home/ashraf/Desktop/seismic_resolution_enhance/notebooks/outputs/stage4c/unet_4c_best.pt",
+  "checkpoint_sha256": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+  "architecture": "UNetSmall",
+  "input_channels": 1,
+  "output_channels": 1,
+  "base_channels": 16,
+  "n_parameters": 483153,
+  "n_state_tensors": 64,
+  "epoch": 22,
+  "selection": {
+    "kind": "best_val_corr",
+    "val_corr": 0.6688319901752412,
+    "val_L1": 0.22169214487075806
+  },
+  "normalization": {
+    "rule": "input and target divided by the section RMS of the noisy input (generator 'scale'); inputs clipped to +/-5; F3: one RMS constant per inline",
+    "clip": 5.0,
+    "input_p99_5_train": 3.321913480758667
+  },
+  "training_config": {
+    "epochs_max": 25,
+    "lr": 0.0005,
+    "weight_decay": 1e-05,
+    "batch_size": 8,
+    "loss": "L1",
+    "grad_clip": 1.0,
+    "scheduler": "ReduceLROnPlateau(0.5,3) on val L1",
+    "early_stopping_patience_on_val_corr": 5,
+    "seed": 42,
+    "n_train_sections": 400,
+    "patches": 2400
+  },
+  "generator": {
+    "seed": 42,
+    "generator_file": "notebooks/stage-1-synthetic-data/seismic_synth.py",
+    "generator_sha256": "669094eee186660584937cc4152ccf51ee2a2a2b08e0499fa8fd802205925bda",
+    "generator_cfg_overrides": {
+      "in_f3": [
+        58.0,
+        72.0
+      ],
+      "in_f_roll": [
+        6.0,
+        12.0
+      ],
+      "p_q": 0.3,
+      "decay_power": [
+        0.0,
+        0.8
+      ],
+      "f_low_cut": [
+        4.0,
+        10.0
+      ]
+    },
+    "seeds": {
+      "train": [
+        2000000,
+        2000400
+      ],
+      "val": [
+        500000,
+        500100
+      ],
+      "test": [
+        700000,
+        700200
+      ]
+    },
+    "patches_per_section": 6,
+    "complexity": 1.0,
+    "clip": 5.0,
+    "env": {
+      "python": "3.11.16",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "torch": "2.14.1+cpu",
+      "threads": 4
+    }
+  },
+  "weights_frozen": true,
+  "polarity_trained_on": "normal (positive-peak zero/small-phase Ormsby wavelet in seismic_synth.py)"
+}

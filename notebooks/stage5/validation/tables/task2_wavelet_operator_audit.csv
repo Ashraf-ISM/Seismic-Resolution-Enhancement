@@ -1,0 +1,8 @@
+scenario,polarity_sign,nominal_phase_rot_deg,measured_phase_rot_vs_base_deg,phase_rot_error_deg,hilbert_trunc_amp_distortion_15_55hz,passband_mean_gain_15_55hz,conv_parity_flipped_max_err,conv_err_if_unflipped,center_sample_w_peak,uses_distinct_4c_prior
+S1,-1,0.0,0.0,0.0,0.0,1.0,4.768e-07,1.1434,-1.0,R_neg = f_4C(-S)
+S2,-1,0.0,-0.0,-0.0,0.0,1.0,5.96e-07,0.0,-1.0,R_neg = f_4C(-S)
+S3_m30,-1,-30.0,-30.05,-0.05,0.0103,1.0,5.96e-07,1.6284,-0.8912,R_neg = f_4C(-S)
+S3_p30,-1,30.0,30.07,0.07,0.0755,1.0,4.768e-07,2.278,-0.8937,R_neg = f_4C(-S)
+S4_m30,-1,-30.0,-29.95,0.05,0.0388,1.0,4.768e-07,1.8502,-0.8986,R_neg = f_4C(-S)
+S4_p30,-1,30.0,29.95,-0.05,0.0388,1.0,4.768e-07,1.8502,-0.8986,R_neg = f_4C(-S)
+S5,1,0.0,-0.0,-0.0,0.0,1.0,5.96e-07,0.0,1.0,R_pos = f_4C(+S)

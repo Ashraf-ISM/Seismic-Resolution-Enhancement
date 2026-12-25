@@ -1,0 +1,10 @@
+sep_ms,W_target_6_12_78_96Hz_valley_to_peak,W_target_6_12_78_96Hz_rayleigh_resolved,S1_well_lsq_valley_to_peak,S1_well_lsq_rayleigh_resolved,S2_stat_pooled_valley_to_peak,S2_stat_pooled_rayleigh_resolved
+4,1.0,False,1.0,False,1.0,False
+6,1.0,False,1.0,False,1.0,False
+8,0.9119,False,1.0,False,1.0,False
+10,0.1876,True,0.9808,False,0.5096,True
+12,-0.3373,True,0.3318,True,-0.1157,True
+16,-0.7043,True,-0.4089,True,-0.5623,True
+20,-0.5999,True,-0.7883,True,-0.6503,True
+24,-0.3832,True,-0.8543,True,-0.3252,True
+32,-0.4201,True,-0.6702,True,-0.3969,True

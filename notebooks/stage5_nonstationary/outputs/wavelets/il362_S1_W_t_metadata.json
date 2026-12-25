@@ -1,0 +1,34 @@
+{
+  "model": "E4_OneSided_HybridQ_CausalKF",
+  "one_sided": true,
+  "t_onset_ms": 1000.0,
+  "ramp_halfwidth_ms": 100.0,
+  "t_ref_ms": 950.0,
+  "f_ref_hz": 40.0,
+  "include_dispersion": true,
+  "gain_balanced": true,
+  "Q_used": 85.2,
+  "q_estimation": {
+    "Q_raw": 85.2,
+    "Q_eff": 85.2,
+    "slope_ln_per_hz": -0.02303,
+    "r2": 0.816,
+    "dt_prop_s": 0.625,
+    "n_bins": 43,
+    "fallback_stationary": false
+  },
+  "lam_Q": 1.5,
+  "lam_t": 4.0,
+  "lam_f": 3.0,
+  "win_len_ms": 350.0,
+  "overlap_frac": 0.75,
+  "L_samples_2ms": 61,
+  "centroids_hz_by_twt": {
+    "300ms": 38.13,
+    "600ms": 38.13,
+    "900ms": 38.13,
+    "1100ms": 34.51,
+    "1300ms": 30.41,
+    "1500ms": 27.22
+  }
+}

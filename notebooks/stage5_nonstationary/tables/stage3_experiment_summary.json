@@ -1,0 +1,85 @@
+{
+  "protected_files_verified": "20/20",
+  "elapsed_total_s": 200.6,
+  "il362_Q_eff": 85.2,
+  "il362_S1_centroids_hz": {
+    "300ms": 38.13,
+    "600ms": 38.13,
+    "900ms": 38.13,
+    "1100ms": 34.51,
+    "1300ms": 30.41,
+    "1500ms": 27.22
+  },
+  "il362_S2_centroids_hz": {
+    "300ms": 44.52,
+    "600ms": 44.52,
+    "900ms": 44.52,
+    "1100ms": 40.18,
+    "1300ms": 34.18,
+    "1500ms": 28.9
+  },
+  "fourwell_opendtect_mean": {
+    "E0_LOWO_Stationary": {
+      "corr_600_1300": 0.3756,
+      "corr_600_1000_upper": 0.3631,
+      "corr_1000_1500_deep": 0.2939,
+      "coh_60_95_full": 0.3157,
+      "coh_60_95_deep": 0.1165
+    },
+    "E0_Stat_Stationary": {
+      "corr_600_1300": 0.3603,
+      "corr_600_1000_upper": 0.3034,
+      "corr_1000_1500_deep": 0.306,
+      "coh_60_95_full": 0.2573,
+      "coh_60_95_deep": 0.0883
+    },
+    "E4_LOWO_OneSided_LocalIL": {
+      "corr_600_1300": 0.3711,
+      "corr_600_1000_upper": 0.363,
+      "corr_1000_1500_deep": 0.2804,
+      "coh_60_95_full": 0.32,
+      "coh_60_95_deep": 0.1268
+    },
+    "E4_Stat_OneSided_LocalIL": {
+      "corr_600_1300": 0.3557,
+      "corr_600_1000_upper": 0.3034,
+      "corr_1000_1500_deep": 0.2944,
+      "coh_60_95_full": 0.2604,
+      "coh_60_95_deep": 0.1031
+    }
+  },
+  "fourwell_checkshot_mean": {
+    "E0_LOWO_Stationary": {
+      "corr_600_1300": 0.1205,
+      "corr_600_1000_upper": 0.096,
+      "corr_1000_1500_deep": 0.1308,
+      "coh_60_95_full": 0.012
+    },
+    "E0_Stat_Stationary": {
+      "corr_600_1300": 0.1435,
+      "corr_600_1000_upper": 0.1128,
+      "corr_1000_1500_deep": 0.1552,
+      "coh_60_95_full": 0.0769
+    },
+    "E4_LOWO_OneSided_LocalIL": {
+      "corr_600_1300": 0.1237,
+      "corr_600_1000_upper": 0.096,
+      "corr_1000_1500_deep": 0.136,
+      "coh_60_95_full": 0.0251
+    },
+    "E4_Stat_OneSided_LocalIL": {
+      "corr_600_1300": 0.1416,
+      "corr_600_1000_upper": 0.1128,
+      "corr_1000_1500_deep": 0.1502,
+      "coh_60_95_full": 0.083
+    }
+  },
+  "tables_generated": [
+    "table1_il362_stationary_vs_nonstationary.csv",
+    "table2_uncertainty_and_mask_comparison.csv",
+    "table3_frequency_and_phase_by_depth.csv",
+    "table4_fourwell_lowo_and_crossinline.csv",
+    "table5_synthetic_groundtruth_and_thinbed.csv",
+    "table6_pure_noise_and_boundary_audit.csv"
+  ]
+}

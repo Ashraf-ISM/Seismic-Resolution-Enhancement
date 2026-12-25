@@ -1,0 +1,27 @@
+{
+  "checkpoint_4c_sha256_verified": true,
+  "checkpoint_4c_n_params": 483153,
+  "live_vs_saved_4c_max_err": 0.0,
+  "pretrained_4c_antisymmetry_corr": 0.9551,
+  "pretrained_4c_takes_wavelet_input": false,
+  "pretrained_4c_identical_across_6_reversed_scenarios": true,
+  "alpha_4c_saved": 4.4586,
+  "alpha_4c_from_R_pos": 4.4586,
+  "alpha_4c_from_R_neg": 4.4684,
+  "alpha_4c_pos_vs_neg_rel_diff": 0.0022,
+  "max_conv_parity_err_flipped": 5.96e-07,
+  "max_hilbert_amp_distortion_15_55hz": 0.0755,
+  "max_phase_rot_error_deg": 0.07,
+  "boundary_collar_bug_detected": true,
+  "boundary_collar_top_rms_s1_vs_4c": [
+    1.8641,
+    0.1895
+  ],
+  "boundary_collar_affects_200_1640ms_window": false,
+  "w_target_theoretical_same_pol_8ms_valley_to_peak": 0.9119,
+  "w_target_caps_same_pol_S_enh_above_8ms": true,
+  "s1_corr_with_4c_rev_enh": 0.9134,
+  "s1_corr_with_purevar_s1_enh": 0.9105,
+  "s1_refl_corr_with_4c_rev": 0.9197,
+  "s1_refl_corr_with_purevar_s1": 0.8341
+}

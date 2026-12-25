@@ -1,0 +1,33 @@
+{
+  "rms_orig_interior": 0.9548,
+  "all_7_wavelets_match_stage4e_exact": true,
+  "all_7_scenarios_strict_diagonal_forward_minimum": true,
+  "phase_effect_S3_m30_vs_p30": {
+    "corr_S": 0.7455,
+    "corr_R": 0.7618,
+    "rms_diff_S_norm": 0.6675,
+    "interval1_rms_diff": 0.6902,
+    "strong_refl_rms_diff": 0.8367
+  },
+  "phase_effect_S4_m30_vs_p30": {
+    "corr_S": 0.7216,
+    "corr_R": 0.7374,
+    "rms_diff_S_norm": 0.6749,
+    "interval1_rms_diff": 0.681,
+    "strong_refl_rms_diff": 0.8471
+  },
+  "spectrum_effect_S1_vs_S2": {
+    "corr_S": 0.927,
+    "corr_R": 0.9338,
+    "rms_diff_S_norm": 0.3617,
+    "spec_l2_diff": 0.1981,
+    "delta_fcent_hz": 2.51,
+    "interval1_rms_diff": 0.3595
+  },
+  "polarity_effect_S2_vs_S5": {
+    "corr_S_display": 0.9962,
+    "corr_R_reflectivity": -0.9828,
+    "rms_diff_S_norm": 0.0806,
+    "max_abs_diff_R": 21.2477
+  }
+}

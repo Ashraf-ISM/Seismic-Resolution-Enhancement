@@ -1,0 +1,5 @@
+well,inline,rms_scale_raw_segy,max_abs_over_rms,n_clipped_gt5,frac_clipped_gt5,inv_norm_max_err_unclipped,inv_norm_max_err_clipped_brightspots
+F02-1,362,2504.41,9.588,1450,0.001652,0.0005968,11491.43
+F03-2,722,2354.65,10.514,335,0.000618,0.001004,12984.49
+F03-4,442,2504.88,9.457,1606,0.00183,0.001078,11164.4
+F06-1,244,2568.08,10.458,2902,0.003306,0.001072,14017.16

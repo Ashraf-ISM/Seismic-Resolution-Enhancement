@@ -1,0 +1,69 @@
+# Stage 3 Isolated Experimental Configuration — Non-Stationary Wavelet Physics-Guided Inversion
+# Strictly isolated under notebooks/stage5_nonstationary/.
+# NEVER modifies production Stage 4E, Stage 5 v1/v2, Stage 6, or unet_4c_best.pt.
+
+experiment:
+  name: stage3_nonstationary_e4_onesided
+  selected_model: E4_OneSided_HybridQ_CausalKF
+  rationale: >
+    Stage 2 anti-overfitting benchmarks showed E4 (Hybrid Q-Regularized + Causal Kolsky-Futterman
+    Dispersion) is the strongest non-stationary candidate on constant-Q ground truth (+1.20 dB BB SNR,
+    zero stationary overfitting, 0.57x deep pure-noise suppression), while revealing that symmetric
+    reverse-Q extrapolation above 950 ms degraded shallow F3 NRMSE because F3 is stationary across
+    200-1000 ms. Stage 3 therefore implements a smooth one-sided piecewise onset below t_onset=1000 ms
+    so 200-900 ms remains bit-for-bit identical to validated stationary E0 while engaging local Q_eff
+    attenuation, causal dispersion, and Tikhonov-shrunk spectral adaptation smoothly below 1000 ms.
+  seed: 42
+
+paths:
+  checkpoint_4c: notebooks/outputs/stage4c/unet_4c_best.pt
+  checkpoint_4c_expected_sha256: a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a
+  stage5_config: notebooks/stage5/config/stage5_config.yaml
+  stage5_v2_outputs: notebooks/stage5/corrected_validation/outputs
+  transects_dir: notebooks/stage6_final/outputs/transects_survey_wide
+  well_synthetics_dir: notebooks/audit/wavelet_calibration/synthetics
+  protected_sha256_manifest: notebooks/stage6_synthetic_validation/manifests/protected_files_sha256_before.json
+  output_root: notebooks/stage5_nonstationary
+
+wavelet_e4_onesided:
+  t_onset_ms: 1000.0         # Center of smooth one-sided sin^2 onset ramp
+  ramp_halfwidth_ms: 100.0   # Strictly stationary (g=0) for t <= 900 ms; full E4 (g=1) for t >= 1100 ms
+  t_ref_ms: 950.0            # Calibration anchor TWT matching Stage 4E / Stage 5 v2
+  f_ref_hz: 40.0             # Kolsky-Futterman dispersion reference frequency (Hz)
+  include_dispersion: true   # Causal Kolsky-Futterman dispersion locked to Q_eff (0 free phase DOF)
+  gain_balanced_field: true  # Equal wavelet L2 energy on gain-recovered post-stack F3 seismic
+  support_ms: 120.0          # 61 samples at 2 ms (matches validated Stage 5 v2)
+  win_len_ms: 350.0          # Local Welch window length (avoids 200 ms lag truncation)
+  overlap_frac: 0.75         # 75% overlapping windows for smooth vertical transitions
+  lam_Q: 1.5                 # Shrinkage weight toward physical constant-Q prior (60% shrinkage)
+  lam_t: 4.0                 # Vertical temporal Tikhonov smoothness on spectral residual
+  lam_f: 3.0                 # Spectral frequency Tikhonov smoothness on spectral residual
+  q_estimation:
+    t_shallow_win_ms: [600.0, 1000.0]
+    t_deep_win_ms: [1250.0, 1600.0]
+    f_fit_band_hz: [12.0, 62.0]
+    q_bounds: [25.0, 400.0]
+    min_r2: 0.30
+
+solver_invariants:
+  # Identical to validated Stage 5 v2 (physics_guided_model_v2.py)
+  boundary_mode: full_reg_tapered_edge_tvt
+  clip_mode: no_clip
+  lam_tvt: 0.25
+  data_ramp: 16
+  lr: 0.04
+  n_iters: 110
+  lam_data: 1.0
+  lam_prior: 0.35
+  lam_sparse: 0.15
+  sigma_s: 0.35
+  lam_tvx: 0.08
+  eps_tv: 0.0001
+
+ensemble_scenarios:
+  - S1
+  - S2
+  - S3_m30
+  - S3_p30
+  - S4_m30
+  - S4_p30

@@ -1,0 +1,11 @@
+{
+  "reversed_ensemble_mean_rms": 0.8305,
+  "reversed_ensemble_std_rms": 0.3094,
+  "ensemble_uncertainty_to_signal_ratio": 0.324,
+  "stable_strong_reflector_fraction": 0.8174,
+  "phase_sensitivity_lsq_rms_ratio": 0.6675,
+  "phase_sensitivity_stat_rms_ratio": 0.6749,
+  "spectrum_sensitivity_s1_vs_s2_rms_ratio": 0.3617,
+  "polarity_seismic_diff_s2_vs_s5_rms_ratio": 0.0806,
+  "polarity_refl_corr_s2_vs_s5": -0.9828
+}

@@ -1,0 +1,26 @@
+{
+  "bench_seed": 202605,
+  "separations_ms": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32
+  ],
+  "bed_types": [
+    "opp_equal",
+    "opp_unequal",
+    "same_equal",
+    "same_unequal"
+  ],
+  "snr_levels_db": [
+    "inf",
+    20.0,
+    12.0,
+    6.0
+  ],
+  "max_input_clip_frac": 0.0,
+  "elapsed_s": 76.6
+}

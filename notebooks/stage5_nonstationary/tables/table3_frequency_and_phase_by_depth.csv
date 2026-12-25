@@ -1,0 +1,26 @@
+scenario,model,zone,mean_kf_phase_deg,f_dom_hz,f_cent_hz,bw_6db_hz,hf_60_95_energy_frac
+Original_F3,Observed,Shallow (200-600 ms),0.0,58.59,47.84,53.71,0.2962
+Original_F3,Observed,Upper-Mid (600-1000 ms),0.0,58.59,47.87,44.92,0.2892
+Original_F3,Observed,Lower-Mid (1000-1300 ms),0.0,59.57,43.68,45.9,0.2048
+Original_F3,Observed,Deep (1300-1640 ms),0.0,8.79,36.08,56.64,0.0633
+Original_F3,Observed,Full (200-1640 ms),0.0,59.57,45.88,43.95,0.2593
+S1,E0_Stationary,Shallow (200-600 ms),0.0,56.64,50.79,53.71,0.3392
+S1,E0_Stationary,Upper-Mid (600-1000 ms),0.0,55.66,50.59,39.06,0.3223
+S1,E0_Stationary,Lower-Mid (1000-1300 ms),0.0,58.59,46.89,52.73,0.2376
+S1,E0_Stationary,Deep (1300-1640 ms),0.0,42.97,40.32,53.71,0.0853
+S1,E0_Stationary,Full (200-1640 ms),0.0,57.62,48.92,57.62,0.3018
+S1,E4_OneSided,Shallow (200-600 ms),0.0,56.64,50.79,53.71,0.3392
+S1,E4_OneSided,Upper-Mid (600-1000 ms),0.0,55.66,50.59,39.06,0.3223
+S1,E4_OneSided,Lower-Mid (1000-1300 ms),3.3,58.59,48.2,47.85,0.2719
+S1,E4_OneSided,Deep (1300-1640 ms),8.58,41.99,43.8,56.64,0.1429
+S1,E4_OneSided,Full (200-1640 ms),0.0,58.59,49.41,55.66,0.3102
+S2,E0_Stationary,Shallow (200-600 ms),0.0,41.99,49.8,60.55,0.3609
+S2,E0_Stationary,Upper-Mid (600-1000 ms),0.0,56.64,49.49,58.59,0.3485
+S2,E0_Stationary,Lower-Mid (1000-1300 ms),0.0,28.32,44.95,58.59,0.2122
+S2,E0_Stationary,Deep (1300-1640 ms),0.0,23.44,38.2,51.76,0.0683
+S2,E0_Stationary,Full (200-1640 ms),0.0,42.97,47.63,60.55,0.3078
+S2,E4_OneSided,Shallow (200-600 ms),0.0,41.99,49.8,60.55,0.3609
+S2,E4_OneSided,Upper-Mid (600-1000 ms),0.0,56.64,49.49,58.59,0.3485
+S2,E4_OneSided,Lower-Mid (1000-1300 ms),3.3,59.57,46.68,57.62,0.2593
+S2,E4_OneSided,Deep (1300-1640 ms),8.58,41.99,42.77,49.8,0.1358
+S2,E4_OneSided,Full (200-1640 ms),0.0,42.97,48.32,59.57,0.3226

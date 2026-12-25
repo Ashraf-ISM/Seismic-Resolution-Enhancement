@@ -1,0 +1,24 @@
+{
+  "scenario_id": "S3_m30",
+  "boundary_mode": "full_reg_tapered_edge_tvt",
+  "lam_tvt": 0.25,
+  "clip_mode": "no_clip",
+  "note_reflectivity_vs_seismic": "R_est is model-dependent inverted reflectivity; R_est resolution does NOT represent final band-limited seismic resolution (S_enh). Interpret R_est strictly inside R_mask alongside R_uncertainty and S_enh.",
+  "uncertainty_and_mask": {
+    "valid_time_window_ms": [
+      200.0,
+      1640.0
+    ],
+    "snr_threshold": 1.5,
+    "min_sign_agreement": 0.8333,
+    "max_local_nrmse": 0.7,
+    "mean_sigma_wavelet_interior": 0.267,
+    "mean_sigma_residual_interior": 0.2918,
+    "mean_R_uncertainty_interior": 0.4081,
+    "median_snr_ratio_interior": 1.279,
+    "frac_interior_high_confidence_mask": 0.4106,
+    "frac_strong_reflectors_in_mask": 0.942,
+    "mean_confidence_in_mask": 0.5244,
+    "mean_confidence_outside_mask": 0.1815
+  }
+}

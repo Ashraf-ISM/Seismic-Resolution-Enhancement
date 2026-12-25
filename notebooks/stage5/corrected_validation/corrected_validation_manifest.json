@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-12-12T14:00:39.602914+00:00",
+  "elapsed_total_s": 588.8,
+  "selected_v2_config": {
+    "boundary_mode": "full_reg_tapered_edge_tvt",
+    "lam_tvt": 0.25,
+    "clip_mode": "no_clip"
+  },
+  "all_protected_files_verified_unmodified": true,
+  "protected_files_sha256": {
+    "notebooks/outputs/stage4c/unet_4c_best.pt": {
+      "sha256": "a69f2d108ffb29bbc84386dc386bdec283451370e9f820f2528e5bc382bae70a",
+      "unmodified": true
+    },
+    "notebooks/outputs/stage4b/unet_4b_best_signed.pt": {
+      "sha256": "dfe9ce2f8e3fe352732b805cfc71a3ae41f84486ab4558bf339b2d8d1b2b1910",
+      "unmodified": true
+    },
+    "notebooks/outputs/stage4/unet_synthetic_best.pt": {
+      "sha256": "c0830af6e82047b02dceec0c552a86f176bfc38fa205582977f1a310110f2d1a",
+      "unmodified": true
+    },
+    "notebooks/stage5/scripts/physics_guided_model.py": {
+      "sha256": "5816d618d15bfc92eba1f4843e8daea2c1275a69787ee08df9faa72cac58c70a",
+      "unmodified": true
+    },
+    "notebooks/stage5/stage5_run_manifest.json": {
+      "sha256": "55ca46ece4c329976c9d416192811fb67db8488da33cc5111ab4f8ed12761c5f",
+      "unmodified": true
+    },
+    "notebooks/stage5/outputs/baseline/il362_original_seismic_2ms_norm.npy": {
+      "sha256": "a9c25f8761ee5f9338b71f46d7466c50e283b5c32cc0c94d05883d56a580b459",
+      "unmodified": true
+    },
+    "notebooks/stage5/outputs/S1_well_lsq/il362_S1_enhanced_seismic.npy": {
+      "sha256": "0ab6bf7447c91488695b85e5e3e02b39fc1d353b58b9cd332692cf08dba657be",
+      "unmodified": true
+    },
+    "notebooks/stage5/outputs/S1_well_lsq/il362_S1_reflectivity.npy": {
+      "sha256": "7fc9af2daa4a2a50c9c143501a491a3305560b2ea7f4b0f7b639cb070f789d92",
+      "unmodified": true
+    },
+    "notebooks/stage5/outputs/S2_statistical/il362_S2_enhanced_seismic.npy": {
+      "sha256": "8d122e31ef081ab50d7ea7e95de36dfa73313036909d4e66f89705b182e1b44d",
+      "unmodified": true
+    },
+    "notebooks/stage5/validation/validation_manifest.json": {
+      "sha256": "4b81eb9f21c1f957c4e889f7f511fea51d0b978bb451d3b10a98643426528db0",
+      "unmodified": true
+    },
+    "notebooks/stage5/validation/Stage5_Validation_Report.md": {
+      "sha256": "54ebc45a8ede760156bfc943cfd28cd9fa9a3a3b3a66879fc24f37d16a63b20c",
+      "unmodified": true
+    }
+  },
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "torch": "2.14.1+cpu",
+    "segyio": "1.9.14"
+  },
+  "figures": [
+    "notebooks/stage5/corrected_validation/figures/corr_fig_01_boundary_regularization_fix.png",
+    "notebooks/stage5/corrected_validation/figures/corr_fig_02_amplitude_clipping_ablation.png",
+    "notebooks/stage5/corrected_validation/figures/corr_fig_03_dual_outputs_uncertainty_mask.png",
+    "notebooks/stage5/corrected_validation/figures/corr_fig_04_thinbed_and_noise_regression.png",
+    "notebooks/stage5/corrected_validation/figures/corr_fig_05_freq_and_4well_regression.png",
+    "notebooks/stage5/corrected_validation/figures/corr_fig_06_v1_vs_v2_decision_scorecard.png"
+  ],
+  "tables": [
+    "notebooks/stage5/corrected_validation/tables/task1_boundary_ablation_il362.csv",
+    "notebooks/stage5/corrected_validation/tables/task1_boundary_rms_profiles.csv",
+    "notebooks/stage5/corrected_validation/tables/task1_synthetic_edge_and_thinbed_check.csv",
+    "notebooks/stage5/corrected_validation/tables/task2_clipping_ablation_4inlines.csv",
+    "notebooks/stage5/corrected_validation/tables/task2_clipping_ablation_pooled.csv",
+    "notebooks/stage5/corrected_validation/tables/task3_reflectivity_uncertainty_and_mask_summary.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_all_4inlines_v2_metrics.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_band_coherence_regression_v1_vs_v2.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_cross_inline_stability_v2.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_il362_regression_v1_vs_v2_vs_4c.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_noise_falsification_regression.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_thinbed_regression_v1_vs_v2.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_thinbed_v2_detailed.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_thinbed_v2_min_resolvable.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_well_validation_regression_v1_vs_v2.csv",
+    "notebooks/stage5/corrected_validation/tables/task4_well_validation_v2_detailed.csv"
+  ]
+}

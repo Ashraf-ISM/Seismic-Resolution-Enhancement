@@ -1,0 +1,5 @@
+well,inline,crossline,las_ekb_m,depth_min_m,depth_max_m,qc_good_frac,caliper_present,ai_mean_1e6,rhob_mean_gcc,vp_mean_ms,gr_mean_api,phie_mean_frac,n_checkshot_knots,cs_depth_range_m,cs_twt_max_ms,n_markers_od,n_markers_tops,tdr_a_minus_b_mean_ms_600_1300,tdr_a_minus_b_abs_max_ms_600_1300,datum_and_qc_notes
+F02-1,362,336,30.0,48.0,1499.9,0.4857,True,4.665,2.136,2176.0,46.6,0.305,25,30.0-3150.0,3234.0,18,25,-3.5,28.59,CALI present; 48.6% QC-good washout filter
+F03-2,722,848,30.0,30.0,2139.9,0.8499,False,5.665,2.164,2598.9,39.9,0.313,18,30.0-1932.0,1732.0,18,20,-6.57,12.34,NO CALI; ~21ms adjacent-knot checkshot velocity zigzag
+F03-4,442,1007,30.0,30.0,1899.9,0.688,False,4.464,2.126,2093.8,45.9,0.33,34,34.1-3130.0,2907.0,18,36,5.32,10.78,NO CALI; 4.1m KB datum conflict (LAS 30.0m vs CS/WLT 34.1m ~4ms)
+F06-1,244,387,28.64,28.6,1699.9,0.6621,False,4.809,2.165,2209.8,47.4,0.323,17,28.6-1261.3,1221.0,18,16,10.67,36.45,NO CALI; checkshot terminates at 1261.3m / 1221ms (LAS to 1700m)

@@ -1,0 +1,8 @@
+scenario,saved_vs_stage4e_wavelet_max_err,saved_vs_recomputed_forward_recon_max_err,intended_wavelet_nrmse,best_other_wavelet_nrmse,margin_vs_best_other,best_matching_wavelet,strict_diagonal_minimum_verified,intended_wavelet_corr
+S1,0.0,0.0,0.2956,0.3908,0.0952,S1,True,0.9563
+S2,0.0,0.0,0.1444,0.5048,0.3603,S2,True,0.9896
+S3_m30,0.0,0.0,0.332,0.4531,0.1211,S3_m30,True,0.9444
+S3_p30,0.0,0.0,0.3224,0.3961,0.0737,S3_p30,True,0.9489
+S4_m30,0.0,0.0,0.2037,0.4072,0.2035,S4_m30,True,0.9795
+S4_p30,0.0,0.0,0.1973,0.4161,0.2187,S4_p30,True,0.9807
+S5,0.0,0.0,0.1434,1.8012,1.6578,S5,True,0.9898

@@ -1,0 +1,5 @@
+boundary_mode,lam_tvt,syn_12ms_same_pol_v2p,syn_top_zero_collar_max_R,syn_top_zero_collar_max_S,syn_bot_collar_max_R
+legacy_v1_sliced,0.0,-0.1643,0.2488,0.1672,3.714
+full_reg_no_tvt,0.0,-0.1644,0.0433,0.0105,3.8373
+full_reg_tapered_edge_tvt,0.25,-0.1644,0.0116,0.0049,3.13
+full_reg_global_tvt,0.04,-0.1573,0.0201,0.0058,3.724
